@@ -8,10 +8,13 @@ page_stylesheet: /assets/css/about.css
 
 <div class="about-page" markdown="1">
 
-<header class="about-intro">
+<header class="page-hero about-intro">
+  <div class="hero-copy">
   <p class="about-kicker">ABOUT / TYLIA YU</p>
   <h1>嗨，我是 Lia。</h1>
   <p class="about-position">以社會學視角理解人、<br>以使用者需求為起點的軟體工程師。</p>
+  </div>
+  {% include park-scene.html theme='notes' %}
 </header>
 
 我有七年以上的全端開發經驗，主要使用 Ruby on Rails，曾參與募資與電商平台的開發，從釐清需求、技術設計到實作與上線，完整推進產品功能。我習慣在動手寫程式前，先理解：誰遇到了什麼困難？問題發生在哪個環節？什麼樣的改變能讓事情更順利？

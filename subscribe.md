@@ -3,13 +3,18 @@ layout: default
 title: Subscribe
 permalink: /subscribe/
 ---
+<div class="plain-page" markdown="1">
 
 # Subscribe
 
-如果你也喜歡看一個人的想法慢慢長出形狀，可以留下來。
+電子報準備中。
 
-目前先把你的 Substack 訂閱網址放在這裡：
+我會在這裡分享學習、工作與創造過程中，值得留下來的想法。你可以先逛逛最近的筆記，或透過 Email 與我聯絡。
 
-[Subscribe on Substack](https://YOUR-SUBSTACK.substack.com)
+<div class="page-actions" markdown="1">
 
-之後也可以把 Substack 的嵌入式訂閱表單直接放進這一頁。
+[閱讀 Notes]({{ '/' | relative_url }})
+[聯絡我](mailto:tyliayu@gmail.com)
+
+</div>
+</div>

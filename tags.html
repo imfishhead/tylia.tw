@@ -6,15 +6,14 @@ permalink: /tags/
 {% assign sorted_tags = site.tags | sort %}
 
 <section class="tags-page">
-  <header class="tags-page-header">
-    <span class="scene-sprite scene-carousel tags-carousel" aria-hidden="true"></span>
-    <h1>Tags</h1>
-    <p>沿著標籤，找到散落在不同時間裡的同一條思路。</p>
+  <header class="page-hero tags-page-header">
+    <div class="hero-copy"><h1>Tags<span>.</span></h1><p>沿著標籤，找到散落在不同時間裡的同一條思路。</p></div>
+    {% include park-scene.html theme='tags' %}
   </header>
 
   <nav class="tag-cloud" aria-label="所有文章標籤">
     {% for tag in sorted_tags %}
-      <a class="tag-link" href="#{{ tag[0] | url_encode }}">
+      <a class="tag-link" href="#{{ tag[0] | url_encode | replace: '+', '%20' }}">
         {{ tag[0] }}<span class="tag-count">{{ tag[1].size }}</span>
       </a>
     {% endfor %}

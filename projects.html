@@ -7,9 +7,9 @@ shell_class: projects-shell
 page_stylesheet: /assets/css/projects.css
 ---
 <div class="projects-page">
-  <header class="projects-heading">
-    <h1>Projects<span>.</span></h1>
-    <div class="projects-scenery" aria-hidden="true"><span class="scene-sprite scene-rocket"></span></div>
+  <header class="page-hero projects-heading">
+    <div class="hero-copy"><h1>Projects<span>.</span></h1><p>作品與簡報。</p></div>
+    {% include park-scene.html theme='projects' %}
   </header>
   <section aria-labelledby="graduate-heading">
     <div class="projects-section-heading"><h2 id="graduate-heading">研究生專區</h2><span>{{ site.data.projects.size }}</span></div>

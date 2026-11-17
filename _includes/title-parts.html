@@ -1,0 +1,27 @@
+{%- comment -%}
+  Splits a title like "[tips][教心] 研究資料處理" into
+  title_kicker = "tips · 教心" and title_main = "研究資料處理".
+{%- endcomment -%}
+{%- assign raw_title = include.title | strip -%}
+{%- assign title_kicker = '' -%}
+{%- assign title_main = raw_title -%}
+{%- assign first_char = raw_title | slice: 0 -%}
+{%- if first_char == '[' and raw_title contains ']' -%}
+  {%- assign title_pieces = raw_title | split: ']' -%}
+  {%- assign kicker_bits = '' | split: '' -%}
+  {%- assign rest_bits = '' | split: '' -%}
+  {%- for piece in title_pieces -%}
+    {%- assign piece_first = piece | strip | slice: 0 -%}
+    {%- if rest_bits.size == 0 and piece_first == '[' -%}
+      {%- assign bit = piece | strip | remove_first: '[' -%}
+      {%- assign kicker_bits = kicker_bits | push: bit -%}
+    {%- else -%}
+      {%- assign rest_bits = rest_bits | push: piece -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign joined_rest = rest_bits | join: ']' | strip -%}
+  {%- if joined_rest != '' -%}
+    {%- assign title_kicker = kicker_bits | join: ' · ' -%}
+    {%- assign title_main = joined_rest -%}
+  {%- endif -%}
+{%- endif -%}

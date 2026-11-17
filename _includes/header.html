@@ -1,10 +1,14 @@
 <header class="site-header">
-  <a class="site-title" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
-  <nav>
-    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Notes</a>
-    <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
-    <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>Tags</a>
-    <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-    <a href="{{ '/subscribe/' | relative_url }}"{% if page.url == '/subscribe/' %} aria-current="page"{% endif %}>Subscribe</a>
-  </nav>
+  <div class="header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="開啟導覽選單"><span class="nav-toggle-icon" aria-hidden="true"></span><span>選單</span></button>
+    <nav class="site-nav" id="site-navigation" aria-label="主要導覽">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url contains '/page/' or page.layout == 'post' %} aria-current="page"{% endif %}>Notes</a>
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ '/playground/' | relative_url }}"{% if page.url == '/playground/' %} aria-current="page"{% endif %}>AI Playground</a>
+      <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>Tags</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' or page.url == '/about-me/' %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ '/subscribe/' | relative_url }}"{% if page.url == '/subscribe/' %} aria-current="page"{% endif %}>Subscribe</a>
+    </nav>
+  </div>
 </header>

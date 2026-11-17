@@ -1,0 +1,15 @@
+# AI 遊樂區：收錄網友分享的 prompt 與小遊戲。
+# kind 只能是 prompt 或 game，頁面會依此分區。
+# creator_url 指向作者的個人頁；url 指向原始貼文或遊戲本體。
+- name: 職缺研究報告 Prompt
+  kind: prompt
+  creator: Eric Yen
+  creator_handle: "@ericyen.sc"
+  creator_url: https://www.threads.com/@ericyen.sc
+  platform: Threads
+  date: 2026-01-22
+  url: https://www.threads.com/@ericyen.sc/post/DT0P0PoEm3Y
+  action: 到 Threads 拿 prompt
+  description: 投履歷前的功課。把 prompt 貼進 Perplexity 或 Gemini，再附上 104、LinkedIn 的職缺連結，就會整理出公司與產業概況、職缺日常與 KPI、薪資福利、論壇評價和職涯發展的分析報告。
+  note: prompt 本體在原文留言裡。
+  tags: [求職, 研究]
