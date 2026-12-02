@@ -1,21 +1,25 @@
 ---
 layout: default
 title: AI Playground
-description: Lia 收藏的 AI prompt 與小遊戲。
+description: Lia 收藏的 AI prompt、skill 與小遊戲。
 permalink: /playground/
 shell_class: projects-shell
 page_stylesheet: /assets/css/projects.css
 ---
-{%- assign prompts = site.data.playground | where: 'kind', 'prompt' -%}
-{%- assign games = site.data.playground | where: 'kind', 'game' -%}
 <div class="projects-page playground-page">
   <header class="page-hero projects-heading">
-    <div class="hero-copy"><h1>AI Playground<span>.</span></h1><p>AI 遊樂區｜我收藏的網友 prompt 與小遊戲，作品歸原作者。</p></div>
+    <div class="hero-copy"><h1>AI Playground<span>.</span></h1><p>AI 遊樂區｜我收藏的網友 prompt、skill 與小遊戲，作品歸原作者。</p></div>
     {% include park-scene.html theme='projects' %}
   </header>
-  {%- for group in (1..2) -%}
-  {%- if group == 1 -%}{%- assign items = prompts -%}{%- assign heading = 'Prompt 收藏' -%}{%- assign heading_id = 'prompts-heading' -%}
-  {%- else -%}{%- assign items = games -%}{%- assign heading = '小遊戲' -%}{%- assign heading_id = 'games-heading' -%}{%- endif -%}
+  {%- assign group_kinds = 'prompt,skill,game' | split: ',' -%}
+  {%- for group_kind in group_kinds -%}
+  {%- assign items = site.data.playground | where: 'kind', group_kind -%}
+  {%- case group_kind -%}
+    {%- when 'prompt' -%}{%- assign heading = 'Prompt 收藏' -%}{%- assign cover_label = 'PROMPT' -%}
+    {%- when 'skill' -%}{%- assign heading = 'Skill 收藏' -%}{%- assign cover_label = 'SKILL' -%}
+    {%- else -%}{%- assign heading = '小遊戲' -%}{%- assign cover_label = 'GAME' -%}
+  {%- endcase -%}
+  {%- assign heading_id = group_kind | append: 's-heading' -%}
   {%- if items.size > 0 %}
   <section aria-labelledby="{{ heading_id }}">
     <div class="projects-section-heading"><h2 id="{{ heading_id }}">{{ heading }}</h2><span>{{ items.size }}</span></div>
@@ -26,14 +30,14 @@ page_stylesheet: /assets/css/projects.css
           {%- if item.thumbnail %}
           <img class="project-thumbnail" src="{{ item.thumbnail | relative_url }}" alt="{{ item.thumbnail_alt }}" width="800" height="600" loading="lazy">
           {%- else %}
-          <span class="playground-cover-label">{% if item.kind == 'game' %}GAME{% else %}PROMPT{% endif %}</span>
+          <span class="playground-cover-label">{{ cover_label }}</span>
           <span class="playground-cover-title">{{ item.name }}</span>
           <span class="playground-cover-cursor" aria-hidden="true">&gt;_</span>
           <span class="playground-cover-credit">{{ item.creator_handle | default: item.creator }}</span>
           {%- endif %}
         </a>
         <div class="project-body">
-          <div class="project-meta"><span>{{ item.platform }}</span>{% for tag in item.tags %}<span>#{{ tag }}</span>{% endfor %}</div>
+          <div class="project-meta">{% if item.type %}<span class="playground-type">{{ item.type }}</span>{% endif %}<span>{{ item.platform }}</span>{% for tag in item.tags %}<span>#{{ tag }}</span>{% endfor %}</div>
           <h3>{{ item.name }}</h3>
           <p class="playground-credit">by {% if item.creator_url %}<a href="{{ item.creator_url }}" target="_blank" rel="noopener">{{ item.creator }}</a>{% else %}{{ item.creator }}{% endif %}{% if item.date %} · {{ item.date | date: '%Y.%m.%d' }}{% endif %}</p>
           <p>{{ item.description }}</p>

@@ -1,0 +1,7 @@
+.DS_Store
+.wrangler/
+node_modules/
+.jekyll-cache/
+generated_images/
+_backup/
+workshop/*.zip

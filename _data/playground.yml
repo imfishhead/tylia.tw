@@ -1,5 +1,6 @@
-# AI 遊樂區：收錄網友分享的 prompt 與小遊戲。
-# kind 只能是 prompt 或 game，頁面會依此分區。
+# AI 遊樂區：收錄網友分享的 prompt、skill 與小遊戲。
+# kind 只能是 prompt、skill 或 game，頁面會依此分區。
+# type 是卡片上顯示的類別（例如 Skill、Skill 合集、工具、學習資源），可省略。
 # creator_url 指向作者的個人頁；url 指向原始貼文或遊戲本體。
 - name: 職缺研究報告 Prompt
   kind: prompt
@@ -13,3 +14,122 @@
   description: 投履歷前的功課。把 prompt 貼進 Perplexity 或 Gemini，再附上 104、LinkedIn 的職缺連結，就會整理出公司與產業概況、職缺日常與 KPI、薪資福利、論壇評價和職涯發展的分析報告。
   note: prompt 本體在原文留言裡。
   tags: [求職, 研究]
+
+# ---------- Skill 收藏 ----------
+- name: AI Agent 從零設定指南
+  kind: skill
+  type: 學習資源
+  creator: Wenyu Chiou
+  creator_handle: WenyuChiou
+  creator_url: https://github.com/WenyuChiou
+  platform: GitHub
+  url: https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/setup-guide.md
+  action: 打開指南
+  description: 繁中 AI agent 學習地圖 awesome-agentic-ai-zh 的新手入口。沒寫過程式也能跟著做，大約 30–45 分鐘從申請 API key、安裝 Python，一路跑出第一個 LLM hello-world。
+  tags: [新手, 繁中]
+
+- name: Zotero Skills
+  kind: skill
+  type: Skill
+  creator: Wenyu Chiou
+  creator_handle: WenyuChiou
+  creator_url: https://github.com/WenyuChiou
+  platform: GitHub
+  url: https://github.com/WenyuChiou/zotero-skills
+  action: 到 GitHub 看看
+  description: 讓 agent 直接操作你的 Zotero 文獻庫：搜尋、新增條目、寫筆記、整理收藏夾、合併重複項目、附加 PDF。讀取走本機，寫入走 Web API。Claude Code、Codex CLI、Gemini CLI、Cursor 都能用。
+  tags: [研究, 文獻管理]
+
+- name: AI Research Skills
+  kind: skill
+  type: Skill 合集
+  creator: Wenyu Chiou
+  creator_handle: WenyuChiou
+  creator_url: https://github.com/WenyuChiou
+  platform: GitHub
+  url: https://github.com/WenyuChiou/ai-research-skills
+  action: 到 GitHub 看看
+  description: 17 個做研究用的 skill，涵蓋文獻回顧、研究設計、專案記憶、論文寫作和跨 agent 分工，例如整理文獻矩陣的 literature-triage-matrix、從研究缺口找題目的 gap-to-topic。
+  tags: [研究]
+
+- name: Academic Writing Skills
+  kind: skill
+  type: Skill
+  creator: Wenyu Chiou
+  creator_handle: WenyuChiou
+  creator_url: https://github.com/WenyuChiou
+  platform: GitHub
+  url: https://github.com/WenyuChiou/academic-writing-skills
+  action: 到 GitHub 看看
+  description: 學術論文從規劃、撰寫、修改到審閱都能用。裡面有兩個 skill：負責寫作與修改的 academic-writing-skills，和只做審查評估的 paper-review。
+  tags: [研究, 論文寫作]
+
+- name: Agent Board
+  kind: skill
+  type: 工具
+  creator: Wenyu Chiou
+  creator_handle: WenyuChiou
+  creator_url: https://github.com/WenyuChiou
+  platform: GitHub
+  url: https://github.com/WenyuChiou/agent-board
+  action: 到 GitHub 看看
+  description: 在本機開一塊互動看板，同時看每個 coding agent 正在做什麼，需要你回覆或確認的事會排在最上面。適合一次開好幾個 Claude Code、Codex、Cursor 的人。
+  tags: [多 agent]
+
+- name: Awesome Gamedev Agent Skills
+  kind: skill
+  type: Skill 合集
+  creator: Abhishek Barali
+  creator_handle: gamedev-skills
+  creator_url: https://github.com/gamedev-skills
+  platform: GitHub
+  url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+  action: 到 GitHub 看看
+  description: 79 個遊戲開發 skill，附一個會自動挑出相關 skill 的 router。支援 Godot、Unity、Unreal、Roblox、three.js、Phaser，從 AI、音效、物理，到平台跳躍、roguelike 範本和 Steam、itch.io 上架都有。
+  tags: [遊戲開發]
+
+- name: Stageshow
+  kind: skill
+  type: Skill
+  creator: Benji Taylor
+  creator_handle: benjitaylor
+  creator_url: https://benji.org
+  platform: benji.org
+  url: https://benji.org/stageshow
+  action: 看介紹
+  description: 讓 agent 幫你做產品展示用的假介面，動畫或靜態都可以，產出的是一般的 React 元件。用 npx skills add benjitaylor/skills --skill stageshow 安裝。
+  tags: [設計, 前端]
+
+- name: Awesome Claude Code Subagents
+  kind: skill
+  type: Subagent 合集
+  creator: VoltAgent
+  creator_handle: VoltAgent
+  creator_url: https://github.com/VoltAgent
+  platform: GitHub
+  url: https://github.com/VoltAgent/awesome-claude-code-subagents
+  action: 到 GitHub 看看
+  description: 160 多個 Claude Code 的專門 subagent，分成核心開發、基礎設施、品質與資安、資料與 AI 等 10 大類，需要哪種專家就挑哪一個。
+  tags: [Claude Code]
+
+- name: Security Audit Skill
+  kind: skill
+  type: Skill
+  creator: Cloudflare
+  creator_handle: cloudflare
+  creator_url: https://github.com/cloudflare
+  platform: GitHub
+  url: https://github.com/cloudflare/security-audit-skill
+  action: 到 GitHub 看看
+  description: 讓 coding agent 變成資安稽核員。分六個階段，用獨立的 sub-agent 偵察、找漏洞、驗證可疑問題，再交給另一個 agent 複核，最後產出報告。範圍包含 LLM 應用、HTTP 與登入驗證、套件供應鏈和雲端部署。
+  tags: [資安]
+
+- name: System Design 互動課程
+  kind: skill
+  type: 學習資源
+  creator: Dilum Sanjaya
+  platform: 網站
+  url: https://designed-to-scale.vercel.app/
+  action: 打開課程
+  description: 用可以一步步播放的動畫圖解學系統設計，負載平衡、快取、分片、共識、佇列都有。給 agent 下指令蓋系統前，先把這些概念看懂會順很多。
+  tags: [系統設計]

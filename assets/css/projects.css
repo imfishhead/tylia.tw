@@ -41,3 +41,6 @@
 .playground-note { font-size: .85rem !important; border-left: 2px solid var(--line); padding-left: 10px; }
 @keyframes playground-blink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .playground-cover-cursor { animation: none; } }
+.playground-cover.playground-skill-cover { background: linear-gradient(160deg, #2a2342, #141a31); }
+.playground-skill-cover .playground-cover-label, .playground-skill-cover .playground-cover-cursor { color: var(--accent); }
+.playground-type { color: var(--accent); }

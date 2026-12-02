@@ -1,0 +1,20 @@
+{
+  // tylia.tw：Jekyll 網站（_site/）＋工作坊同步伺服器（worker/index.js）
+  // 部署：bundle exec jekyll build && npx wrangler deploy
+  // 講師金鑰不寫在這裡（repo 是公開的），用 npx wrangler secret put HOST_KEY 設定
+  "name": "tylia-tw",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./_site", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [ { "name": "ROOM", "class_name": "Room" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["Room"] } ],
+  "vars": {
+    "ALLOWED_ROOMS": "nthu-6a1000",
+    "CLOSE_AFTER": "2027-02-01T00:00:00+08:00"
+  },
+  // tylia.tw 和 www.tylia.tw 都指向這個專案
+  "routes": [
+    { "pattern": "tylia.tw", "custom_domain": true },
+    { "pattern": "www.tylia.tw", "custom_domain": true }
+  ]
+}

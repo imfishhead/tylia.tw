@@ -2,37 +2,55 @@
 <html lang="zh-TW">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Tags · lia's brain</title>
     <meta name="description" content="just me and my brain｜記錄前額葉逐漸成熟的過程">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap">
     <link rel="stylesheet" href="/assets/css/main.css">
     
     <link rel="stylesheet" href="/assets/css/park.css">
     <link rel="stylesheet" href="/assets/css/park-interactions.css">
+    <link rel="stylesheet" href="/assets/css/editorial.css">
     <link type="application/atom+xml" rel="alternate" href="/feed.xml" title="lia&apos;s brain" />
   </head>
-  <body>
-    <div class="site-content-viewport">
-    <div class="site-shell">
-      <header class="site-header">
-  <a class="site-title" href="/">lia's brain</a>
-  <nav>
-    <a href="/">Notes</a>
-    <a href="/projects/">Projects</a>
-    <a href="/tags/" aria-current="page">Tags</a>
-    <a href="/about/">About</a>
-    <a href="/subscribe/">Subscribe</a>
-  </nav>
+
+
+  <body class="theme-tags ">
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
+    <div class="park-atmosphere" aria-hidden="true">
+  <svg class="park-grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="park-paper"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#park-paper)" opacity=".16"/></svg>
+  <span class="park-specks"></span><span class="park-star star-one"></span><span class="park-star star-two"></span><span class="park-star star-three"></span>
+</div>
+
+    <header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="/">lia's brain</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="開啟導覽選單"><span class="nav-toggle-icon" aria-hidden="true"></span><span>選單</span></button>
+    <nav class="site-nav" id="site-navigation" aria-label="主要導覽">
+      <a href="/">Notes</a>
+      <a href="/projects/">Projects</a>
+      <a href="/playground/">AI Playground</a>
+      <a href="/tags/" aria-current="page">Tags</a>
+      <a href="/about/">About</a>
+      <a href="/subscribe/">Subscribe</a>
+    </nav>
+  </div>
 </header>
 
-      <main>
+    <div class="site-content-viewport">
+    <div class="site-shell">
+      <main id="main-content" tabindex="-1">
         
 
 <section class="tags-page">
-  <header class="tags-page-header">
-    <span class="scene-sprite scene-carousel tags-carousel" aria-hidden="true"></span>
-    <h1>Tags</h1>
-    <p>沿著標籤，找到散落在不同時間裡的同一條思路。</p>
+  <header class="page-hero tags-page-header">
+    <div class="hero-copy"><h1>Tags<span>.</span></h1><p>沿著標籤，找到散落在不同時間裡的同一條思路。</p></div>
+    <div class="scene-stage park-scene park-tags">
+  <svg class="park-character park-claw" role="button" tabindex="0" aria-label="啟動夾娃娃機，隨機探索文章標籤" viewBox="0 0 1902 827" xmlns="http://www.w3.org/2000/svg">
+    <image href="/assets/images/scenes/park-hero.png" width="1902" height="827"/><circle class="park-claw-glow" cx="1427" cy="210" r="25"/></svg></div>
+
   </header>
 
   <nav class="tag-cloud" aria-label="所有文章標籤">
@@ -221,33 +239,18 @@
 
       </main>
       <footer class="site-footer">
-  <span>still becoming.</span>
-  <div class="footer-scenery" aria-hidden="true"><span class="scene-sprite scene-plant"></span><span class="scene-sprite scene-moon"></span></div>
+  <p class="footer-sign">still becoming<span>.</span></p>
+  <nav class="footer-meta" aria-label="頁尾連結">
+    <a href="/feed.xml">RSS</a>
+    <a href="mailto:tyliayu@gmail.com">EMAIL</a>
+    <span>© 2026 LIA</span>
+  </nav>
 </footer>
 
     </div>
     </div>
-    
-
-<div class="park-scene park-tags">
-  <svg class="park-grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="park-paper"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#park-paper)" opacity=".2"/></svg>
-  <span class="park-specks"></span>
-  <span class="park-star star-one"></span><span class="park-star star-two"></span><span class="park-star star-three"></span><span class="park-star star-four"></span>
-  <div class="park-cloud"><i></i><i></i><i></i></div>
-  
-  <svg class="park-character park-claw" role="button" tabindex="0" aria-label="啟動夾娃娃機，隨機探索文章標籤" viewBox="580 343 200 445" xmlns="http://www.w3.org/2000/svg">
-    <defs><clipPath id="park-claw-frame"><path d="M588 788V445A90 90 0 0 1 768 445V788H738V445A60 60 0 0 0 618 445V788Z"/></clipPath><clipPath id="park-claw-mask"><path d="M673 392H694V433H673Z"/><circle cx="679" cy="457" r="29"/><path d="M655 465L618 499Q608 510 615 524L641 562Q650 570 657 559L637 512L669 481ZM699 466L733 500Q742 510 735 524L716 561Q707 569 700 558L717 513L687 484Z"/></clipPath></defs>
-    <image href="/assets/images/scenes/park-reference.png" width="886" height="886" clip-path="url(#park-claw-frame)"/>
-    <g class="park-claw-grabber">
-    <image href="/assets/images/scenes/park-reference.png" width="886" height="886" clip-path="url(#park-claw-mask)"/>
-    </g>
-  </svg>
-  
-  
-  
-</div>
-<span class="park-announcement" role="status" aria-live="polite"></span>
-
+    <span class="park-announcement" role="status" aria-live="polite"></span>
+    <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/vendor/gsap.min.js" defer></script>
     <script src="/assets/js/park.js" defer></script>
   </body>

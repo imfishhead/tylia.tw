@@ -76,3 +76,41 @@ interactions and honors reduced-motion preferences.
 新增一筆即可：`kind` 填 `prompt` 或 `game`，頁面會自動分到「Prompt 收藏」或「小遊戲」區，
 沒有項目的分區不會顯示。`creator`、`creator_url` 用來標註原作者，`url` 指向原始貼文或遊戲；
 想用截圖當封面就加 `thumbnail` 與 `thumbnail_alt`，不加則顯示預設的 PROMPT／GAME 文字封面。
+
+## Interactive decks
+
+Self-contained HTML pieces (interactive slides, live schedules, small tools) live in
+`decks/<slug>/index.html` and are served at `/decks/<slug>/`. Copy the built file
+(for example a project's `dist/index.html`) into its own folder and keep any images
+or scripts it needs next to it. Do not add front matter: without it Jekyll copies the
+file untouched, so the deck keeps its own styles and `{{ }}` in its code is safe.
+To list a deck on the site, add an entry to `_data/projects.yml` with
+`url: /decks/<slug>/`.
+
+## Cloudflare 部署
+
+網站和工作坊同步伺服器放在同一個 Cloudflare Workers 專案（`wrangler.jsonc`）。
+Jekyll 先把網站建到 `_site/`，Cloudflare 再把 `_site/` 當成靜態檔案上傳，
+`worker/index.js` 只處理工作坊的 `/ws` 同步連線。
+
+第一次部署：
+
+```bash
+npx wrangler login
+bundle exec jekyll build && npx wrangler deploy
+npx wrangler secret put HOST_KEY   # 輸入工作坊的講師金鑰
+```
+
+之後每次更新：
+
+```bash
+bundle exec jekyll build && npx wrangler deploy
+```
+
+DNS 搬到 Cloudflare 之後，打開 `wrangler.jsonc` 最後的 `routes` 那一段，tylia.tw 就會指向這個專案。
+
+## Workshops
+
+工作坊放在 `workshop/<日期>/index.html`，網址是 `/workshop/<日期>/`。和 decks 一樣不加 front matter。
+現場用的短網址寫在 `_redirects`，例如 `/ai /workshop/20261203/ 302`，下一場改這一行就好。
+`_headers` 讓 `/workshop/` 底下的頁面不被搜尋引擎收錄。
