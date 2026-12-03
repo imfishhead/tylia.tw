@@ -182,7 +182,15 @@ mark.filled{background:rgba(52,172,181,.16);color:#9fe3e8}
 .build .skf-new[data-step].on{animation:skfGlow 1.6s ease-out var(--d,0ms) both}
 @keyframes skfGlow{0%{box-shadow:0 0 0 0 rgba(253,194,84,.9)}40%{box-shadow:0 0 0 12px rgba(253,194,84,.35)}100%{box-shadow:0 0 0 4px var(--claw-yellow)}}
 .skf-ok{margin:auto 16px 0;font-size:16px;font-weight:800;color:#2E8B6E}
-.skf-foot{margin:28px auto 0;width:fit-content;background:var(--claw-yellow);color:var(--midnight);border:3px solid var(--ink);border-radius:999px;padding:12px 36px;font:700 28px var(--title);box-shadow:0 5px 0 var(--ink)}
+.skf-foot{margin:28px auto 0;width:fit-content;color:var(--claw-yellow);font:700 32px var(--title)}
+.y-foot{margin-top:22px;text-align:center;color:var(--claw-yellow);font:700 34px/1.3 var(--title)}
+.slide:has(.y-foot) .s-grid{margin-top:28px}
+.slide:has(.y-foot) .s-tall{min-height:0;padding:22px 28px}
+.slide:has(.y-foot) .s-tall-ic{width:60px;height:60px;margin-bottom:12px}
+.slide:has(.y-foot) .s-tall-ic svg{width:34px;height:34px}
+.slide:has(.y-foot) .s-tall h3{font-size:36px!important}
+.slide:has(.y-foot) .s-tall p{font-size:22px!important;line-height:1.5}
+.slide:has(.y-foot) .s-tall-tag{margin-top:14px}
 .kv-top{position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(var(--midnight),rgba(7,20,47,0))}
 .pixel-band{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--sprout-teal) 0 20%,var(--claw-yellow) 20% 40%,var(--dream-purple) 40% 60%,var(--coral) 60% 80%,var(--sky-blue) 80%)}
 @keyframes twinkle{0%,100%{opacity:.6}50%{opacity:1}}
@@ -1065,7 +1073,7 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
 
 #aud .cv{display:grid;gap:22px}
 #aud .cv-id{display:flex;flex-direction:column;align-items:flex-start}
-#aud .cv-id img{width:110px;height:110px;border-radius:50%;border:3px solid var(--ink);box-shadow:0 0 0 5px var(--claw-yellow);object-fit:cover;margin:6px 0 16px 6px}
+#aud .cv-id img{width:84px;height:84px;border-radius:50%;border:3px solid var(--ink);box-shadow:0 0 0 5px var(--claw-yellow);object-fit:cover;margin:6px 0 16px 6px}
 #aud .cv-id h2{font-family:var(--title);font-size:32px;color:var(--cream);line-height:1.2}
 #aud .cv-role{display:inline-block;margin-top:8px;background:var(--claw-yellow);color:var(--midnight)!important;font-weight:700;border-radius:999px;padding:3px 14px;font-size:15px}
 #aud .cv-sec + .cv-sec{margin-top:18px}
@@ -1083,7 +1091,7 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
 @media (min-width:900px){
   #aud .cv{grid-template-columns:260px 1fr;gap:40px;padding:34px 40px}
   #aud .cv-id{border-right:2px solid var(--deep-blue);padding-right:30px}
-  #aud .cv-id img{width:150px;height:150px}
+  #aud .cv-id img{width:112px;height:112px}
   #aud .cv-id h2{font-size:40px}
   #aud .cv-jobs{grid-template-columns:repeat(4,1fr)}
 }
@@ -1133,6 +1141,17 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
 #stage .cvh li::before{background:var(--sky-blue)}
 #stage .cvh li i{border-bottom-color:rgba(175,195,240,.28)}
 #stage .cvh li span{color:var(--mist)}
+#stage .ime-card{height:auto;margin:auto 0;gap:0;align-items:stretch;padding:40px 60px}
+#stage .ime-card .ime-l{width:auto;max-width:420px;align-items:flex-start;text-align:left;justify-content:flex-start;padding-right:60px;margin-right:60px;border-right:3px solid var(--deep-blue)}
+#stage .ime-card .ime-av{width:150px;height:150px;margin:8px 0 28px 8px}
+#stage .ime-handle{margin-top:16px;font:800 26px Nunito,var(--body);color:var(--mist);letter-spacing:.02em}
+#aud .cv-handle{margin-top:8px;font:800 15px Nunito,var(--body);color:var(--mist)}
+#stage .ime-card .ime-l h1{font-size:68px;line-height:1.15;white-space:nowrap}
+#stage .ime-card .ime-l p{margin-top:18px}
+#stage .ime-card .cvh{background:none;border:0;box-shadow:none;padding:0;justify-content:center}
+#stage .ime-card .cvh h4{color:var(--sky-blue);border-bottom:3px solid var(--deep-blue)}
+#stage .ime-card .cvh li::before{background:var(--claw-yellow)}
+#stage .ime-card .cvh li span{color:var(--claw-yellow)}
 </style>
 </head>
 <body>
@@ -1562,7 +1581,7 @@ function genreRoll(btn){
   if(root){ const ta = root.querySelector('textarea[data-blank="g_genre"]'); if(ta){ ta.value = `${t}（用 ${e}）`; ta.dispatchEvent(new Event('input')); } }
 }
 const PG_QUALITY = `【質感要求】
-- 場景小而精緻：像一個可以走進去的立體模型（diorama），大約一個房間或一個街角大，邊緣用懸浮島、矮牆或植物自然收住。寧可小，每個角落都要有細節
+- 場景小而精緻：像一個可以走進去的立體模型（diorama），大約一個房間或一個街角大，邊緣用懸浮島、矮牆或植物收住；每個角落放 2～3 個小道具
 - 先定一組 4～5 色的配色和一個時間點（例如黃昏、雨夜、清晨），所有物件都照這組顏色，不用預設的純紅純綠
 - 渲染：開抗鋸齒、ACESFilmic 色調映射、sRGB 輸出、柔和陰影；用 RoomEnvironment 當環境光，材質用 MeshStandardMaterial 並調整粗糙度
 - 光影：一盞暖色主光加一盞冷色補光，加上和天空同色的霧；燈、窗戶、招牌用自發光材質，配一點點 bloom
@@ -1596,32 +1615,33 @@ const PG_MONSTER = `我想把自己的故事變成一隻小怪獸，等一下要
 【第二步：找出情緒原型】
 從故事裡抓出最核心的情緒，變成一個「情緒原型」。
 用四行介紹：個性、它最怕什麼、它最想要什麼、它的特殊能力。
-再幫它設計外型。它是一隻現實世界不存在的魔法生物，看第一眼要讓人「哇」一聲：
-- 混種：用一種動物的輪廓當起點，融進故事裡的一樣東西和一種魔法物質，例如身體是攤開的書頁、眼睛是兩盞燭火的貓頭鷹靈；尾羽是一片片聚光燈、羽毛邊緣在融化成星塵的孔雀；耳朵是兩根沙漏、跑過的地方留下時間碎片的兔子
-- 異界特徵：至少兩個現實裡不可能出現的細節，例如半透明的身體裡有一座小城市、角是會生長的水晶、影子是另一種形狀
-- 情緒線索：把情緒放進身體和魔法的樣子，例如焦慮時光會閃爍、開心時身上開花
-- 故事道具：故事裡的一樣小東西，被魔法改造過，例如會飄浮的遙控器、發光的便當盒
-規則：不能一看就是某種現實動物，非現實的部分要佔一半以上。
-用四行寫出這四點，並說明為什麼這樣選。
-最後幫它取一個童話角色的名字，像繪本裡會出現的主角：「它的個性或習慣＋它的樣子＋一個可愛的名字」，例如：口袋裡藏著星星的燭火貓頭鷹咕咕、不敢抬頭的聚光燈孔雀波波、總是說沒關係的沙漏兔嚕嚕。
-只給我一個設計，不要列多個方案。這一步只用文字描述，不要生成圖片，也不要搜尋或附上任何網路圖片。
-然後問我：「這個原型像不像你？哪裡不像？」我說像了才往下。
+再設計它的外型，寫成四行：
+- 輪廓：選一種動物當輪廓，身體的一個部位換成故事裡的一樣東西，再用一種魔法物質做成。例如：身體是攤開的書頁、眼睛是兩盞燭火的貓頭鷹；尾羽是一盞盞聚光燈、羽毛邊緣化成星塵的孔雀；耳朵是兩只沙漏的兔子
+- 異界特徵：加一到兩個現實不存在的細節，其他部位保持原本動物的樣子。例如：半透明的肚子裡有一座小城市、會長大的水晶角
+- 情緒線索：用姿勢、表情和身上的光來表現情緒。例如：焦慮時身上的光一閃一閃、開心時背上冒出小花
+- 故事道具：拿著或戴著故事裡的一樣小東西，加上一點魔法。例如：飄在身旁的遙控器、會發光的便當盒
+每一行後面用一句話說明，它對應到故事裡的哪個部分。
+最後幫它取名字，格式是「個性或習慣＋外型＋暱稱」，例如：口袋裡藏著星星的燭火貓頭鷹咕咕、不敢抬頭的聚光燈孔雀波波、總是說沒關係的沙漏兔嚕嚕。
+只給一個設計。這一步只用文字，不要生成圖片，也不要搜尋或附上任何網路圖片。
+寫完不用問我，直接進到第三步。
 
 【第三步：畫成角色卡】
-先只說一句：「你的情緒正在甦醒⋯⋯」，不要先描述它長什麼樣子，把驚喜留給圖片。
-然後由你從零畫出一張全新的直式童話角色卡，不用問我畫風：
+先只說一句「你的情緒正在甦醒⋯⋯」，不描述它的長相，接著直接畫圖。
+畫一張全新的直式角色卡，不用問我畫風：
 - 你有內建的圖像生成功能（例如 ChatGPT 的「建立圖像」、Gemini 的「生成圖片」），就用它來畫
-- 你不能生成圖片的話（例如 Claude），就用 SVG 親手畫一張精緻的角色卡，做成我可以預覽和下載的檔案，盡量做出筆觸、光暈和層次
-不要用網路搜尋，不要拿任何現成的圖片或參考圖。
-- 畫風：童話繪本插畫，溫暖的油畫粉彩筆觸，看得到紙張和畫布紋理；色調柔和偏暖，以琥珀、奶油、霧藍、暮紫為主
-- 角色：照第二步設計的混種、異界特徵、情緒線索和故事道具畫，每一項都要看得出來；它是奇幻生物，不是一隻普通動物，要有讓人驚艷的造型和細節，像奇幻電影的生物設定圖
-- 氛圍：要讓人覺得推開一扇門就進入另一個世界，空氣裡有漂浮的光點、符文或微光
-- 背景：故事發生的場景，但被魔法改寫過，例如教室的黑板長出藤蔓、球場上空飄著星星，像黃昏或夜晚的繪本畫面
-- 避免：光滑的 3D 渲染、寫實毛髮、塑膠或玩偶質感、長睫毛的卡通大眼、滿版亮粉和閃光；整張要像手繪的繪本插畫，筆觸看得到
-- 卡框：復古金棕色圓角邊框，上方橫幅寫它的名字，下方寫兩三個個性關鍵字，文字一律用繁體中文
+- 你不能生成圖片的話（例如 Claude），就用 SVG 畫，做成我可以預覽和下載的檔案；用漸層和柔和的模糊做出粉彩質感
+不要用網路搜尋，不要用任何現成的圖片或參考圖。
+繪圖規格：
+- 畫風：童話繪本插畫，油畫粉彩筆觸，看得到紙張紋理；配色以琥珀、奶油、霧藍、暮紫為主
+- 角色：照第二步的四行外型畫，輪廓、異界特徵、情緒線索、故事道具都要畫出來；輪廓簡單清楚，縮小看也認得出來
+- 構圖：角色置中，佔畫面一半以上；周圍最多三個小光點，不放其他書本、紙張、星星或小物
+- 背景：一兩個元素暗示故事發生的地方，例如一塊黑板、一盞路燈；背景比角色暗、比角色模糊，大面積是單純的顏色
+- 光線：一個柔和的光源打在角色身上，不加金色光暈、閃光和亮粉
+- 避免：光滑的 3D 渲染、寫實毛髮、塑膠或玩偶質感、長睫毛的卡通大眼
+- 卡框：細的金棕色圓角邊框，沒有花紋和緞帶；上方寫名字，下方寫兩三個個性關鍵字，文字用繁體中文
 - 不要出現任何現有動畫、遊戲角色或品牌標誌
-圖出來之後，揭曉它和我的連結：挑三個細節，每個用一句話對回我故事裡的一個瞬間，例如「這對沙漏耳朵，是你那晚一直盯著時間的樣子」。
-最後讓小怪獸用第一人稱對我說一句話，關於它一直都在我身上。
+圖畫好之後，挑三個細節，每個用一句話對回我故事裡的一個瞬間，例如「這對沙漏耳朵，是你那晚一直盯著時間的樣子」。
+接著讓小怪獸用第一人稱對我說一句話，內容是它在那個故事裡怎麼陪著我。
 說完再問我要不要調整。
 
 【第四步：遊戲用的立繪】
@@ -1948,7 +1968,7 @@ function mdView(t){
 const SLIDES = [
   {id:'cover', type:'cover', kicker:'AI 應用工作坊：Codex 校園實戰', title:'誰說文組不能玩 AI？', sub:'從聊天到做事：打造你的專屬 AI 神隊友！',
    notes:'開場前 5 分鐘就投影這頁，請大家用電腦打開 tylia.tw/ai。按 Q 可以把網址放大到全螢幕。'},
-  {id:'me', type:'intro', name:'lia', role:'跨文組的工程師', avatar:'assets/lia.jpg', rows:[['現在','國立清華大學 學習科學與科技研究所 碩三'],['經歷',['嘖嘖 Zeczec|軟體工程師','Zuyou|網頁工程師','SHOPLINE|軟體工程師','Backer-Founder|全端工程師'], 'jobs'],['獎項',['AWS Summit Taipei 2026 AI Hackathon 第三名','梅竹黑客松 台積電組 第一名']]], notes:'軟體工程師七年：Backer-Founder（Backme 群眾募資）→ SHOPLINE（電商）→ Zuyou（租屋平台）→ 嘖嘖（群眾募資）。'},
+  {id:'me', type:'intro', name:'余采鈴 lia', role:'跨文組的工程師', handle:'@tyliatw', avatar:'assets/lia.jpg', rows:[['現在','國立清華大學 學習科學與科技研究所 碩三'],['經歷',['嘖嘖 Zeczec|軟體工程師','租寓 Zuyou|網頁工程師','SHOPLINE|軟體工程師','貝殼放大|全端工程師'], 'jobs'],['獎項',['AWS Summit Taipei 2026 AI Hackathon 第三名','梅竹黑客松 台積電組 第一名']],['興趣','做研究、下廚、愛排球少年']], notes:'軟體工程師七年：貝殼放大（Backme 群眾募資）→ SHOPLINE（電商）→ 租寓 Zuyou（租屋平台）→ 嘖嘖（群眾募資）。'},
   {id:'howto', type:'cards', kicker:'BEFORE WE START', title:'今天怎麼上課', cols:4, cards:[
     {i:'link', h:'輸入網址加入', p:'用電腦在網址列輸入 tylia.tw/ai，等一下的咒語都在這裡複製。'},
     {i:'sparkle', h:'跟隨或自由', p:'「跟隨」會跟著台上翻頁；「自由」可以自己往回看。'},
@@ -2704,7 +2724,7 @@ function hostSlide(sl){
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>${sl.sub ? `<p class="s-sub">${esc(sl.sub)}</p>` : ''}
       <div class="s-grid${sl.compact ? ' compact' : ''}${sl.pick && !sl.pick.at ? ' picking' : ''}"${sl.pick && sl.pick.at ? ` data-pickat="${sl.pick.at}"` : ''} style="grid-template-columns:repeat(${sl.cols},1fr)">
         ${sl.cards.map((c, i) => `<div class="arcade s-card${sl.tall ? ' s-tall' : ''}${sl.pick && sl.pick.i === i ? ' pick-me' : ''}">${c.i ? `<div class="s-tall-ic">${ico(c.i, 54)}</div>` : '<div class="pixel-band" style="margin-bottom:18px;width:60%"></div>'}<div class="num">0${i+1}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.tag ? `<span class="s-tall-tag">${esc(c.tag)}</span>` : ''}</div>`).join('')}
-      </div>${sl.uses ? `<div class="sk-uses"${sl.build ? ' data-step="1"' : ''}><p>${esc(sl.uses.label)}</p><div>${sl.uses.items.map(([h, e]) => `<span><b>${esc(h)}</b>${esc(e)}</span>`).join('')}</div></div>` : ''}${sl.foot ? `<div style="margin-top:34px;display:flex;justify-content:center"><div style="background:var(--claw-yellow);color:var(--midnight);font-family:var(--title);font-weight:700;font-size:40px;padding:16px 44px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)">${esc(sl.foot)}</div></div>` : ''}${sl.ex ? [].concat(sl.ex).map((ex, k) => `<div style="margin-top:${k ? 14 : 30}px;display:flex;align-items:center;gap:18px"><span style="flex:none;font-size:28px;background:var(--claw-yellow);color:var(--midnight);padding:6px 20px;border-radius:999px;border:3px solid var(--ink);font-weight:800">${k ? '再一個' : '舉個'} 🌰</span><b style="font-size:30px;color:var(--cream)">${esc(ex.name)}</b><span style="font-size:22px;color:var(--mist)">${esc(ex.note)}</span><a class="s-url" href="${esc(ex.url)}" target="_blank" rel="noopener" style="padding:8px 18px;margin-left:auto"><span class="dot"></span><b style="font-size:20px">${esc(ex.url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</b></a></div>`).join('') : ''}`;
+      </div>${sl.uses ? `<div class="sk-uses"${sl.build ? ' data-step="1"' : ''}><p>${esc(sl.uses.label)}</p><div>${sl.uses.items.map(([h, e]) => `<span><b>${esc(h)}</b>${esc(e)}</span>`).join('')}</div></div>` : ''}${sl.foot ? `<p class="y-foot">${esc(sl.foot)}</p>` : ''}${sl.ex ? [].concat(sl.ex).map((ex, k) => `<div style="margin-top:${k ? 14 : 30}px;display:flex;align-items:center;gap:18px"><span style="flex:none;font-size:28px;background:var(--claw-yellow);color:var(--midnight);padding:6px 20px;border-radius:999px;border:3px solid var(--ink);font-weight:800">${k ? '再一個' : '舉個'} 🌰</span><b style="font-size:30px;color:var(--cream)">${esc(ex.name)}</b><span style="font-size:22px;color:var(--mist)">${esc(ex.note)}</span><a class="s-url" href="${esc(ex.url)}" target="_blank" rel="noopener" style="padding:8px 18px;margin-left:auto"><span class="dot"></span><b style="font-size:20px">${esc(ex.url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</b></a></div>`).join('') : ''}`;
     case 'mood': return `
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>
       <div class="md-wrap"><div class="md-grid">${sl.options.map(([e, l], i) => `<div class="md-tile arcade" data-mood="${i}"><span class="md-e">${e}</span><b>${esc(l)}</b><span class="md-c">0</span></div>`).join('')}</div>
@@ -2719,7 +2739,7 @@ function hostSlide(sl){
         <div style="text-align:center;width:330px;align-self:center">${urlBox(34, '在網址列輸入後投票')}</div>
       </div>`;
     case 'intro': return `
-      <div class="ime"><div class="ime-l">${sl.avatar ? `<img class="ime-av" src="${sl.avatar}" alt="lia 的大頭貼">` : ''}<h1>${esc(sl.name)}</h1><p>${esc(sl.role)}</p></div>
+      <div class="ime ime-card arcade"><div class="ime-l">${sl.avatar ? `<img class="ime-av" src="${sl.avatar}" alt="lia 的大頭貼">` : ''}<h1>${esc(sl.name)}</h1><p>${esc(sl.role)}</p>${sl.handle ? `<span class="ime-handle">${esc(sl.handle)}</span>` : ''}</div>
       <div class="ime-r cvh">${sl.rows.map(([k, v, m]) => `<section><h4>${esc(k)}</h4><ul class="${m === 'jobs' ? 'cvh-tl' : ''}">${[].concat(v).map(x => { const [c, t] = String(x).split('|'); return t ? `<li><b>${esc(c)}</b><i></i><span>${esc(t)}</span></li>` : `<li><b>${esc(c)}</b></li>`; }).join('')}</ul></section>`).join('')}</div></div>`;
     case 'quest': return `
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>
@@ -3263,7 +3283,7 @@ function initAudience(){
       case 'pains': return head(sl.kicker, sl.title) + `<div class="a-card arcade">${PAINS.slice(1).map((p, i) => `<div style="margin-top:${i?10:0}px"><div style="display:flex;justify-content:space-between;font-size:14px;gap:8px"><span>${CIRCLED[i+1]} ${esc(p.t)}</span><b>${p.n}</b></div><div class="live-bar" style="height:12px;border-width:2px"><i style="width:${p.n/56*100}%;background:var(--sky-blue)"></i></div></div>`).join('')}</div><p class="a-sub" style="margin-top:12px">${esc(sl.wants)}</p>`;
       case 'quote': return head(sl.kicker, sl.title) + `<div class="a-card" style="background:var(--cream);color:var(--midnight);border:3px solid var(--ink);border-radius:var(--radius-m);box-shadow:0 6px 0 var(--ink)"><p style="font-family:var(--title);font-size:21px;font-weight:700;line-height:1.7;color:var(--midnight)">「${esc(sl.quote)}」</p>${sl.cite ? `<p style="margin-top:12px;font-size:14px;color:#5a5048">${esc(sl.cite)}${sl.of ? '・' + esc(sl.of) : ''}</p>` : ''}</div>${sl.ask ? `<p style="margin-top:16px;font-family:var(--title);font-weight:700;color:var(--claw-yellow);font-size:18px">${esc(sl.ask)}</p>` : ''}`;
       case 'intro': { const sec = ([k, v, t]) => `<section class="cv-sec"><h4>${esc(k)}</h4><ul class="cv-list${t === 'jobs' ? ' cv-tl' : ''}">${[].concat(v).map(x => { const [c, ro] = String(x).split('|'); return `<li><b>${esc(c)}</b>${ro ? `<i></i><span>${esc(ro)}</span>` : ''}</li>`; }).join('')}</ul></section>`;
-        return `<div class="a-card arcade cv"><div class="cv-id">${sl.avatar ? `<img src="${sl.avatar}" alt="lia 的大頭貼">` : ''}<h2>${esc(sl.name)}</h2><p class="cv-role">${esc(sl.role)}</p></div><div class="cv-main">${sl.rows.map(sec).join('')}</div></div>`; }
+        return `<div class="a-card arcade cv"><div class="cv-id">${sl.avatar ? `<img src="${sl.avatar}" alt="lia 的大頭貼">` : ''}<h2>${esc(sl.name)}</h2><p class="cv-role">${esc(sl.role)}</p>${sl.handle ? `<span class="cv-handle">${esc(sl.handle)}</span>` : ''}</div><div class="cv-main">${sl.rows.map(sec).join('')}</div></div>`; }
       case 'quest': return head(sl.kicker, sl.title) + `<div class="a-card arcade"><ol class="a-quest">${sl.qs.map((q, i) => { const s = SLIDES.find(x => x.type === 'section' && x.n === i + 1) || {}; return `<li><b>${esc(q)}</b><span>→ 第 ${s.n} 站：${esc(s.name || '')}${s.extra ? '＋做遊戲' : ''}</span></li>`; }).join('')}</ol></div>`;
       case 'formula': return head(sl.kicker, sl.title, sl.ref ? '參考：' + sl.ref : '') + sl.rows.map(([t, g], i) => { const c = PF_COL[i % PF_COL.length]; return `<div class="a-card" style="background:${c[1]};border:2px solid ${c[2]};border-radius:14px;color:#2B2622"><span style="display:inline-block;color:#fff;background:${c[0]};border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700">${esc(g)}</span><p style="margin-top:6px;color:#2B2622;font-size:15px;white-space:pre-line">${esc(t)}</p></div>`; }).join('');
       case 'smart': return `<div class="a-card arcade"><h3>${esc(sl.l1)}</h3><p style="font-size:12px;margin-top:4px">${esc(sl.cite)}</p><h3 style="margin-top:12px">${esc(sl.l2)}</h3><p style="margin-top:12px;font-size:18px"><s style="opacity:.6">${esc(sl.strike)}</s> → <b style="color:var(--claw-yellow)">${esc(sl.fix)}</b></p></div>`;
