@@ -1162,7 +1162,7 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
     <span><span class="hud-dot"></span>在線 <b id="hPresence">0</b> 人</span>
     <span>第 <b id="hNum">1</b> / <b id="hTotal">1</b> 頁</span>
     <span id="hSlideLab">本頁</span> <b id="hSlideTime" style="margin-left:-8px">0:00</b>
-    <span>總時間 <b id="hTotalTime">0:00</b></span>
+    <span id="hTotalReset" title="點一下歸零" style="cursor:pointer">總時間 <b id="hTotalTime">0:00</b> <i style="font-style:normal;opacity:.6">↺</i></span>
     <span id="hMode"></span>
     <span class="sp"></span>
     <button class="btn btn-ghost" id="hRecall" title="R">請大家回到同步</button>
@@ -2463,6 +2463,7 @@ function initHost(){
   const stage = document.getElementById('stage');
   let cur = Math.min(store.get('ws_host_slide_' + ROOM, 0), SLIDES.length - 1);
   let slideStart = now(), totalStart = store.get('ws_host_start_' + ROOM, null);
+  document.getElementById('hTotalReset').onclick = () => { totalStart = cur > 0 ? now() : null; store.set('ws_host_start_' + ROOM, totalStart); document.getElementById('hTotalTime').textContent = '0:00'; toast('總時間歸零了'); };
   let S = {};
   const WT = {slide:null, total:0, spent:0, t0:0, run:false};
   const wtLeft = () => WT.total - WT.spent - (WT.run ? (now() - WT.t0) / 1000 : 0);
