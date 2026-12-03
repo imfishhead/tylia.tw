@@ -13,7 +13,7 @@
   使用說明
   ------------------------------------------------------------
   講師端：index.html?role=host
-  觀眾端：index.html          （現場短網址 tylia.tw/ai 會轉到這裡）
+  觀眾端：index.html
   分場次：兩端都加 &room=場次名稱，例如 ?role=host&room=nthu1120
 
   同步模式（自動判斷）
@@ -1176,7 +1176,7 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
     <span id="hMode"></span>
     <span class="sp"></span>
     <button class="btn btn-ghost" id="hRecall" title="R">請大家回到同步</button>
-    <button class="btn btn-ghost" id="hQR" title="Q">網址</button>
+    <button class="btn btn-ghost" id="hQR" title="Q" style="display:none">網址</button>
     <button class="btn btn-ghost" id="hNotesBtn" title="N">備註</button>
     <button class="btn btn-ghost" id="hFull" title="F">全螢幕</button>
     <button class="btn btn-ghost" id="hPrev">←</button>
@@ -1221,7 +1221,6 @@ function QS_FORCE_REMOTE(){ return new URLSearchParams(location.search).get('syn
 
 const QS = new URLSearchParams(location.search);
 const ROLE = PREVIEW ? (location.hash === '#aud' ? 'audience' : 'host') : QS.get('role') === 'host' ? 'host' : 'audience';
-const SHORT_URL = 'tylia.tw/ai';   // 現場請大家在網址列輸入的短網址
 const DEFAULT_ROOM = 'nthu-6a1000';   // 上課用的房間名稱，不好猜就好
 const ROOM = (QS.get('room') || DEFAULT_ROOM).replace(/[^\w-]/g, '') || DEFAULT_ROOM;
 
@@ -1980,10 +1979,10 @@ function mdView(t){
 }
 const SLIDES = [
   {id:'cover', type:'cover', kicker:'AI 應用工作坊：Codex 校園實戰', title:'誰說文組不能玩 AI？', sub:'從聊天到做事：打造你的專屬 AI 神隊友！',
-   notes:'開場前 5 分鐘就投影這頁，請大家用電腦打開 tylia.tw/ai。按 Q 可以把網址放大到全螢幕。'},
+   notes:'開場前 5 分鐘就投影這頁，請大家用電腦打開學員版網址。'},
   {id:'me', type:'intro', name:'余采鈴 lia', role:'跨文組的工程師', handle:'@tyliatw', avatar:'assets/lia.jpg', rows:[['現在','國立清華大學 學習科學與科技研究所 碩三'],['經歷',['嘖嘖 Zeczec|軟體工程師','租寓 Zuyou|網頁工程師','SHOPLINE|軟體工程師','貝殼放大|全端工程師'], 'jobs'],['獎項',['AWS Summit Taipei 2026 AI Hackathon 第三名','梅竹黑客松 台積電組 第一名']],['興趣','做研究、下廚、愛排球少年']], notes:'軟體工程師七年：貝殼放大（Backme 群眾募資）→ SHOPLINE（電商）→ 租寓 Zuyou（租屋平台）→ 嘖嘖（群眾募資）。'},
   {id:'howto', type:'cards', kicker:'BEFORE WE START', title:'今天怎麼上課', cols:4, cards:[
-    {i:'link', h:'輸入網址加入', p:'用電腦在網址列輸入 tylia.tw/ai，等一下的咒語都在這裡複製。'},
+    {i:'link', h:'輸入網址加入', p:'用電腦打開學員版網址，等一下的咒語都在這裡複製。'},
     {i:'sparkle', h:'跟隨或自由', p:'「跟隨」會跟著台上翻頁；「自由」可以自己往回看。'},
     {i:'copy', h:'一鍵複製咒語', p:'有空格的咒語，在上方填好，再按複製。'},
     {i:'check', h:'按下完成', p:'做完練習按一下，讓台上知道大家的進度。'}],
@@ -2600,7 +2599,7 @@ function initHost(){
     if(sl.type === 'wall'){
       const box = stage.querySelector('#wallBox'); if(!box) return; const all = Object.values(S.sites || {}).sort((a, b) => (a.t || 0) - (b.t || 0)), sites = all.slice(-10);
       const key = all.length + '|' + sites.map(x => x.url + x.name).join('|'); if(box.dataset.key === key) return; box.dataset.key = key;
-      const more = stage.querySelector('#wallMore'); if(more) more.textContent = all.length > 10 ? `共 ${all.length} 個網站，最新的 10 個在這裡，全部在 tylia.tw/ai` : '';
+      const more = stage.querySelector('#wallMore'); if(more) more.textContent = all.length > 10 ? `共 ${all.length} 個網站，最新的 10 個在這裡，全部在學員版` : '';
       box.innerHTML = sites.length ? sites.map(x => `<div class="arcade s-card" style="padding:14px 14px 16px">${thumbHTML(x)}<h3 style="font-size:22px;margin:0">${esc(x.name || '匿名玩家')}</h3><p style="font-size:14px;color:var(--sky-blue);word-break:break-all;margin-top:4px">${esc(x.url)}</p></div>`).join('')
         : `<div class="arcade s-card" style="grid-column:1/-1;text-align:center"><p style="font-size:26px">等第一個網址出現⋯⋯　在「發佈」頁送出你的網址</p></div>`;
       fitThumbs(box);
@@ -2640,12 +2639,7 @@ function initHost(){
   }, 1000);
 
   const qrO = document.getElementById('qrOverlay');
-  const toggleQR = () => {
-    if(qrO.classList.contains('hidden')){
-      qrO.innerHTML = `<p>打開電腦瀏覽器，在網址列輸入</p><a class="s-url" href="https://${esc(SHORT_URL)}" target="_blank" rel="noopener" style="padding:28px 56px"><span class="dot" style="width:22px;height:22px"></span><b style="font-size:110px">${esc(SHORT_URL)}</b></a>` + (location.protocol === 'file:' ? '<p class="warn">目前是本機檔案，放上網路後學生才連得到</p>' : '');
-    }
-    qrO.classList.toggle('hidden');
-  };
+  const toggleQR = () => {};
   qrO.onclick = toggleQR;
   const toggleNotes = () => document.getElementById('notes').classList.toggle('hidden');
   const full = () => { if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
@@ -2720,7 +2714,7 @@ let JUST_DONE = null;
 const MOOD_SEEN = {}; let MOOD_T = null;
 function ckBox(on, pop){ return `<span class="ck${on ? ' on' : ''}${pop ? ' pop' : ''}" aria-hidden="true">${on ? '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</span>`; }
 function hostSlide(sl){
-  const urlBox = (fs, cap) => `<a class="s-url" href="https://${esc(SHORT_URL)}" target="_blank" rel="noopener"><span class="dot"></span><b style="font-size:${fs}px">${esc(SHORT_URL)}</b></a>${cap ? `<p style="margin-top:14px;color:var(--mist);font-size:20px;line-height:1.5">${cap}</p>` : ''}`;
+  const urlBox = () => '';
   switch(sl.type){
     case 'cover': return `
       <div style="display:flex;gap:70px;align-items:flex-start;margin-top:-20px">
@@ -2729,7 +2723,6 @@ function hostSlide(sl){
           <h1 class="s-title" style="font-size:96px;margin-top:18px">${esc(sl.title)}</h1>
           <p class="s-sub" style="font-size:40px;max-width:900px;color:var(--cream);font-family:var(--title);font-weight:700">${esc(sl.sub)}</p>
         </div>
-        <div style="text-align:center;margin-top:60px">${urlBox(52)}</div>
       </div>
       <button class="bgm-btn${BGM.on ? ' on' : ''}" data-bgm type="button"><span class="bgm-eq"><i></i><i></i><i></i></span><b>BGM</b><em>${BGM.on ? '開' : '關'}</em></button>
 `;
