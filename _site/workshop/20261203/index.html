@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>誰說文組不能玩 AI？｜AI 應用工作坊：Codex 校園實戰</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <!--
   ============================================================
   使用說明
@@ -89,7 +92,7 @@ mark.filled{background:rgba(52,172,181,.16);color:#9fe3e8}
 .cv-claw{left:1394px;top:1179px;animation:cvClaw 9s ease-in-out infinite}
 @keyframes cvRod{0%,14%{height:171px}46%,60%{height:341px}92%,100%{height:171px}}
 @keyframes cvClaw{0%,14%{transform:translateY(0)}46%,60%{transform:translateY(170px)}92%,100%{transform:translateY(0)}}
-.cv-robot{left:293px;top:1202px;width:432px;height:606px}
+.cv-robot{left:293px;top:1330px;width:432px;height:606px}
 .cv-robot>img{position:relative}
 .cv-eyes{position:absolute;inset:0;transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
 .cv-eye{transform-origin:50% 55%;transition:transform .07s ease-in}
@@ -103,6 +106,83 @@ mark.filled{background:rgba(52,172,181,.16);color:#9fe3e8}
 .cv-computer{left:837px;top:1396px}
 .cv-bottle{left:1997px;top:1483px;transform-origin:50% 96%;animation:cvWobble 3.4s ease-in-out infinite alternate}
 @keyframes cvWobble{0%{transform:rotate(-3.5deg)}100%{transform:rotate(3.5deg)}}
+.ck{display:inline-grid;place-items:center;width:24px;height:24px;border:2.5px solid currentColor;border-radius:7px;margin-right:10px;vertical-align:-5px;box-sizing:border-box}
+.ck svg{width:17px;height:17px;display:block}
+.ck.on{background:rgba(255,255,255,.18)}
+.ck.pop{animation:ckPop .35s ease-out}
+.ck.pop path{stroke-dasharray:16;stroke-dashoffset:16;animation:ckDraw .4s .12s ease-out forwards}
+@keyframes ckDraw{to{stroke-dashoffset:0}}
+@keyframes ckPop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ex-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px 12px 10px;background:var(--claw-yellow);color:var(--midnight);border:3px solid var(--ink);border-right:0;border-radius:18px 0 0 18px;box-shadow:-4px 4px 0 rgba(0,0,0,.35);cursor:pointer;font:700 15px var(--body);transition:padding .2s}
+.ex-tab:hover{padding-right:14px}
+.ex-tab.all{background:var(--sprout-teal)}
+.ex-ring{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--midnight) var(--p,0deg),rgba(13,27,62,.18) 0)}
+.ex-ring span{width:24px;height:24px;border-radius:50%;background:var(--claw-yellow);display:grid;place-items:center;font-size:13px;font-weight:800}
+.ex-tab.all .ex-ring span{background:var(--sprout-teal)}
+.ex-lbl{writing-mode:vertical-rl;letter-spacing:.12em;font-size:15px}
+.ex-n{font-size:12px;font-weight:800}
+.ex-tab.bump{animation:exBump .6s ease-out}
+@keyframes exBump{0%{transform:translateY(-50%) scale(1)}35%{transform:translateY(-50%) translateX(-6px) scale(1.12)}100%{transform:translateY(-50%) scale(1)}}
+#aEx:not(.hidden) .drawer-in{animation:exIn .28s ease-out}
+@keyframes exIn{from{transform:translateX(100%)}to{transform:none}}
+@media (max-width:760px){.ex-tab{padding:10px 5px 10px 7px;gap:6px}.ex-tab .ex-lbl{font-size:13px;letter-spacing:.05em}.ex-ring{width:30px;height:30px}.ex-ring span{width:21px;height:21px;font-size:12px}#aud #aMain{padding-right:52px!important}}
+#aEx .drawer-in{position:relative;background:var(--claw-yellow);color:var(--midnight);border-left:3px solid var(--ink);border-radius:22px 0 0 22px}
+#aEx h2{color:var(--midnight)}
+#aEx #aExSum{color:rgba(13,27,62,.75)!important}
+#aEx .toc-item{color:var(--midnight);background:rgba(255,255,255,.45);border:2px solid var(--ink);margin-bottom:8px;box-shadow:0 3px 0 rgba(13,27,62,.25);font-size:15px}
+#aEx .toc-item.cur{background:#fff;color:var(--midnight)}
+#aEx .toc-item small{color:rgba(13,27,62,.65)!important}
+#aEx .toc-item .n{border-color:var(--midnight)!important;color:var(--claw-yellow)!important}
+#aEx .toc-item .n:not(:empty){background:var(--midnight)!important}
+#aEx .ex-x{border-color:var(--midnight);color:var(--midnight)}
+.ex-x{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;border:2px solid var(--sky-blue);background:transparent;color:var(--cream);font-size:22px;line-height:1;cursor:pointer}
+.pub-car{margin:14px 0 18px}
+.pub-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pub-track::-webkit-scrollbar{display:none}
+.pub-item{flex:0 0 100%;scroll-snap-align:start;padding:4px 4px 10px;box-sizing:border-box}
+.pub-item .pub-step{margin:0;height:100%}
+.pub-big{display:block;width:100%;height:auto;margin-top:12px;border-radius:12px;border:2px solid var(--ink);background:#fff;max-height:60vh;object-fit:contain}
+.pub-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.pub-nav .btn{min-height:40px;padding:6px 16px}
+.pub-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0;cursor:pointer}
+.pub-dot.on{background:var(--ink);transform:scale(1.2)}
+.pub-tip{text-align:center;font-size:13px;opacity:.65;margin-top:6px}
+.a-uses-g{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media (min-width:640px){.a-uses-g{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.a-uses-g{grid-template-columns:repeat(3,1fr)}}
+.a-uses-g>div{border:2px dashed currentColor;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.a-uses-g b{font-size:16px}
+.a-uses-g span{font-size:14px;opacity:.75}
+.skf{display:grid;grid-template-columns:1fr 56px 1.15fr 56px 1fr;align-items:stretch;margin-top:26px;gap:0}
+.skf-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.skf-h{display:flex;align-items:center;gap:12px;font:700 26px var(--title);color:var(--cream)}
+.skf-h i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--claw-yellow);color:var(--midnight);font:800 20px Nunito,var(--body);border:3px solid var(--ink)}
+.skf-box{flex:1;background:var(--dusk);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px;min-height:430px;box-sizing:border-box}
+.skf-ar{align-self:center;text-align:center;font:800 40px Nunito,var(--body);color:var(--claw-yellow)}
+.skf-files{display:flex;flex-direction:column;gap:12px;padding:16px;border:3px dashed var(--sky-blue);border-radius:16px;flex:1;justify-content:center}
+.skf-file{display:block;background:var(--cream);color:var(--midnight);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:20px;font-weight:700;box-shadow:0 3px 0 var(--ink);animation:skfDrop .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--fd,0s)}
+@keyframes skfDrop{from{opacity:0;transform:translateY(-70px) rotate(-6deg)}to{opacity:1;transform:none}}
+.skf-me{align-self:flex-end;background:var(--sky-blue);color:var(--midnight);font-weight:800;font-size:22px;border-radius:18px 18px 4px 18px;padding:10px 18px;border:2px solid var(--ink);animation:skfDrop .6s ease 1.1s both}
+.skf-ai{background:var(--cream);color:var(--midnight);font-size:19px;line-height:1.45;border-radius:18px 18px 18px 4px;padding:10px 14px;border:2px solid var(--ink);font-weight:600}
+.skf-chips{display:flex;gap:8px;flex-wrap:wrap;padding-left:6px}
+.skf-chips span{font-size:16px;font-weight:700;padding:5px 14px;border-radius:999px;border:2px solid var(--sky-blue);color:var(--sky-blue)}
+.skf-chips span.on{background:var(--claw-yellow);border-color:var(--ink);color:var(--midnight)}
+.skf-site{background:#FBF4E6;color:var(--midnight);gap:9px;padding:0 0 16px}
+.skf-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:2px solid var(--ink);background:#EDE3CF;border-radius:19px 19px 0 0}
+.skf-bar i{width:11px;height:11px;border-radius:50%;background:#E8A39B;border:1.5px solid var(--ink)}
+.skf-bar span{margin-left:8px;font:600 14px Nunito,var(--body);opacity:.7}
+.skf-hero{height:56px;margin:4px 16px 0;border-radius:12px;background:linear-gradient(120deg,#F2B880,#E98A6B)}
+.skf-sec{margin:4px 16px 0;font-size:15px;font-weight:800;letter-spacing:.06em;opacity:.65}
+.skf-card{margin:0 16px;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;font-size:16px;font-weight:600;background:#fff}
+.skf-card b{display:inline-block;background:var(--claw-yellow);border:1.5px solid var(--ink);border-radius:999px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.skf-old{opacity:.55}
+.skf-row{display:flex;gap:10px;margin:0 16px}
+.skf-row .skf-card{margin:0;flex:1;height:58px;display:grid;place-items:center;font-size:24px;background:#E9DFCB}
+.skf-new{box-shadow:0 0 0 4px var(--claw-yellow)}
+.build .skf-new[data-step].on{animation:skfGlow 1.6s ease-out var(--d,0ms) both}
+@keyframes skfGlow{0%{box-shadow:0 0 0 0 rgba(253,194,84,.9)}40%{box-shadow:0 0 0 12px rgba(253,194,84,.35)}100%{box-shadow:0 0 0 4px var(--claw-yellow)}}
+.skf-ok{margin:auto 16px 0;font-size:16px;font-weight:800;color:#2E8B6E}
+.skf-foot{margin:28px auto 0;width:fit-content;background:var(--claw-yellow);color:var(--midnight);border:3px solid var(--ink);border-radius:999px;padding:12px 36px;font:700 28px var(--title);box-shadow:0 5px 0 var(--ink)}
 .kv-top{position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(var(--midnight),rgba(7,20,47,0))}
 .pixel-band{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--sprout-teal) 0 20%,var(--claw-yellow) 20% 40%,var(--dream-purple) 40% 60%,var(--coral) 60% 80%,var(--sky-blue) 80%)}
 @keyframes twinkle{0%,100%{opacity:.6}50%{opacity:1}}
@@ -266,7 +346,14 @@ mark.filled{background:rgba(52,172,181,.16);color:#9fe3e8}
 .gt-list{display:flex;flex-direction:column;gap:16px}
 .gt-row{display:grid;grid-template-columns:60px 1fr;gap:22px;align-items:center;padding:12px 24px}
 .gt-sw{width:60px;height:60px;border-radius:12px;background:var(--sprout-teal);border:3px solid var(--ink);display:grid;place-items:center;color:var(--midnight);font-size:40px;font-weight:900;line-height:1}
-.gt-sw::after{content:'✓'}
+.gt-sw{background:transparent;animation:gtFill .35s ease var(--gd,0ms) forwards}
+.gt-sw svg{width:42px;height:42px;fill:none;stroke:var(--midnight);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:gtDraw .45s ease-out calc(var(--gd,0ms) + 150ms) forwards}
+.gt-row{animation:gtPop .5s cubic-bezier(.3,1.5,.5,1) var(--gd,0ms)}
+.gt-out{opacity:.35;animation:gtOut .6s cubic-bezier(.3,1.5,.5,1) var(--gd,0ms) forwards}
+@keyframes gtFill{to{background:var(--sprout-teal)}}
+@keyframes gtDraw{to{stroke-dashoffset:0}}
+@keyframes gtPop{40%{transform:scale(1.025)}}
+@keyframes gtOut{0%{opacity:.35;transform:scale(.92)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
 .gt-row h3{font-family:var(--title);font-size:34px}
 .gt-row p{font-size:21px;color:var(--mist);margin-top:2px}
 .gt-out{text-align:center;padding:40px 30px}
@@ -607,6 +694,8 @@ mark.filled{background:rgba(52,172,181,.16);color:#9fe3e8}
 .prompt-foot{display:flex;gap:8px;padding:0 12px 12px;flex-wrap:wrap}
 .prompt-foot .btn{min-height:38px;padding:6px 14px;font-size:13px}
 .save-box{margin-top:16px;padding:16px}
+.a-exg{display:grid;grid-template-columns:1fr;gap:14px}.a-exg>.a-card{margin:0}
+@media(min-width:768px){.a-exg{grid-template-columns:repeat(3,1fr)}}
 .save-box textarea,.field{width:100%;min-height:120px;background:var(--floor);border:2px solid var(--deep-blue);border-radius:12px;color:var(--cream);font:inherit;font-size:14px;padding:10px 12px;resize:vertical}
 .field{min-height:44px}
 .save-box textarea:focus,.field:focus{outline:none;border-color:var(--claw-yellow);box-shadow:0 0 0 3px rgba(253,194,84,.3)}
@@ -624,6 +713,28 @@ mark.filled{background:rgba(52,172,181,.16);color:#9fe3e8}
 .toc-item .n{font-family:"Nunito",var(--body);font-weight:800;width:26px;color:var(--sky-blue)}
 .poll-opt{display:flex;width:100%;text-align:left;align-items:center;gap:10px;padding:14px 16px;margin-top:10px;border-radius:16px;border:2px solid var(--deep-blue);font-size:16px;min-height:52px}
 .poll-opt.on{border-color:var(--claw-yellow);background:rgba(253,194,84,.12)}
+.md-wrap{display:flex;gap:60px;margin-top:34px;flex:1;min-height:0}
+.md-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.md-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 16px;text-align:center;transition:border-color .3s,background .3s}
+.md-tile .md-e{font-size:96px;line-height:1.1;transform:scale(calc(1 + var(--s,0) * .7));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.md-tile b{font-size:26px;color:var(--cream)}
+.md-tile .md-c{font:900 40px Nunito,var(--body);color:var(--claw-yellow)}
+.md-tile.top{border-color:var(--claw-yellow);background:rgba(253,194,84,.14)}
+.md-hint{margin-top:18px;font-size:22px;line-height:1.5;color:var(--mist)}
+.md-fly{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.md-p{position:absolute;transform:translate(-50%,0);opacity:0;animation:mdFly 2.6s ease-out forwards}
+@keyframes mdFly{0%{opacity:0;transform:translate(-50%,0) scale(.4)}12%{opacity:1;transform:translate(-50%,-40px) scale(1.1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-560px) scale(.9) rotate(var(--r))}}
+.md-a{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:768px){.md-a{grid-template-columns:repeat(3,1fr)}}
+.md-b{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:18px;border:2px solid var(--deep-blue);background:rgba(255,255,255,.03);color:inherit;font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.md-b .md-be{font-size:46px;line-height:1.1}
+.md-b.on{border-color:var(--claw-yellow);background:rgba(253,194,84,.14)}
+.md-b.hit .md-be{animation:mdHit .25s ease-out}
+@keyframes mdHit{50%{transform:scale(1.3)}}
+.md-pa{position:absolute;left:50%;top:10px;font-size:34px;pointer-events:none;animation:mdUp 1.1s ease-out forwards}
+@keyframes mdUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),-110px) scale(1.3)}}
+.md-n{margin-top:14px;text-align:center;font-size:14px;color:var(--mist)}.md-n b{color:var(--claw-yellow);font-size:18px}
+#aud.lab .md-b{border-color:#F0BE8C;background:#fff}
 .style-card{margin-top:14px;overflow:hidden}
 .swatches{display:flex;height:46px}
 .swatches span{flex:1}
@@ -1053,7 +1164,6 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
     <div class="seg" role="group" aria-label="瀏覽模式">
       <button id="aFollow">跟隨</button><button id="aFree">自由</button>
     </div>
-    <button class="icon-btn" id="aExBtn" aria-label="練習清單">練習</button>
     <button class="icon-btn" id="aKitBtn" aria-label="素材包">素材包</button>
   </div>
   <main id="aMain"></main>
@@ -1064,12 +1174,13 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
     <button class="btn btn-ghost" id="aNext" aria-label="下一頁">→</button>
   </nav>
   <div id="aToc" class="drawer hidden"><div class="drawer-in"><h2>目錄</h2><div id="aTocList"></div></div></div>
-  <div id="aEx" class="drawer hidden"><div class="drawer-in"><h2>練習清單</h2><p id="aExSum" style="color:var(--mist);font-size:14px;margin-bottom:12px"></p><div id="aExList"></div></div></div>
+  <button id="aExBtn" class="ex-tab" type="button" aria-label="練習清單"></button>
+  <div id="aEx" class="drawer hidden"><div class="drawer-in"><button class="ex-x" type="button" aria-label="關閉" data-exclose>×</button><h2>練習清單</h2><p id="aExSum" style="color:var(--mist);font-size:14px;margin-bottom:12px"></p><div id="aExList"></div></div></div>
   <div id="aKit" class="drawer hidden"><div class="drawer-in" id="aKitIn"></div></div>
 </div>
 <div id="toast"></div>
 
-<script>window.WS_PREVIEW = true;</script>
+<script>window.WS_PREVIEW = location.protocol === 'file:' || ['localhost','127.0.0.1'].includes(location.hostname);</script>
 <script>
 /* ============================================================
    設定
@@ -1404,14 +1515,24 @@ const P4 = `請幫我做一個個人網站，讓教授和實習主管認識我�
 請嚴格照著這個資料夾裡的 DESIGN.md 做：顏色、字體、版型、圓角，都用它定義的值。
 
 【技術要求】
-- 在目前的資料夾建立 index.html，所有樣式都寫在這一個檔案裡
-- 注意 mobile-first，但手機和電腦都要好看
-- 字體使用 Google Fonts
-- 圖片先用色塊或簡單的幾何圖形代替，標示「這裡放照片」
+- 在目前的資料夾建立單一 index.html，CSS 寫在同一個檔案裡
+- RWD、mobile-first：先寫手機版，再用 media query 加平板（768px）和桌機（1024px）斷點，手機和桌機都要好看
+- 字體使用 Google Fonts；字級用 clamp() 設上限，首頁大標在桌機最多兩行、不能被導覽列蓋住
+- 圖片先用 placeholder 色塊或簡單的幾何圖形代替，標示「這裡放照片」
 - 做好後告訴我怎麼用瀏覽器打開預覽
+
+【質感要求】
+請用資深網頁設計師的標準來做，不要做成通用模板：
+- 字體層級清楚：大標、小標、內文、註解至少四級，內文 16～18px、行高 1.7，每行不超過 40 個中文字
+- 間距用 8px 的倍數，區塊上下留白要大方，內容放在最大寬度約 1100px 的容器裡
+- 每個區塊的版型要有變化，不要全部都是一樣的置中卡片
+- 加上克制的動態：捲動時區塊淡入上移、連結和按鈕有 hover 狀態，記得支援 prefers-reduced-motion
+- 細節：導覽列捲動後縮小並加底線、目前所在區塊在導覽列標示出來、頁尾放更新日期
 
 【頁面結構】
 首頁標語 → 關於我 → 經歷 → 作品 → 我正在關注的事 → 聯絡
+
+做完第一版後，請用手機寬度 375px 和桌機寬度 1440px 各檢查一次，把看起來廉價或擁擠的地方自己修掉，再交給我。
 
 動手之前，請先問我最多 3 個問題確認方向，確認後再做出第一版。`;
 
@@ -1440,40 +1561,108 @@ function genreRoll(btn){
   const root = box.closest('.a-slide');
   if(root){ const ta = root.querySelector('textarea[data-blank="g_genre"]'); if(ta){ ta.value = `${t}（用 ${e}）`; ta.dispatchEvent(new Event('input')); } }
 }
+const PG_QUALITY = `【質感要求】
+- 場景小而精緻：像一個可以走進去的立體模型（diorama），大約一個房間或一個街角大，邊緣用懸浮島、矮牆或植物自然收住。寧可小，每個角落都要有細節
+- 先定一組 4～5 色的配色和一個時間點（例如黃昏、雨夜、清晨），所有物件都照這組顏色，不用預設的純紅純綠
+- 渲染：開抗鋸齒、ACESFilmic 色調映射、sRGB 輸出、柔和陰影；用 RoomEnvironment 當環境光，材質用 MeshStandardMaterial 並調整粗糙度
+- 光影：一盞暖色主光加一盞冷色補光，加上和天空同色的霧；燈、窗戶、招牌用自發光材質，配一點點 bloom
+- 造型：用圓角方塊（RoundedBoxGeometry）、圓柱和球拼出統一的低多邊形風格，邊角不要銳利；地上放小道具（植物、書、燈、箱子）把空間填滿
+- 動態：讓場景有活著的感覺，例如飄動的光點、搖晃的植物、NPC 的待機呼吸；移動、對話框出現、撿東西都用緩動，不要瞬間跳
+- 介面：半透明圓角卡片、柔和陰影，字體用 Google Fonts 的 Noto Sans TC；開場有標題畫面，按開始後鏡頭緩緩推進到主角身後
+- 音效：用 Web Audio 做輕柔的腳步聲和提示音，背景環境音可以開關
+- 做完自我檢查：瀏覽器 console 沒有錯誤，手機寬度和電腦寬度各看一次，畫面維持順暢`;
+
 const PG_SPEC = `【一定要有】
-- 用 Three.js 做 3D 場景，從 CDN 載入，做成單一 HTML 檔，存在目前的資料夾
+- 做成單一 HTML 檔，存在目前的資料夾；用 importmap 從 jsDelivr 載入 three@0.170.0 和 three/addons，兩者版本一致
 - 主角可以自由走動：電腦用 WASD 或方向鍵，手機用畫面上的虛擬搖桿
-- 滑鼠拖曳或手指滑動可以旋轉鏡頭，滾輪或雙指可以縮放
-- 場景有光影、天空和霧，房子、樹、道具用幾何形狀拼出統一的風格，角色走路會擺手擺腳
+- 鏡頭在主角斜後方平滑跟隨；滑鼠拖曳或手指滑動可以旋轉，滾輪或雙指可以縮放
 - 地圖上至少 3 個 NPC 或互動點，走近時跳出提示，按 E 或點一下就開始對話或任務
-- 一條 5 分鐘玩得完的主線：開場說明、畫面上的任務提示、結局畫面
-- 走路、撿東西、完成任務都有回饋，例如粒子、彈跳動畫、音效
-- 介面文字用繁體中文，手機和電腦都能玩`;
-const PG_RANDOM = `我想做一個一打開就讓人想玩的 3D 網頁遊戲。
+- 一條 5 分鐘玩得完的主線：開場畫面、畫面上的任務提示、結局畫面
+- 介面文字用繁體中文，手機和電腦都能玩
 
-遊戲類型：{{?g_genre|想做的類型（選填）|可以空白交給你決定，或點上面的「抽一個遊戲類型」}}
+${PG_QUALITY}`;
+const PG_MONSTER = `我想把自己的故事變成一隻小怪獸，等一下要讓它當遊戲主角。請你當我的引導員，帶我一步一步完成。
 
-題材請從你對我的了解裡挑：我的科系、工作或生活裡最有畫面的地方，做成一張可以走進去的地圖。我有寫類型就照這個類型做，沒寫就由你挑。如果你還不認識我，先問我一題：我的科系或工作是什麼，其他都不用問。
+【進行方式】
+- 一次只問我一個問題，等我回答完再往下
+- 每一步都給我 2～3 個例子或選項，讓我好回答；我說「你決定」就由你選
+- 我的回答太短時，追問一次就好，不要連續追問
+- 整段對話都不要使用網路搜尋，也不要貼任何網路上的圖片；所有圖片都由你自己畫
+
+【第一步：說故事】
+問我：「最近或很久以前，有沒有一件讓你印象深刻的小事？三五句就好。」
+我說完後，再追問一題：當下你身體有什麼感覺，或是你最想說卻沒說出口的話？
+
+【第二步：找出情緒原型】
+從故事裡抓出最核心的情緒，變成一個「情緒原型」。
+用四行介紹：個性、它最怕什麼、它最想要什麼、它的特殊能力。
+再幫它設計外型。它是一隻現實世界不存在的魔法生物，看第一眼要讓人「哇」一聲：
+- 混種：用一種動物的輪廓當起點，融進故事裡的一樣東西和一種魔法物質，例如身體是攤開的書頁、眼睛是兩盞燭火的貓頭鷹靈；尾羽是一片片聚光燈、羽毛邊緣在融化成星塵的孔雀；耳朵是兩根沙漏、跑過的地方留下時間碎片的兔子
+- 異界特徵：至少兩個現實裡不可能出現的細節，例如半透明的身體裡有一座小城市、角是會生長的水晶、影子是另一種形狀
+- 情緒線索：把情緒放進身體和魔法的樣子，例如焦慮時光會閃爍、開心時身上開花
+- 故事道具：故事裡的一樣小東西，被魔法改造過，例如會飄浮的遙控器、發光的便當盒
+規則：不能一看就是某種現實動物，非現實的部分要佔一半以上。
+用四行寫出這四點，並說明為什麼這樣選。
+最後幫它取一個童話角色的名字，像繪本裡會出現的主角：「它的個性或習慣＋它的樣子＋一個可愛的名字」，例如：口袋裡藏著星星的燭火貓頭鷹咕咕、不敢抬頭的聚光燈孔雀波波、總是說沒關係的沙漏兔嚕嚕。
+只給我一個設計，不要列多個方案。這一步只用文字描述，不要生成圖片，也不要搜尋或附上任何網路圖片。
+然後問我：「這個原型像不像你？哪裡不像？」我說像了才往下。
+
+【第三步：畫成角色卡】
+先只說一句：「你的情緒正在甦醒⋯⋯」，不要先描述它長什麼樣子，把驚喜留給圖片。
+然後由你從零畫出一張全新的直式童話角色卡，不用問我畫風：
+- 你有內建的圖像生成功能（例如 ChatGPT 的「建立圖像」、Gemini 的「生成圖片」），就用它來畫
+- 你不能生成圖片的話（例如 Claude），就用 SVG 親手畫一張精緻的角色卡，做成我可以預覽和下載的檔案，盡量做出筆觸、光暈和層次
+不要用網路搜尋，不要拿任何現成的圖片或參考圖。
+- 畫風：童話繪本插畫，溫暖的油畫粉彩筆觸，看得到紙張和畫布紋理；色調柔和偏暖，以琥珀、奶油、霧藍、暮紫為主
+- 角色：照第二步設計的混種、異界特徵、情緒線索和故事道具畫，每一項都要看得出來；它是奇幻生物，不是一隻普通動物，要有讓人驚艷的造型和細節，像奇幻電影的生物設定圖
+- 氛圍：要讓人覺得推開一扇門就進入另一個世界，空氣裡有漂浮的光點、符文或微光
+- 背景：故事發生的場景，但被魔法改寫過，例如教室的黑板長出藤蔓、球場上空飄著星星，像黃昏或夜晚的繪本畫面
+- 避免：光滑的 3D 渲染、寫實毛髮、塑膠或玩偶質感、長睫毛的卡通大眼、滿版亮粉和閃光；整張要像手繪的繪本插畫，筆觸看得到
+- 卡框：復古金棕色圓角邊框，上方橫幅寫它的名字，下方寫兩三個個性關鍵字，文字一律用繁體中文
+- 不要出現任何現有動畫、遊戲角色或品牌標誌
+圖出來之後，揭曉它和我的連結：挑三個細節，每個用一句話對回我故事裡的一個瞬間，例如「這對沙漏耳朵，是你那晚一直盯著時間的樣子」。
+最後讓小怪獸用第一人稱對我說一句話，關於它一直都在我身上。
+說完再問我要不要調整。
+
+【第四步：遊戲用的立繪】
+我說可以之後，不用再問，一樣用剛剛畫角色卡的方式，直接再畫一張：同一隻角色、同樣畫風，全身、正面、置中、背景透明、沒有卡框和文字，這張要放進遊戲當主角。
+然後做兩件事：
+1. 提醒我兩張圖都下載
+2. 把這隻小怪獸整理成一張文字版「角色卡」，放在程式碼區塊裡方便我複製，內容包含：名字、外型、個性、最怕什麼、最想要什麼、特殊能力、我的故事（三五句）
+
+現在從第一步開始，問我第一個問題。`;
+
+const PG_GUIDE = `我想用一隻小怪獸當主角，做一個 3D 小遊戲。請你當我的遊戲引導員，一次只問我一個問題，等我回答完再往下。
+
+【第一步：準備主角】
+請我把兩張圖（角色卡和透明背景的立繪）拖進對話框，連同 AI 給我的文字版角色卡一起送出。
+收到後，搬檔和改名都由你處理，不要叫我自己動手：
+- 找到圖片檔案，複製到這個資料夾的 assets 裡：有卡框的命名為 card，透明背景的命名為 monster，保留原本的副檔名
+- 拿不到圖片的檔案位置的話，到我的「下載」資料夾找最新的兩張圖片，複製過來
+- 放好後確認檔案存在，告訴我一聲就直接往下
+
+【第二步：選遊戲類型】
+讀完角色卡後，給我三個跟我的故事最搭的遊戲類型，每個附一句玩法，問我想做哪一個。我說「你決定」就由你選。
+
+【第三步：做出遊戲】
+我選好後，直接做出完整的一版：
+- 主角：assets 裡的小怪獸圖片做成永遠面向鏡頭的角色，走路時上下彈跳、落地時輕輕壓扁
+- 世界：故事發生的地方，就是地圖
+- NPC：故事裡出現的人或東西，變成可以對話的角色
+- 主線：讓這個情緒冒出來的那個時刻，變成最後一關
+- 技能：小怪獸的特殊能力，就是玩家過關用的技能
+- 開場和結局：開場秀出 assets 裡的角色卡當作主角介紹；過關時角色卡翻面出現，小怪獸對我說一句話，關於它在故事裡怎麼陪著我
+- 畫面風格：場景的配色和光線跟角色卡一致，像走進同一本繪本
 
 ${PG_SPEC}
+- 主角的樣子以第三步的寫法為準
 
-先用三行告訴我你選的題材和玩法，然後直接做出完整的一版。做好後告訴我怎麼用瀏覽器打開。`;
+做好後告訴我怎麼用瀏覽器打開，再問我：「想先改哪一個地方？」
 
-const PG = `根據下面的設定集，幫我做一個 3D 網頁 RPG 遊戲。
-
-【世界】{{?g_scene|場景在哪、什麼氛圍|例如：期末週深夜的圖書館，燈一盞一盞熄掉}}
-【主角】{{?g_role|玩家扮演誰|例如：還差三千字的研究生}}
-【NPC】{{?g_limit|會遇到誰、他們說什麼|例如：管理員、學長姐、一隻會講話的貓}}
-【主線】{{?g_goal|完成什麼才算過關|例如：天亮前找齊三本參考書}}
-【難關】{{?g_choice|路上的阻礙或代價|例如：體力會掉，喝咖啡能補但會手抖}}
-【結局】{{?g_end|結束時給玩家看什麼|例如：依完成度給三種結局，各附一句話}}
-
-${PG_SPEC}
-
-設定集沒寫到的地方，由你決定，做完列出你替我做了哪些假設。做好後告訴我怎麼用瀏覽器打開。`;
+現在從第一步開始，問我第一個問題。`;
 const PG_TUNE = [
   {label:'調難度', text:`現在太{{?g_diff|太難或太簡單|例如：難}}了，請調整{{?g_knob|要調的地方|例如：每回合的秒數、敵人的速度}}。其他部分保持不變。`},
-  {label:'畫面升級', text:`畫面再厲害一點：加上日夜或天氣變化、更有層次的光影和陰影、飄動的粒子，再配一段輕快的背景音樂，可以開關。玩法保持不變。`},
+  {label:'質感升級', text:`現在的畫面看起來很粗糙。玩法和劇情保持不變，照下面的要求把質感整個升級，場景可以縮小，但要做得精緻：\n\n${PG_QUALITY}`},
   {label:'加回饋', text:`玩家做選擇的時候沒什麼感覺。請加上即時回饋：數值變化的小動畫、一句短短的提示，或簡單的音效。其他部分保持不變。`},
   {label:'修問題', text:`{{?g_bug|發生了什麼問題|例如：按「重新開始」，分數沒有歸零}}。請找出原因並修好，只改跟這個問題有關的地方。`}
 ];
@@ -1493,8 +1682,6 @@ const P6 = `我想建立一個 Skill，名稱是「更新個人網站」。
 你就把它整理成可以直接加進我個人網站的內容。
 
 【我的資料】
-- 我的 AI 說明書：
-{{me}}
 - 我的視覺風格：照專案資料夾裡的 DESIGN.md
 - 我的網站結構：首頁標語、關於我、經歷、作品、最近在讀、我正在關注的事、聯絡
 - 文獻筆記放進「最近在讀」，只留研究問題、一句話發現和出處
@@ -1502,7 +1689,7 @@ const P6 = `我想建立一個 Skill，名稱是「更新個人網站」。
 【這個 Skill 要做的事】
 1. 先用紅綠燈判斷新內容適不適合公開，紅燈的部分不放上網站
 2. 判斷新內容應該放進網站的哪一區
-3. 用我網站文案的語氣改寫（第一人稱、像聊天）
+3. 用 index.html 現有文案的語氣改寫（第一人稱、像聊天）
 4. 直接修改這個資料夾裡的 index.html，加到對應的區塊，樣式要符合 DESIGN.md
 5. 如果資訊不足，先問我最多 2 個問題
 6. 只使用我提供的資訊，不可以補上我沒說的內容
@@ -1769,14 +1956,10 @@ const SLIDES = [
     {i:'check', h:'按下完成', p:'做完練習按一下，讓台上知道大家的進度。'}],
    aExtra:'<div class="a-card arcade"><h3>請先打開</h3><p>ChatGPT、Gemini 或 Claude 任一個免費帳號；再註冊一個 Cloudflare 免費帳號，等一下發佈網站會用到。另外準備一篇你最近要讀的文獻 PDF，和一個你想研究的問題。</p></div>',
    notes:'確認大家都登入至少一個 AI 平台。提醒課前要註冊 Cloudflare、準備一篇文獻 PDF，並想好一個自己的研究問題。'},
-  {id:'codexsetup', type:'practice', kicker:'BEFORE WE START・先打開 Codex', title:'開始之前：先打開 Codex，開好 my-site 資料夾', sub:'所有 ChatGPT 方案都能用 Codex，免費帳號也可以',
-   steps:['下載 ChatGPT 桌面 App（Mac 或 Windows），用 ChatGPT 帳號登入，切到 Codex','在電腦上新增一個空資料夾，取名 my-site','在 Codex 選這個資料夾當專案，確認輸入框下方是在本機工作','貼上咒語送出，它答得出資料夾裡有什麼，就準備好了'],
-   prompts:[{label:'Codex 第一句話', text:'你好，請告訴我這個資料夾目前有哪些檔案。接下來我要在這裡做一個個人網站，先說說你可以怎麼幫我。'}], minutes:3,
-   notes:'一開場就請大家裝好、登入，下載和登入比較花時間，趁暖身投票和前面的講解慢慢完成，卡住的舉手。Codex 原本是獨立的 App，現在更新後併進新的 ChatGPT 桌面 App，裡面分成 Chat、Work 和 Codex，記得切到 Codex。已經裝過舊版 Codex App 的人，更新後就會變成新的 ChatGPT App。資料夾建議取英文名字，之後放上 Cloudflare 比較順。P1、P2 在一般聊天視窗做就好，從 P3 開始都在這個 my-site 資料夾裡做。'},
   {id:'stats', type:'pains', kicker:'報名問卷・56 人', title:'你們卡住的地方',
    wants:'你們最想學：個人學習管理與自動化 41 人、文獻閱讀 35 人、認識 Codex 32 人、用自然語言讓 AI 做事 32 人',
    notes:'這頁的七個編號會跟著整場走。之後每一頁右上角都會標出「這頁在解決哪一個」，講到時可以指回來。'},
-  {id:'poll', type:'poll', kicker:'暖身投票', title:'你曾經用 AI 做過⋯⋯', options:['將 AI 個人化','用 AI 做過網站','做過小遊戲','請 AI 陪我讀文獻','寫過 Skill','都沒試過'],
+  {id:'poll', type:'poll', multi:1, none:'都沒試過', kicker:'暖身投票', title:'你曾經用 AI 做過⋯⋯', options:['將 AI 個人化','用 AI 做過網站','做過小遊戲','請 AI 陪我讀文獻','寫過 Skill','都沒試過'],
    notes:'選項就是今天四站會做的事。揭曉前先請大家猜：哪一個最多人選？猜完再翻開。如果「都沒試過」很多，就說今天結束時每一項都會做過一次；有人選「寫過 Skill」或「做過小遊戲」，請他用一句話說做了什麼。'},
   {id:'quote', type:'quote', kicker:'報名問卷', title:'有位報名者這樣寫', quote:'好奇為什麼別人用的 AI 都很神奇很有效率，\n自己用 AI 都笨笨的', cite:'一位報名者', of:'56 份回覆之一', ask:'你也有過這種感覺嗎？', notes:'念出這段，請有同感的人舉手。大部分人都會舉，順勢帶到下一頁：AI 其實不笨。'},
   {id:'smart', type:'smart', build:1, l1:'AI 被餵了上億筆資料', cite:'GPT-3 訓練用了約 3,000 億個 token（Brown et al., 2020）；Llama 3 超過 15 兆個 token（Meta, 2024）', l2:'已經足夠聰明了', strike:'AI 笨笨的', fix:'AI 不懂你要什麼', q:'你如何跟 AI 清楚表達你要的東西？',
@@ -1799,16 +1982,21 @@ const SLIDES = [
    R:{tag:'有脈絡', ask:'幫我規劃這週的期中報告進度', text:'你**週三、週五晚上要打工**，長時間的寫作排在**週二和週四下午**。\n你**習慣先討論再動筆**，週一我們先花 20 分鐘把研究問題聊清楚。\n社會調查法這份最卡的是文獻回顧，我把它拆成三段，每段 40 分鐘。'},
    notes:'範例人物林小安是虛構的。右邊 AI 拿到的脈絡：社會系大三、修六門課、週三週五晚上打工、習慣先討論再動筆、討厭空泛建議。'},
   {id:'p1', type:'practice', stack:0, demo:'投影跑一次 P1 訪談', kicker:'STAGE 1・步驟一・練習 P1', title:'把水面下的脈絡，整理成一份 AI 說明書', steps:['複製咒語，貼到你常用的 AI','用點選或打字回答 8～10 題，不想答就跳過','回答「哪一點最不像你」，修正後存進素材包'],
-   prompts:[{label:'P1 互動訪談咒語', text:P1}], save:'me', minutes:18, notes:'巡場重點：有人一次被問好幾題，就請他回覆「一次一題就好」。'},
-  {id:'settings', type:'platforms', kicker:'STAGE 1・步驟二', title:'存進設定，每個新對話都帶著它', items:[
+   prompts:[{label:'P1 互動訪談咒語', text:P1}], save:'me', minutes:10, notes:'巡場重點：有人一次被問好幾題，就請他回覆「一次一題就好」。'},
+  {id:'settings', type:'platforms', nodemo:1, kicker:'STAGE 1・步驟二', title:'存進設定，每個新對話都帶著它', items:[
     {h:'ChatGPT', p:'設定 → 個人化。整份說明書貼進最上面的大框 Custom instructions，Nickname 填你想被怎麼稱呼。'},
     {h:'Gemini', p:'建立一個 Gem，把說明書貼進「指示」欄；或存進「已儲存的資訊」。'},
     {h:'Claude', p:'設定 → 個人資料 → 個人偏好，把說明書貼進去；或放進專案指示。'}],
    foot:'存好之後開一個新對話，問它「你知道我怎麼工作嗎？」測試看看。',
    notes:'各平台的選單名稱可能更新，課前一週實測一次。'},
   {id:'k1', type:'punch', nodemo:1, text:'不是 AI 不夠聰明，\n是你沒有讓 AI 懂你。', notes:''},
+  {id:'brk1', type:'break', title:'休息 5 分鐘', sub:'喝口水、伸展一下，回來做網站', timer:5, notes:'第一站結束，休息 5 分鐘。說明書還沒存進設定的人，可以趁這段時間存好。'},
   {id:'map2', type:'map', at:2, kicker:'STAGE 2', title:'學習地圖', notes:'第 2 站「生成網站」。走過的半亮，接下來這站全亮。'},
   {id:'s4', type:'section', part:'第二部・做事', n:2, name:'生成網站', time:'80 分鐘', goal:'準備履歷、定風格，生成網站並放上 Cloudflare', art:'arch', notes:'開場說：我們來做一個網站吧。先看兩個網站的差別，再照五個步驟走：準備履歷、定風格、生成網站、放上 Cloudflare、看看別人做了什麼。'},
+  {id:'codexsetup', type:'practice', kicker:'STAGE 2・開始之前', title:'先打開 Codex，開好 my-site 資料夾', sub:'所有 ChatGPT 方案都能用 Codex，免費帳號也可以',
+   steps:['下載 ChatGPT 桌面 App（Mac 或 Windows），用 ChatGPT 帳號登入，切到 Codex','在電腦上新增一個空資料夾，取名 my-site','在 Codex 選這個資料夾當專案，確認輸入框下方是在本機工作','貼上咒語送出，它答得出資料夾裡有什麼，就準備好了'],
+   prompts:[{label:'Codex 第一句話', text:'你好，請告訴我這個資料夾目前有哪些檔案。接下來我要在這裡做一個個人網站，先說說你可以怎麼幫我。'}], minutes:3,
+   notes:'第二站一開始就請大家裝好、登入，下載和登入比較花時間，卡住的舉手。Codex 原本是獨立的 App，現在更新後併進新的 ChatGPT 桌面 App，裡面分成 Chat、Work 和 Codex，記得切到 Codex。已經裝過舊版 Codex App 的人，更新後就會變成新的 ChatGPT App。資料夾建議取英文名字，之後放上 Cloudflare 比較順。P1、P2 在一般聊天視窗做就好，從 P3 開始都在這個 my-site 資料夾裡做。'},
   {id:'show2', type:'contrast', kicker:'STAGE 2・先看成品', title:'同一個人，多給文案和風格，網站就不一樣',
    L:{tag:'只說「幫我做一個個人網站」', img:'assets/demo-a.jpg', prompt:'幫我做一個個人網站，我叫林小安，社會系大三'},
    R:{tag:'附上履歷文案和 DESIGN.md', img:'assets/demo-b.jpg', prompt:'＋履歷文案　＋DESIGN.md：雜誌編輯風・米白配磚紅・襯線標題・三欄',
@@ -1816,12 +2004,13 @@ const SLIDES = [
             {name:'Apple 極簡風', img:'assets/demo-c.jpg', prompt:'＋履歷文案　＋DESIGN.md：Apple 產品頁風・白底黑字・漸層大標・圓角方格'},
             {name:'新粗野主義', img:'assets/demo-d.jpg', prompt:'＋履歷文案　＋DESIGN.md：新粗野主義・粗黑框・偏移陰影・珊瑚紅配湖水綠'}]}, build:2,
    notes:'兩張都是實際照咒語生成的網站截圖，範例人物林小安是虛構的。左邊是 AI 沒有任何參考時的預設長相：紫色漸層、置中大標、表情符號卡片。右邊多給了文案和風格卡。按下一頁，右邊會依序換成 Apple 極簡風、新粗野主義：同一份文案，換一張風格卡，網站就完全不同。也可以直接點右上角的風格名稱切換。問大家：如果你是實習主管，哪一個會讓你想多看兩眼？課前最好用 Codex 自己再跑一次，換成你的版本。'},
-  {id:'parts3', type:'cards', kicker:'STAGE 2', title:'網站由三樣東西組成', cols:3, tall:1, foot:'接下來，我們依序把這三樣做出來', cards:[
+  {id:'parts3', type:'cards', kicker:'STAGE 2', title:'網站由四樣東西組成', cols:4, tall:1, foot:'接下來，我們依序把這四樣做出來', cards:[
     {i:'template', h:'文案', p:'網站上寫什麼：標語、關於我、經歷、作品，從你的履歷整理出來。', tag:'練習 P2'},
     {i:'sample', h:'風格', p:'網站長什麼樣：顏色、字體、版型，寫成一份 DESIGN.md。', tag:'練習 P3'},
-    {i:'target', h:'用途與功能', p:'網站給誰看、要做到什麼、需要哪些功能，連同文案和風格交給 Codex 蓋出來。', tag:'練習 P4'}],
+    {i:'target', h:'用途', p:'網站給誰看、希望對方看完做什麼，例如讓教授認識你、讓業主找到你。', tag:'練習 P4'},
+    {i:'gear', h:'功能', p:'為了這個用途需要的東西：作品集分頁、聯絡按鈕、中英切換。', tag:'練習 P4'}],
    build:1, pick:{i:0, at:1},
-   notes:'按下一步會把「文案」框起來，從這張開始做。先給全貌：一個網站就是文案、風格、用途與功能三樣。用途是網站給誰看、希望對方看完做什麼；功能是為了這個目的需要的東西，像作品集分頁、聯絡按鈕、中英切換。接下來依序做：P2 寫文案、P3 定風格、P4 說清楚用途與功能，再交給 Codex。'},
+   notes:'按下一步會把「文案」框起來，從這張開始做。先給全貌：一個網站就是文案、風格、用途、功能四樣。用途是網站給誰看、希望對方看完做什麼；功能是為了這個目的需要的東西，像作品集分頁、聯絡按鈕、中英切換。接下來依序做：P2 寫文案、P3 定風格、P4 說清楚用途和功能，連同文案和風格交給 Codex 蓋出來。'},
   {id:'privacy', type:'privacy', nodemo:1, kicker:'STAGE 2・步驟一・準備履歷', title:'先挑內容：只有綠燈的經歷放上網站', lights:[
     {c:C.teal, h:'綠燈', t:'放上網站', items:['名字或暱稱','科系年級','做過的事和學到什麼','作品','興趣','工作用 Email']},
     {c:C.yellow, h:'黃燈', t:'想清楚再放', items:['學校、實驗室全名','自己的照片','實習公司名稱','還沒發表的研究想法']},
@@ -1829,14 +2018,15 @@ const SLIDES = [
    notes:'網站是公開的，會被搜尋引擎找到。說明書可以寫得很私人，網站只放綠燈。還沒發表的研究想法放黃燈，回應問卷裡「怕想法被別人先用」的擔心。'},
   {id:'p2', type:'practice', stack:1, kicker:'STAGE 2・步驟一・練習 P2', title:'把綠燈的經歷寫成網站文案', steps:['複製咒語，連同履歷一起送出','沒帶履歷的話，切到「沒有履歷」，填好經歷再複製','確認紅綠燈分類，回答追問，把網站文案存進素材包'],
    prompts:[{label:'P2 文案咒語・有履歷', tab:'有履歷', text:P2}, {label:'P2 文案咒語・沒有履歷', tab:'沒有履歷', text:P2_NOCV}], save:'copy', minutes:10, notes:'提醒：AI 寫出你沒做過的事，要直接刪掉。'},
-  {id:'parts3b', type:'cards', kicker:'STAGE 2', title:'網站由三樣東西組成', cols:3, tall:1, foot:'文案有了，接著定風格', pick:{i:1, at:0}, cards:[
+  {id:'parts3b', type:'cards', kicker:'STAGE 2', title:'網站由四樣東西組成', cols:4, tall:1, foot:'文案有了，接著定風格', pick:{i:1, at:0}, cards:[
     {i:'template', h:'文案', p:'網站上寫什麼：標語、關於我、經歷、作品，從你的履歷整理出來。', tag:'練習 P2'},
     {i:'sample', h:'風格', p:'網站長什麼樣：顏色、字體、版型，寫成一份 DESIGN.md。', tag:'練習 P3'},
-    {i:'target', h:'用途與功能', p:'網站給誰看、要做到什麼、需要哪些功能，連同文案和風格交給 Codex 蓋出來。', tag:'練習 P4'}],
+    {i:'target', h:'用途', p:'網站給誰看、希望對方看完做什麼，例如讓教授認識你、讓業主找到你。', tag:'練習 P4'},
+    {i:'gear', h:'功能', p:'為了這個用途需要的東西：作品集分頁、聯絡按鈕、中英切換。', tag:'練習 P4'}],
    notes:'回到全貌，文案已經存進素材包了。這次框起「風格」：網站長什麼樣，我們用一份 DESIGN.md 寫下來。下一頁介紹 DESIGN.md 是什麼。'},
   {id:'designmd', type:'designmd', kicker:'STAGE 2', title:'DESIGN.md：寫給 AI 看的設計說明書', sub:'把網站的顏色、字體、版型寫成一份文字檔，放在網站資料夾裡。AI 每次做網站、改網站，都先讀它、照著做。', md:'DESIGN_SAMPLE', tab:'my-site / DESIGN.md', link:'https://github.com/google-labs-code/design.md', credit:'Google Labs 開源格式',
    notes:'DESIGN.md 是 Google 為 Stitch 設計的開放格式，後來開源。最上面是給 AI 讀的設計 token（顏色、字體、圓角、間距的確切數值），下面用文字寫為什麼這樣設計、怎麼用、什麼不要做。放在專案資料夾，跟 AI 說「照 DESIGN.md 做」就好。等一下點選風格，就是在決定這份檔案的內容。這份範例是虛構的林小安。'},
-  {id:'builder', type:'builder', kicker:'STAGE 2・步驟二・練習 P3 方法一', title:'方法一：點選風格，寫成 DESIGN.md', sub:'兩個方法選一個。每一組點一個，右邊的咒語跟著變，頁面也會換成你選的風格。複製給 Codex，它會寫出你的 DESIGN.md', stack:2, demo:'用講師畫面點一次',
+  {id:'builder', type:'builder', credit:'inspired by 郭欣妤', kicker:'STAGE 2・步驟二・練習 P3 方法一', title:'方法一：點選風格，寫成 DESIGN.md', sub:'兩個方法選一個。每一組點一個，右邊的咒語跟著變，頁面也會換成你選的風格。複製給 Codex，它會寫出你的 DESIGN.md', stack:2, demo:'用講師畫面點一次',
    notes:'讓大家在自己的電腦上點選。風格參考會順便帶入那個風格的配色，想換顏色就在第 3 組另外點。完成後複製，在 Codex 開一個新資料夾（例如 my-site）貼上，它會在資料夾裡寫出 DESIGN.md。P4 蓋網站時會照這個檔案做。現場可以用講師畫面示範點一次。'},
   {id:'p3b', type:'practice', kicker:'STAGE 2・步驟二・練習 P3 方法二', title:'方法二：用喜歡的網站截圖，反推 DESIGN.md', sub:'已經有喜歡的網站，就用這個方法', stack:2, demo:'拿這份簡報的截圖反推一次', steps:['截一張喜歡的網站或 IG 版面','在 Codex 的 my-site 資料夾，上傳截圖並貼上咒語','打開 DESIGN.md 看一遍，不對的地方直接跟它說'],
    prompts:[{label:'P3 方法二 截圖反推咒語', text:P3b}], save:'style', minutes:10, refs:[['Land-book','https://land-book.com/','可依顏色、字體、風格篩選'],['One Page Love','https://onepagelove.com/','大量單頁式個人網站']],
@@ -1851,23 +2041,25 @@ const SLIDES = [
      {tag:'內容', text:'內容用我們在這個對話裡整理好的網站文案。', done:'P2'},
      {tag:'風格', text:'風格照這個資料夾裡的 DESIGN.md：顏色、字體、版型、圓角，都用它定義的值。', done:'P3'},
      {tag:'參考', text:'喜歡的網站寫進 DESIGN.md，只參考風格，不照抄文字和圖片。'},
-     {tag:'技術', text:'做成單一 HTML 檔，注意 mobile-first，但手機和電腦都要好看，圖片先用色塊代替。'},
+     {tag:'技術', text:'輸出單一 index.html，CSS 寫在同一檔。RWD、mobile-first，用 media query 設平板和桌機斷點；圖片先用 placeholder 色塊。'},
      {tag:'流程', text:'動手前先問我最多 3 個問題，確認後再做第一版。'}],
    notes:'先只秀左邊，問大家 AI 會猜什麼；按下一步，右邊的完整版才出現。這頁只講規則：一個好的建站咒語要交代用途與讀者、內容、風格、參考、技術、流程。內容和風格剛剛已經準備好了：P2 的網站文案、P3 的 DESIGN.md。下一頁就把它們一起交給 Codex。'},
   {id:'p4', type:'practice', stack:3, demo:'投影跑一次完整流程', kicker:'STAGE 2・步驟三・練習 P4', title:'文案加 DESIGN.md，交給 Codex 蓋出網站', sub:'在剛剛寫好 DESIGN.md 的 my-site 資料夾', steps:['確認資料夾裡有 DESIGN.md','在寫文案和 DESIGN.md 的同一個對話貼上咒語，它都看得到','回答它的問題，用瀏覽器打開 index.html 看第一版'],
-   prompts:[{label:'P4 建站咒語', text:P4}], minutes:15,
+   prompts:[{label:'P4 建站咒語', text:P4}], minutes:18,
    aExtra:'<div class="a-card arcade"><h3>沒辦法裝 Codex 的話</h3><p>用平板或 Chromebook 的同學，改用 Gemini Canvas 或 ChatGPT Canvas，咒語一樣。</p></div>', notes:'P2、P3、P4 都在同一個 Codex 對話裡做，咒語就不用再貼文案：它往上翻得到 P2 整理好的文案，資料夾裡也有 DESIGN.md。說明書是私人的，網站只用文案。先投影示範一次完整流程，再讓大家跟著做。用平板的同學改用 Canvas。Codex 用 ChatGPT 帳號登入，免費版有額度，課前一週實測一次。'},
   {id:'publish', type:'publish', kicker:'STAGE 2・步驟四・放上 Cloudflare', title:'改好了，放上 Cloudflare 拿到網址', steps:[
     '登入 Cloudflare，左邊選 Compute → Workers & Pages','按 Create application → Upload your static files','把 my-site 資料夾整個拖進去，名稱取好記的英文，例如 xiaoan','按 Deploy，網址是「名稱.你的子網域.workers.dev」'],
    shots:['assets/cf-deploy-1.jpg','assets/cf-deploy-1.jpg','assets/cf-deploy-2.jpg','assets/cf-deploy-3.jpg'],
    notes:'Cloudflare 現在的「上傳靜態檔案」會建立一個 Worker，網址是 workers.dev。第一次用的人會被要求取一個子網域，取好就固定了。名稱就是網址的開頭，被用過就要換。之後要更新，打開這個 Worker 再上傳一次整個資料夾，按鈕名稱課前實測確認。學員版每一步都有截圖。'},
-  {id:'webrecap', type:'cards', kicker:'STAGE 2・回顧', title:'做一個網站，你準備了這四樣', cols:4, tall:1, foot:'下次做作品集、活動頁、社團網站，也是這四樣', cards:[
-    {i:'template', h:'文案', p:'網站上寫什麼，從履歷挑出綠燈經歷。', tag:'P2'},
-    {i:'sample', h:'風格', p:'網站長什麼樣，寫進 DESIGN.md。', tag:'P3'},
-    {i:'target', h:'用途與功能', p:'給誰看、要做到什麼、需要哪些功能。', tag:'P4'},
-    {i:'web', h:'上線', p:'拖進 Cloudflare，拿到能分享的網址。', tag:'Cloudflare'}],
-   notes:'收一下第二站：AI 會寫程式，但寫什麼、長什麼樣、給誰看，要你來決定。文案、風格、用途與功能這三樣是你的判斷，上線只是最後一步。這四樣換個題目一樣適用。下一句接金句：細節可以交給 AI，想要什麼，只有你說得出來。'},
+  {id:'webrecap', type:'cards', kicker:'STAGE 2・回顧', title:'做一個網站，你準備了這五樣', cols:5, foot:'下次做作品集、活動頁、社團網站，也是這五樣', cards:[
+    {i:'template', h:'文案', p:'寫什麼，挑出綠燈經歷。', tag:'P2'},
+    {i:'sample', h:'風格', p:'長什麼樣，寫進 DESIGN.md。', tag:'P3'},
+    {i:'target', h:'用途', p:'給誰看、希望對方看完做什麼。', tag:'P4'},
+    {i:'gear', h:'功能', p:'為了用途需要哪些功能。', tag:'P4'},
+    {i:'web', h:'上線', p:'放上 Cloudflare，拿到網址。', tag:'Cloudflare'}],
+   notes:'收一下第二站：AI 會寫程式，但寫什麼、長什麼樣、給誰看，要你來決定。文案、風格、用途、功能這四樣是你的判斷，上線只是最後一步。這五樣換個題目一樣適用。下一句接金句：細節可以交給 AI，想要什麼，只有你說得出來。'},
   {id:'k3', type:'punch', text:'細節可以交給 AI，\n想要什麼，只有你說得出來。', notes:'接回顧頁：文案、風格、用途與功能，都是在說清楚你想要什麼；版面怎麼排、程式怎麼寫，交給 AI。現在提倡的 intent driven 也是這個意思。'},
+  {id:'brk2', type:'break', title:'休息 10 分鐘', sub:'喝口水、伸展一下，回來看文獻', timer:10, notes:'第二站結束，休息 10 分鐘。網站還沒上線的人，可以趁這段時間放上 Cloudflare、在發佈頁送出網址。'},
   {id:'map3', type:'map', at:3, kicker:'STAGE 3', title:'學習地圖', notes:'第 3 站「看文獻」。走過的半亮，接下來這站全亮。'},
   {id:'sr', type:'section', part:'第二部・做事', n:3, name:'看文獻', time:'20 分鐘', goal:'先想好要問文獻什麼，讀完再問作者憑什麼這樣說', art:'radio'},
   {id:'show3', type:'contrast', kicker:'STAGE 3・先看成品', title:'先說你的研究問題，AI 才讀得出你要的東西',
@@ -1876,12 +2068,12 @@ const SLIDES = [
    notes:'範例文獻是虛構的。右邊是讀文獻咒語跑出來的第一遍：先篩，相關度低就停，中或高就直接接著做文獻筆記。最好現場用一篇真的文獻，兩種問法各跑一次。提醒大家別寫「幫我找支持的證據」，AI 會順著你，挑對你有利的段落講。讓它說出這篇回答得了哪裡、回答不了哪裡。'},
   {id:'pread', type:'practice', kicker:'STAGE 3・步驟一・練習 P6', title:'帶著研究問題讀一篇文獻', steps:['在咒語上方填好研究問題，複製後連同 PDF 一起送出','相關度低，它會停下來；中或高，直接給你文獻筆記','挑一個發現，翻回原文那一頁核對'],
    prompts:[{label:'P6 帶著研究問題讀文獻', text:PR}], minutes:8, notes:'沒帶 PDF 的人，用 Google Scholar 找一篇標示 PDF 的全文。想不出研究問題的人，就寫「我想知道這篇對 ○○ 的看法」。'},
-  {id:'pjudge', type:'practice', kicker:'STAGE 3・步驟二・練習 P7', title:'核心文獻，請 AI 檢查並找相似研究', steps:['挑一篇你一定會引用的，在同一個對話貼上咒語','看表格裡的 ⚠，挑一點翻回頁碼核對','點開 AI 找到的相似研究，確認真的有這篇','把核對過的文獻筆記存進素材包，第四站會用到'], save:'read',
+  {id:'pjudge', type:'practice', kicker:'STAGE 3・步驟二・練習 P7', title:'幫核心文獻做健檢，順便找幾篇相似研究', steps:['挑一篇你一定會引用的，在同一個對話貼上咒語','看表格裡的 ⚠，挑一點翻回頁碼核對','點開 AI 找到的相似研究，確認真的有這篇','把核對過的文獻筆記存進素材包，第四站會用到'], save:'read',
    prompts:[{label:'P7 檢查結論＋找相似研究咒語', text:PJ}], minutes:10, notes:'強調這張表只給核心文獻用，一般文獻做到筆記就夠。找相似研究要開網路搜尋，AI 才會真的去查；每篇都請大家點開連結確認存在，AI 很容易編出不存在的論文。找到的相似研究，可以回頭丟進 P6 的咒語先篩一遍。每篇都要跑的篩選和筆記，剛好就是第四站可以寫成 Skill 的事。'},
-  {id:'kr', type:'punch', text:'讀文獻時，記得問作者：\n你憑什麼這樣說？', notes:''},
+  {id:'brk3', type:'break', title:'休息 5 分鐘', sub:'喝口水、伸展一下，回來寫 Skill', timer:5, notes:'第三站結束，休息 5 分鐘。核心文獻筆記還沒存進素材包的人，可以趁這段時間存好，第四站會用到。'},
   {id:'map4', type:'map', at:4, kicker:'STAGE 4', title:'學習地圖', notes:'第 4 站「寫 Skill」。走過的半亮，接下來這站全亮。'},
-  {id:'s5', type:'section', part:'第二部・做事', n:4, name:'寫 Skill', extra:'＋ 加碼小遊戲', time:'30 分鐘', goal:'把做法教給 AI，讓它變成你的神隊友', art:'sprout'},
-        {id:'skillwhat', type:'cards', compact:1, kicker:'STAGE 4・Skill 是什麼', title:'Skill 是什麼？', sub:'把做一件事的指示、參考資料和範本，打包成一個資料夾。AI 需要時打開，照著做。', cols:3, cards:[
+  {id:'s5', type:'section', part:'第二部・做事', n:4, name:'寫 Skill', extra:'＋ 加碼小遊戲', time:'30 分鐘', goal:'教一次，之後 AI 都照你的方式做', art:'sprout'},
+        {id:'skillwhat', type:'cards', compact:1, build:1, kicker:'STAGE 4・Skill 是什麼', title:'Skill 是什麼？', sub:'把做一件事的指示、參考資料和範本，打包成一個資料夾。AI 需要時打開，照著做。', cols:3, cards:[
     {h:'簡化流程', p:'做過很多次的流程存成 Skill，下次說一句話就能叫出來，不用再貼一大段。'},
     {h:'固定輸出', p:'格式、語氣、檢查步驟都寫進去，每次交出來的成品長得一樣。'},
     {h:'用得到才讀', p:'AI 平常只看名稱和一句說明，任務對得上，才讀完整內容。'}],
@@ -1897,32 +2089,12 @@ const SLIDES = [
     {h:'記住你的標準', p:'格式、語氣、不能做的事，不用每次重講。'},
     {h:'直接動手改檔案', p:'在 Codex 裡，它會打開你的網站檔案改好。'}],
    notes:'先講 Skill 可以做到的事，再看它怎麼寫。'},
+  {id:'skflow', type:'skflow', build:3, kicker:'STAGE 4・舉個例子', title:'「更新個人網站」Skill：丟素材進去，它會先問你',
+   notes:'以第四站要做的「更新個人網站」為例。進頁先看左邊：把新的素材丟進去，說一句「更新個人網站」。按一下，Skill 照 SKILL.md 裡寫好的規則先問你：放哪一區、怎麼放、舊的要不要留。再按一下，它照 DESIGN.md 改好網站，版面不動。最後一下收：要放哪、怎麼放，寫進 Skill，它每次都會先問清楚。'},
   {id:'skill', type:'anatomy', kicker:'STAGE 4・Skill 是什麼', title:'SOP 寫下來，就是一份 SKILL.md',
    head:{name:'更新個人網站', desc:'我說「更新個人網站」或貼一段新經歷時使用：把它加進 index.html 的經歷區'},
    body:[['步驟','讀 index.html → 找到經歷區 → 新增一筆 → 回報改了哪裡'],['格式','標題＋兩三句故事，用第一人稱'],['規則','不改版面，不加我沒做過的事'],['範例','附一筆我寫好的經歷當樣本']],
    notes:'Skill 分兩層。上面的 description，AI 每次都會先讀，用來判斷要不要打開這張食譜；判斷要用，才往下讀內容。說明書回答「我是誰」，Skill 回答「這件事怎麼做」。'},
-  {id:'skillcur', type:'curate', kicker:'STAGE 4・別人寫好的 Skill', title:'很多 Skill 別人已經寫好了，裝了就能用', more:{t:'完整清單在 tylia.tw/playground', url:'https://tylia.tw/playground/'},
-   groups:[
-    {h:'GitHub 熱門', note:'星數為 2026 年 12 月初', items:[
-      {h:'anthropics/skills', star:'20.3 萬', p:'Anthropic 官方範例，會做 Word、PDF、簡報和 Excel', url:'https://github.com/anthropics/skills'},
-      {h:'career-ops', star:'8.6 萬', p:'評估職缺跟你合不合，再幫你調整履歷和申請文件', url:'https://github.com/career-ops-hq/career-ops'},
-      {h:'last30days-skill', star:'7.9 萬', p:'整理一個主題最近 30 天在社群和網路上的討論', url:'https://github.com/mvanhorn/last30days-skill'},
-      {h:'academic-research-skills', star:'5.9 萬', p:'陪你做研究、寫論文，也能模擬審稿', url:'https://github.com/Imbad0202/academic-research-skills'},
-      {h:'obsidian-skills', star:'5.6 萬', p:'Obsidian 官方出的，幫你建立和整理筆記', url:'https://github.com/obsidianmd/obsidian-skills'}]},
-    {h:'我收集的', note:'研究、寫作、遊戲', items:[
-      {h:'Zotero Skills', by:'Wenyu Chiou', p:'讓 AI 直接在你的 Zotero 搜尋、標註和整理文獻', url:'https://github.com/WenyuChiou/zotero-skills'},
-      {h:'AI Research Skills', by:'Wenyu Chiou', p:'17 個研究用 Skill，從文獻分流、找研究缺口到寫論文', url:'https://github.com/WenyuChiou/ai-research-skills'},
-      {h:'Academic Writing Skills', by:'Wenyu Chiou', p:'陪你規劃、撰寫、修改論文，另附審稿用的 Skill', url:'https://github.com/WenyuChiou/academic-writing-skills'},
-      {h:'Awesome Gamedev Agent Skills', by:'Abhishek Barali', p:'79 個做遊戲的 Skill，會挑出這次用得到的', url:'https://github.com/gamedev-skills/awesome-gamedev-agent-skills'},
-      {h:'Stageshow', by:'Benji Taylor', p:'讓 AI 做產品展示用的介面畫面，靜態或動畫都行', url:'https://benji.org/stageshow'},
-      {h:'localization-tw', by:'Qmo37', p:'把「視頻」「質量」這類中國用語改成臺灣用語', url:'https://github.com/Qmo37/localization-tw'}]},
-    {h:'我電腦裡裝的', items:[
-      {h:'find-skills', star:'約 4 萬', p:'說出你想做的事，它幫你找有沒有現成的 Skill', url:'https://github.com/vercel-labs/skills'},
-      {h:'i-have-adhd', star:'1.8 萬', p:'回覆先講答案和下一步，我裝的是台灣繁中版', url:'https://github.com/ayghri/i-have-adhd'},
-      {h:'de-ai-tone', by:'allenloves', p:'去掉中文的 AI 味，順便改成臺灣用語', url:'https://github.com/allenloves/de-ai-tone'},
-      {h:'academic-report-writing', p:'照學術報告寫作講義，陪你規劃、撰寫、修訂研究報告'},
-      {h:'lecture-handout-notes', p:'把演講或上課的逐字稿，整理成能列印的重點講義'}]}],
-   notes:'左邊是 GitHub 上收藏很多、大學生用得到的 Skill：做文件和簡報、找工作、追議題、寫論文、整理筆記。收藏最多的幾個其實是寫程式用的，這裡沒放。另外 book-to-skill（3.9 萬）可以把一本書變成 Skill，有興趣可以補充。中間是我在 AI 遊樂區收集的，跟研究、寫作、遊戲比較相關，localization-tw 會把中國用語改成臺灣用語。右邊是我自己電腦裡真的有裝的：find-skills 可以幫你找 Skill，i-have-adhd 讓回覆先講重點，後面兩個是我照講義和自己的需求寫的。重點是：很多事不用自己從頭寫，先找找看有沒有人寫好。接著問大家：那你自己呢？等寫完自己的 Skill，再回來裝一個別人寫好的 de-ai-tone。'},
   {id:'b_eg', type:'breath', text:'那你呢？\n每週都在重複做什麼？', size:80, notes:'從別人的 Skill 轉到自己。停幾秒讓大家想，再翻下一頁的例子。'},
   {id:'skillex', type:'flows', kicker:'STAGE 4・步驟一・挑一件你的事', title:'你每週重複做的事，都能寫成 Skill', rows:[
     ['參考文獻格式整理','零散的書目資料、DOI、網址','照 APA 第七版排好的參考文獻'],
@@ -1950,32 +2122,53 @@ const SLIDES = [
    prompts:[{label:'P8 Skill 生成咒語', text:P6}], minutes:18,
    aExtra:'<div class="a-card arcade"><h3>更新上線</h3><p>Skill 改好 index.html 之後，到 Cloudflare 的專案按「Create a new deployment」，再拖一次同一個資料夾，網址不變，內容就更新了。</p></div><div class="a-card arcade"><h3>用 Claude 或 Gemini 的人</h3><p>Claude 可以請它把 Skill 打包成 ZIP，用剛才同樣的方式上傳；Gemini 把 SKILL.md 內文貼進 Gem 的「指示」欄。</p></div>',
    notes:'這一步把整場串起來：說明書讓 AI 認識你，Skill 讓 AI 照你的做法做事，兩者加起來就是你的神隊友。'},
+  {id:'skillcur', type:'curate', kicker:'STAGE 4・別人寫好的 Skill', title:'很多 Skill 別人已經寫好了，裝了就能用', more:{t:'完整清單在 tylia.tw/playground', url:'https://tylia.tw/playground/'},
+   groups:[
+    {h:'GitHub 熱門', note:'星數為 2026 年 12 月初', items:[
+      {h:'anthropics/skills', star:'20.3 萬', p:'Anthropic 官方範例，會做 Word、PDF、簡報和 Excel', url:'https://github.com/anthropics/skills'},
+      {h:'career-ops', star:'8.6 萬', p:'評估職缺跟你合不合，再幫你調整履歷和申請文件', url:'https://github.com/career-ops-hq/career-ops'},
+      {h:'last30days-skill', star:'7.9 萬', p:'整理一個主題最近 30 天在社群和網路上的討論', url:'https://github.com/mvanhorn/last30days-skill'},
+      {h:'academic-research-skills', star:'5.9 萬', p:'陪你做研究、寫論文，也能模擬審稿', url:'https://github.com/Imbad0202/academic-research-skills'},
+      {h:'obsidian-skills', star:'5.6 萬', p:'Obsidian 官方出的，幫你建立和整理筆記', url:'https://github.com/obsidianmd/obsidian-skills'}]},
+    {h:'我收集的', note:'研究、寫作、遊戲', items:[
+      {h:'Zotero Skills', by:'Wenyu Chiou', p:'讓 AI 直接在你的 Zotero 搜尋、標註和整理文獻', url:'https://github.com/WenyuChiou/zotero-skills'},
+      {h:'AI Research Skills', by:'Wenyu Chiou', p:'17 個研究用 Skill，從文獻分流、找研究缺口到寫論文', url:'https://github.com/WenyuChiou/ai-research-skills'},
+      {h:'Academic Writing Skills', by:'Wenyu Chiou', p:'陪你規劃、撰寫、修改論文，另附審稿用的 Skill', url:'https://github.com/WenyuChiou/academic-writing-skills'},
+      {h:'Awesome Gamedev Agent Skills', by:'Abhishek Barali', p:'79 個做遊戲的 Skill，會挑出這次用得到的', url:'https://github.com/gamedev-skills/awesome-gamedev-agent-skills'},
+      {h:'Stageshow', by:'Benji Taylor', p:'讓 AI 做產品展示用的介面畫面，靜態或動畫都行', url:'https://benji.org/stageshow'},
+      {h:'localization-tw', by:'Qmo37', p:'把「視頻」「質量」這類中國用語改成臺灣用語', url:'https://github.com/Qmo37/localization-tw'}]},
+    {h:'我電腦裡裝的', items:[
+      {h:'find-skills', star:'約 4 萬', p:'說出你想做的事，它幫你找有沒有現成的 Skill', url:'https://github.com/vercel-labs/skills'},
+      {h:'i-have-adhd', star:'1.8 萬', p:'回覆先講答案和下一步，我裝的是台灣繁中版', url:'https://github.com/ayghri/i-have-adhd'},
+      {h:'de-ai-tone', by:'allenloves', p:'去掉中文的 AI 味，順便改成臺灣用語', url:'https://github.com/allenloves/de-ai-tone'},
+      {h:'academic-report-writing', p:'照學術報告寫作講義，陪你規劃、撰寫、修訂研究報告'},
+      {h:'lecture-handout-notes', p:'把演講或上課的逐字稿，整理成能列印的重點講義'}]}],
+   notes:'左邊是 GitHub 上收藏很多、大學生用得到的 Skill：做文件和簡報、找工作、追議題、寫論文、整理筆記。收藏最多的幾個其實是寫程式用的，這裡沒放。另外 book-to-skill（3.9 萬）可以把一本書變成 Skill，有興趣可以補充。中間是我在 AI 遊樂區收集的，跟研究、寫作、遊戲比較相關，localization-tw 會把中國用語改成臺灣用語。右邊是我自己電腦裡真的有裝的：find-skills 可以幫你找 Skill，i-have-adhd 讓回覆先講重點，後面兩個是我照講義和自己的需求寫的。重點是：很多事不用自己從頭寫，先找找看有沒有人寫好。接著問大家：那你自己呢？等寫完自己的 Skill，再回來裝一個別人寫好的 de-ai-tone。'},
   {id:'deaiba', type:'contrast', kicker:'STAGE 4・步驟三・裝一個別人的 Skill', title:'同一段自我介紹，裝好之後變成這樣',
    L:{tag:'裝之前：AI 直接寫的', ask:'幫我寫網站的自我介紹', text:DEAI_BEFORE},
    R:{tag:'裝之後：用 de-ai-tone 改過', ask:'用 de-ai-tone 改這段', text:DEAI_AFTER},
    notes:'範例是虛構的。先讓大家看效果，念出左邊，問哪裡聽起來像 AI；下一頁看它的 SKILL.md 怎麼寫，再安裝。裝好後請大家用自己網站上的文字跑一次。'},
   {id:'realskill', type:'filetext', badge:'舉個 🌰', kicker:'STAGE 4・步驟三・裝一個別人的 Skill', title:'de-ai-tone 的 SKILL.md 長這樣', link:'https://github.com/allenloves/de-ai-tone',
    notes:'這是 de-ai-tone 的完整 SKILL.md，可以用滑鼠捲動。先停在最上面的黃框，那就是 description；往下捲，每一條規則都附了 ❌ 和 ✅ 的例句。作者 allenloves，授權 CC BY-SA 4.0。'},
-  {id:'deai', type:'skilluse', demo:'現場安裝 de-ai-tone', kicker:'STAGE 4・步驟三・裝一個別人的 Skill', title:'把 de-ai-tone 裝進你的 Codex', minutes:10,
+  {id:'deai', type:'skilluse', zip:'de-ai-tone.zip', demo:'現場安裝 de-ai-tone', kicker:'STAGE 4・步驟三・裝一個別人的 Skill', title:'把 de-ai-tone 裝進你的 Codex', minutes:5,
    sub:'Skill 作者：allenloves（CC BY-SA 4.0）',
    steps:[
-     {h:'下載並解壓縮', p:'在教材頁面點「下載 de-ai-tone.zip」，解壓縮後會得到 de-ai-tone 資料夾。'},
-     {h:'請 Codex 安裝', p:'在 Codex 說「請幫我把 de-ai-tone 安裝成 skill」，把資料夾拖進對話框。'},
+     {h:'貼網址請 Codex 安裝', p:'在 Codex 說「請用 skill-installer 幫我安裝這個 skill：github.com/allenloves/de-ai-tone」，它會自己下載、裝好。'},
      {h:'確認裝好了', p:'到 Codex 的技能（Skills）列表，看到 de-ai-tone 而且是開啟狀態就完成了。'},
      {h:'讓它改你的網站', p:'回到網站專案，說「用 de-ai-tone 修改 index.html 的文字，只改文字，版面不要動」。'}],
-   tips:['沒有自動啟動？直接點名：「請用 de-ai-tone 這個技能」','改完追問：「你改了哪幾類問題？各舉一個例子」','重新整理瀏覽器，對照改前改後'],
-   aExtra:'<div class="a-card arcade"><h3>用 Claude 的人</h3><p>Claude → 設定 → 功能，打開「建立與編輯檔案」；再到自訂 → 技能 → ＋ → 上傳技能，選 de-ai-tone.zip（不用解壓縮）。</p></div><div class="a-card arcade"><h3>用 Gemini 的人</h3><p>建立一個新的 Gem，把 SKILL.md 的內容貼進「指示」欄。</p></div><a class="btn btn-ghost" style="margin-top:14px" href="https://github.com/allenloves/de-ai-tone" target="_blank" rel="noopener">打開 de-ai-tone 原始頁面</a>',
+   tips:['Codex 問能不能連網就按允許；裝不起來的話，按下面的按鈕下載 de-ai-tone.zip，解壓縮後把資料夾拖進對話框','沒有自動啟動？直接點名：「請用 de-ai-tone 這個技能」','改完追問：「你改了哪幾類問題？各舉一個例子」','重新整理瀏覽器，對照改前改後'],
+   aExtra:'<div class="a-card arcade"><h3>用 Claude 的人</h3><p>Claude → 設定 → 功能，打開「建立與編輯檔案」；再到自訂 → 技能 → ＋ → 上傳技能，選 de-ai-tone.zip（小提醒那格可下載，不用解壓縮）。</p></div><div class="a-card arcade"><h3>用 Gemini 的人</h3><p>建立一個新的 Gem，把 SKILL.md 的內容貼進「指示」欄。</p></div><a class="btn btn-ghost" style="margin-top:14px" href="https://github.com/allenloves/de-ai-tone" target="_blank" rel="noopener">打開 de-ai-tone 原始頁面</a>',
    notes:'先請兩三位同學念出網站上 AI 寫的文字，大家一聽就認得出 AI 腔。現場示範安裝，再讓 Skill 直接改 index.html，重新整理瀏覽器對照前後。課前實測 Codex 安裝技能的方式：拖資料夾，或請它用內建的 skill-installer 從 GitHub 安裝。'},
   {id:'k5', type:'punch', text:'說明書讓 AI 認識你，Skill 讓 AI 照你的方式做事。這就是你的神隊友。', notes:''},
   {id:'examples', type:'examples', kicker:'加碼・小試身手', title:'最後來玩一下：別人把什麼做成了遊戲',
    notes:'滑過卡片會載入即時預覽，點一下在新分頁打開。挑一個現場玩給大家看，例如「老師，在嗎？」只要兩分鐘。每張卡下面是我選它的理由：題材、機制、地圖、教材，提醒大家看別人的作品時，也練習說出喜歡它的哪裡。臺北狂飆由獨立開發者 aicodewithme 製作，與 Rockstar Games 無關。'},
-  {id:'pgame', type:'practice', kicker:'加碼・小試身手・練習 P9', title:'讓 Codex 幫你做一個 3D 小遊戲', sub:'在 Codex 開一個新資料夾，例如「my-game」',
-   steps:['按「抽一個遊戲類型」，複製「隨機出題」咒語貼給 Codex','打開來走一圈，拖曳旋轉看看你的世界','想改的地方一次只說一件，想更炫就用「畫面升級」','想自己決定題材，切到「自己出題」填設定集'],
-   genres:1, prompts:[{label:'P9 遊戲咒語・隨機出題', tab:'隨機出題', text:PG_RANDOM}, {label:'P9 遊戲咒語・自己出題', tab:'自己出題', text:PG}, ...PG_TUNE], minutes:10,
-   notes:'這段只是小試身手，十分鐘讓大家玩一下就好。我自己做 Becoming 3D 時，咒語只有一句：根據這個設定集用 HTML 做 RPG 遊戲，3D 版，人物可以自由走動，可以旋轉拖曳。這裡的「一定要有」就是把那句話拆開講清楚。Codex 生成 3D 大概要幾分鐘，等的時候可以先逛範例。第一版鏡頭或操作卡卡很正常，用「修問題」咒語，一次只描述一個問題。'},
+  {id:'pgame', type:'practice', credit:'inspired by @learn4c', kicker:'加碼・小試身手・練習 P9', title:'把你的情緒變成小怪獸，做成 3D 小遊戲', sub:'先在 ChatGPT、Gemini 或 Claude 做出角色，再到 Codex 開一個新資料夾「my-game」做遊戲',
+   steps:['到 ChatGPT、Gemini 或 Claude 貼 P9-1，它會問你一個印象深刻的小故事','它抓出情緒原型、設計外型，直接畫出童話角色卡和遊戲用的立繪；如果它去網路找圖，在輸入框的工具裡選「建立圖像」或「生成圖片」，再說「畫出來」','兩張圖都下載，複製它給的文字版角色卡','到 Codex 貼 P9-2，把兩張圖和角色卡一起丟進對話框，選一個遊戲類型'],
+   genres:1, prompts:[{label:'P9-1 到 ChatGPT／Gemini／Claude：把故事變成小怪獸', text:PG_MONSTER}, {label:'P9-2 到 Codex：讓小怪獸變成遊戲主角', text:PG_GUIDE}, ...PG_TUNE], minutes:10,
+   notes:'這段只是小試身手，分兩個地方做。Codex 不能生成圖片，所以前半段在 ChatGPT 或 Gemini（Claude 也可以，它會改用 SVG 畫）：貼 P9-1，它一次問一題，先問一件印象深刻的小事並追問一題，抓出情緒原型、設計一隻現實不存在的魔法生物（混種、異界特徵、情緒線索、故事道具），接著直接畫一張童話繪本風的角色卡，確認後再畫一張透明背景的立繪給遊戲用，最後給一張文字版角色卡。學員兩張圖都下載就好，不用改名。後半段回到 Codex 的 my-game 資料夾：貼 P9-2，把兩張圖和角色卡一起丟進對話框，Codex 會自己把圖存進 assets，角色卡會出現在遊戲的開場和結局，選遊戲類型，Codex 就做出 3D 遊戲。卡住就說「你決定」。Codex 生成 3D 要幾分鐘，等的時候可以先逛範例。第一版鏡頭或操作卡卡很正常，用「修問題」咒語，一次只描述一個問題。'},
   {id:'wall', type:'wall', kicker:'網站牆', title:'我們留下的足跡', notes:'一起逛彼此的網站，挑 2～3 個請本人分享。'},
-  {id:'poll2', type:'poll', kicker:'最後投一票', title:'回家之後，你最想先叫 AI 做什麼？', options:['更新我的網站','陪我讀文獻','寫一個自己的 Skill','做一個小遊戲','先讓我睡一覺'],
-   notes:'一樣先請大家猜哪個最多。選「寫一個自己的 Skill」的人，請一位說說想寫什麼；選「先讓我睡一覺」的，謝謝你們撐完三小時。'},
+  {id:'poll2', type:'mood', kicker:'最後投一票', title:'三小時過去了，你現在的心情是？', options:[['🤩','好興奮，想回家馬上做'],['😎','原來我也做得到'],['🤯','資訊量爆炸'],['🫠','腦袋融化中'],['🥹','被療癒到了'],['😴','好想睡一覺']],
+   notes:'先請大家選一個，再請他們狂點自己的表情，大螢幕會一直飄出來，點越多飄越多。看哪個最多，請一兩位說說為什麼；選「腦袋融化中」的，提醒他們素材包和練習清單都帶得走，回家慢慢做。'},
   {id:'b_back', type:'breath', bg:'var(--dusk)', fg:'var(--claw-yellow)', text:'再回到，誰說文組不能玩 AI？', notes:'把開場的題目接回來。'},
   {id:'outro1', type:'cards', kicker:'結語', title:'這個時代，文組的優勢會被放大', cols:3, cards:[
     {h:'文字與描述能力', p:'看得出現象背後的結構，也說得清楚。說明書、DESIGN.md、研究問題，都是把模糊的東西寫成 AI 做得出來的描述。'},
@@ -2103,7 +2296,7 @@ const PAINS = [
 const CIRCLED = ['','①','②','③','④','⑤','⑥','⑦'];
 const BGM = {on:false, a:null, fade:null};
 function bgmSet(on){
-  const want = BGM.want || 'assets/bgm.mp3';
+  const want = BGM.want || 'assets/bgm-1.mp3';
   if(!BGM.a || (on && BGM.src !== want)){ if(BGM.a) BGM.a.pause(); BGM.a = new Audio(want); BGM.a.loop = true; BGM.src = want; }
   clearInterval(BGM.fade); BGM.on = on;
   const a = BGM.a, target = on ? 0.55 : 0;
@@ -2121,7 +2314,7 @@ function stackHTML(n, cls){
   return `<div class="stk ${cls || ''}">${STACK.map((x, i) => `${i ? '<i>→</i>' : ''}<span class="${i < n ? 'had' : i === n ? 'now' : ''}">${i < n ? '✓ ' : ''}<em>${x.p}</em>${esc(x.t)}</span>`).join('')}</div>`;
 }
 (() => {
-  const WORK_AT = {p1:'k1'};
+  const WORK_AT = {p1:'settings'};
   const WORK = {p1:'p1', p2:'p2', p3b:'builder', p4:'p4', pgame:'pgame', deai:'deai', pread:'pread', pjudge:'pjudge', p6:'p6'};
   for(let i = SLIDES.length - 1; i >= 0; i--){
     if(!WORK[SLIDES[i].id]) continue;
@@ -2226,7 +2419,8 @@ let SYNC = REMOTE ? CloudSync() : LocalSync();
 const now = () => Date.now();
 const audienceCount = s => typeof s.audience === 'number' ? s.audience : Object.values(s.presence || {}).filter(p => p && p.role === 'audience' && now() - p.t < 20000).length;
 const markCount = (s, id) => Object.keys((s.marks || {})[id] || {}).length;
-const tally = (s, id) => { const m = (s.marks || {})[id] || {}; const t = {}; Object.values(m).forEach(v => { t[v] = (t[v] || 0) + 1; }); return t; };
+const pollPicks = (id, v) => { if(typeof v !== 'string' || !v) return []; if(!v.startsWith('m:')) return [v]; const p = SLIDES.find(x => x.id === id); return v.slice(2).split(',').map(i => p && p.options[+i]).filter(Boolean); };
+const tally = (s, id) => { const m = (s.marks || {})[id] || {}; const t = {}; Object.values(m).forEach(v => pollPicks(id, v).forEach(o => { t[o] = (t[o] || 0) + 1; })); return t; };
 const fmt = sec => `${Math.floor(sec/60)}:${String(Math.floor(sec%60)).padStart(2,'0')}`;
 function audienceURL(){ return location.origin + location.pathname + (ROOM !== DEFAULT_ROOM ? '?room=' + ROOM : ''); }
 function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); }
@@ -2280,10 +2474,10 @@ function initHost(){
     const sl = SLIDES[cur];
     const full = ['cover','end','break'].includes(sl.type) && !(sl.type === 'end' && sl.points);
     const solid = sl.type === 'breath' ? (sl.bg || 'var(--dusk)') : sl.type === 'punch' ? 'var(--claw-yellow)' : sl.type === 'work' ? 'var(--sunset)' : '';
-    stage.innerHTML = (solid ? `<div class="solid" style="background:${solid}"></div>` : full ? (sl.type === 'cover' ? coverScene() : '<div class="kv"></div>') : skySVG(1600, 900, cur + 3, 4)) + `<div class="slide">${hostSlide(sl)}</div>` + (sl.demo ? `<div class="demo-cue"><b>示範</b></div>` : '') + (solid ? '' : solvesChip(sl)) + (full || solid ? '' : `<div class="pgno">${cur + 1}</div>`); autoLink(stage);
+    stage.innerHTML = (solid ? `<div class="solid" style="background:${solid}"></div>` : full ? (['cover','break'].includes(sl.type) ? coverScene() : '<div class="kv"></div>') : skySVG(1600, 900, cur + 3, 4)) + `<div class="slide">${hostSlide(sl)}</div>` + (sl.demo ? `<div class="demo-cue"><b>示範</b></div>` : '') + (solid ? '' : solvesChip(sl)) + (full || solid ? '' : `<div class="pgno">${cur + 1}</div>`); autoLink(stage);
     if(!['cover', 'work'].includes(sl.type) && BGM.on) bgmSet(false);
-    BGM.want = sl.type === 'work' && sl.bgmN ? `assets/bgm-${sl.bgmN}.mp3` : 'assets/bgm.mp3';
-    if(sl.type === 'work'){ if(BGM.autoFor !== cur){ BGM.autoFor = cur; if(!BGM.on) bgmSet(true); } } else BGM.autoFor = null;
+    BGM.want = sl.type === 'work' && sl.bgmN ? `assets/bgm-${sl.bgmN}.mp3` : 'assets/bgm-1.mp3';
+    if(sl.type === 'work' || sl.type === 'break'){ if(BGM.autoFor !== cur){ BGM.autoFor = cur; if(!BGM.on) bgmSet(true); } } else BGM.autoFor = null;
     if(sl.type === 'work'){ if(WT.slide !== cur){ WT.slide = cur; WT.total = sl.min * 60; WT.spent = 0; WT.t0 = now(); WT.run = true; } bindTimer(); paintTimer(); } else WT.slide = null;
     document.getElementById('hNum').textContent = cur + 1;
     document.getElementById('hTotal').textContent = SLIDES.length;
@@ -2353,10 +2547,22 @@ function initHost(){
       el.querySelector('i').style.width = Math.min(100, c / aud * 100) + '%';
     });
     if(sl.type === 'poll'){
-      const t = tally(S, sl.id); const total = Object.values(t).reduce((a, b) => a + b, 0) || 1;
+      const t = tally(S, sl.id); const total = Object.values((S.marks || {})[sl.id] || {}).filter(v => pollPicks(sl.id, v).length).length || 1;
       stage.querySelectorAll('[data-opt]').forEach(el => {
         const v = t[el.dataset.opt] || 0; el.querySelector('i').style.width = (v / total * 100) + '%'; el.querySelector('.cnt').textContent = sl.compareWith ? `開場 ${(tally(S, sl.compareWith)[el.dataset.opt] || 0)} → 現在 ${v}` : v;
       });
+    }
+    if(sl.type === 'mood'){
+      const m = (S.marks || {})[sl.id] || {}, cnt = sl.options.map(() => 0), seen = MOOD_SEEN[sl.id], nx = {}, fly = stage.querySelector('.md-fly'); let tot = 0;
+      const spawn = (i, k) => { const t = stage.querySelector(`[data-mood="${i}"]`); if(!fly || !t || fly.childElementCount > 70) return;
+        const fr = fly.getBoundingClientRect(), tr = t.getBoundingClientRect(), sc = (fr.width / fly.offsetWidth) || 1;
+        const e = document.createElement('span'); e.className = 'md-p'; e.textContent = sl.options[i][0];
+        e.style.cssText = `left:${(tr.left - fr.left + tr.width / 2) / sc + (Math.random() - .5) * tr.width / sc * .6}px;top:${(tr.top - fr.top + tr.height * .25) / sc}px;--dx:${Math.round((Math.random() - .5) * 220)}px;--r:${Math.round((Math.random() - .5) * 60)}deg;animation-delay:${k * 110}ms;font-size:${Math.round(56 + Math.random() * 44)}px`;
+        fly.appendChild(e); setTimeout(() => e.remove(), 2800 + k * 110); };
+      Object.entries(m).forEach(([u, v]) => { const [a, b] = String(v || '').split(':'), i = +a, n = +b || 0; if(a === '' || !(i >= 0 && i < cnt.length)) return; cnt[i]++; tot++; nx[u] = n;
+        if(seen){ const d = Math.min(6, n - (seen[u] || 0)); for(let k = 0; k < d; k++) spawn(i, k); } });
+      MOOD_SEEN[sl.id] = nx; const mx = Math.max(...cnt);
+      stage.querySelectorAll('[data-mood]').forEach(el => { const i = +el.dataset.mood; el.querySelector('.md-c').textContent = cnt[i]; el.style.setProperty('--s', tot ? cnt[i] / tot : 0); el.classList.toggle('top', mx > 0 && cnt[i] === mx); });
     }
     if(sl.type === 'wall'){
       const box = stage.querySelector('#wallBox'); if(!box) return; const all = Object.values(S.sites || {}).sort((a, b) => (a.t || 0) - (b.t || 0)), sites = all.slice(-10);
@@ -2477,6 +2683,9 @@ function coverScene(){
   setTimeout(tick, 1200);
 })();
 
+let JUST_DONE = null;
+const MOOD_SEEN = {}; let MOOD_T = null;
+function ckBox(on, pop){ return `<span class="ck${on ? ' on' : ''}${pop ? ' pop' : ''}" aria-hidden="true">${on ? '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</span>`; }
 function hostSlide(sl){
   const urlBox = (fs, cap) => `<a class="s-url" href="https://${esc(SHORT_URL)}" target="_blank" rel="noopener"><span class="dot"></span><b style="font-size:${fs}px">${esc(SHORT_URL)}</b></a>${cap ? `<p style="margin-top:14px;color:var(--mist);font-size:20px;line-height:1.5">${cap}</p>` : ''}`;
   switch(sl.type){
@@ -2495,9 +2704,14 @@ function hostSlide(sl){
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>${sl.sub ? `<p class="s-sub">${esc(sl.sub)}</p>` : ''}
       <div class="s-grid${sl.compact ? ' compact' : ''}${sl.pick && !sl.pick.at ? ' picking' : ''}"${sl.pick && sl.pick.at ? ` data-pickat="${sl.pick.at}"` : ''} style="grid-template-columns:repeat(${sl.cols},1fr)">
         ${sl.cards.map((c, i) => `<div class="arcade s-card${sl.tall ? ' s-tall' : ''}${sl.pick && sl.pick.i === i ? ' pick-me' : ''}">${c.i ? `<div class="s-tall-ic">${ico(c.i, 54)}</div>` : '<div class="pixel-band" style="margin-bottom:18px;width:60%"></div>'}<div class="num">0${i+1}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.tag ? `<span class="s-tall-tag">${esc(c.tag)}</span>` : ''}</div>`).join('')}
-      </div>${sl.uses ? `<div class="sk-uses"><p>${esc(sl.uses.label)}</p><div>${sl.uses.items.map(([h, e]) => `<span><b>${esc(h)}</b>${esc(e)}</span>`).join('')}</div></div>` : ''}${sl.foot ? `<div style="margin-top:34px;display:flex;justify-content:center"><div style="background:var(--claw-yellow);color:var(--midnight);font-family:var(--title);font-weight:700;font-size:40px;padding:16px 44px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)">${esc(sl.foot)}</div></div>` : ''}${sl.ex ? [].concat(sl.ex).map((ex, k) => `<div style="margin-top:${k ? 14 : 30}px;display:flex;align-items:center;gap:18px"><span style="flex:none;font-size:28px;background:var(--claw-yellow);color:var(--midnight);padding:6px 20px;border-radius:999px;border:3px solid var(--ink);font-weight:800">${k ? '再一個' : '舉個'} 🌰</span><b style="font-size:30px;color:var(--cream)">${esc(ex.name)}</b><span style="font-size:22px;color:var(--mist)">${esc(ex.note)}</span><a class="s-url" href="${esc(ex.url)}" target="_blank" rel="noopener" style="padding:8px 18px;margin-left:auto"><span class="dot"></span><b style="font-size:20px">${esc(ex.url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</b></a></div>`).join('') : ''}`;
-    case 'poll': return `
+      </div>${sl.uses ? `<div class="sk-uses"${sl.build ? ' data-step="1"' : ''}><p>${esc(sl.uses.label)}</p><div>${sl.uses.items.map(([h, e]) => `<span><b>${esc(h)}</b>${esc(e)}</span>`).join('')}</div></div>` : ''}${sl.foot ? `<div style="margin-top:34px;display:flex;justify-content:center"><div style="background:var(--claw-yellow);color:var(--midnight);font-family:var(--title);font-weight:700;font-size:40px;padding:16px 44px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)">${esc(sl.foot)}</div></div>` : ''}${sl.ex ? [].concat(sl.ex).map((ex, k) => `<div style="margin-top:${k ? 14 : 30}px;display:flex;align-items:center;gap:18px"><span style="flex:none;font-size:28px;background:var(--claw-yellow);color:var(--midnight);padding:6px 20px;border-radius:999px;border:3px solid var(--ink);font-weight:800">${k ? '再一個' : '舉個'} 🌰</span><b style="font-size:30px;color:var(--cream)">${esc(ex.name)}</b><span style="font-size:22px;color:var(--mist)">${esc(ex.note)}</span><a class="s-url" href="${esc(ex.url)}" target="_blank" rel="noopener" style="padding:8px 18px;margin-left:auto"><span class="dot"></span><b style="font-size:20px">${esc(ex.url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</b></a></div>`).join('') : ''}`;
+    case 'mood': return `
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>
+      <div class="md-wrap"><div class="md-grid">${sl.options.map(([e, l], i) => `<div class="md-tile arcade" data-mood="${i}"><span class="md-e">${e}</span><b>${esc(l)}</b><span class="md-c">0</span></div>`).join('')}</div>
+        <div style="text-align:center;width:330px;align-self:center">${urlBox(34, '在網址列輸入，點表情投票')}<p class="md-hint">選好之後狂點它<br>點越多，這裡飄越多</p></div></div>
+      <div class="md-fly" aria-hidden="true"></div>`;
+    case 'poll': return `
+      ${kick(sl)}<h2 class="s-title">${esc(sl.title)}${sl.multi ? `<span style="display:inline-block;vertical-align:middle;margin-left:18px;font:700 24px var(--body);background:var(--claw-yellow);color:var(--midnight);border-radius:999px;padding:4px 16px">可複選</span>` : ''}</h2>
       <div style="display:flex;gap:60px;margin-top:40px">
         <div style="flex:1;display:flex;flex-direction:column;gap:18px">
           ${sl.options.map(o => `<div data-opt="${esc(o)}"><div style="display:flex;justify-content:space-between;font-size:26px;margin-bottom:6px"><span>${esc(o)}</span><span class="cnt" style="font-family:Nunito,var(--body);font-weight:900;color:var(--claw-yellow)">0</span></div><div class="live-bar"><i style="background:var(--sky-blue)"></i></div></div>`).join('')}
@@ -2572,7 +2786,7 @@ function hostSlide(sl){
         </div>
       </div>`;
     case 'practice': return `
-      ${sl.stack != null ? kickStack(sl) : kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>
+      ${sl.stack != null ? kickStack(sl) : kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>${sl.credit ? `<p style="position:absolute;right:110px;top:112px;font:italic 600 20px Nunito,var(--body);color:var(--mist)">${esc(sl.credit)}</p>` : ''}
       ${sl.sub ? `<p class="s-sub">${esc(sl.sub)}</p>` : ''}
       <div style="display:flex;gap:56px;margin-top:40px;align-items:flex-start">
         <div style="flex:1">
@@ -2635,7 +2849,7 @@ function hostSlide(sl){
       <div class="fl">${sl.rows.map(([n, i, o], k) => `<div class="arcade fl-row" data-skx="${k}" style="cursor:pointer"><h3>${esc(n)}</h3><div class="fl-io"><span class="fl-in">${esc(i)}</span><i>→</i><span class="fl-out">${esc(o)}</span></div></div>`).join('')}</div>
       <div id="skxPop" class="skx-pop hidden"></div>`;
     case 'builder': return `
-      ${sl.stack != null ? kickStack(sl) : kick(sl)}<h2 class="s-title" style="font-size:48px">${esc(sl.title)}</h2>
+      ${sl.stack != null ? kickStack(sl) : kick(sl)}<h2 class="s-title" style="font-size:48px">${esc(sl.title)}</h2>${sl.credit ? `<p style="position:absolute;right:110px;top:112px;font:italic 600 20px Nunito,var(--body);color:var(--mist)">${esc(sl.credit)}</p>` : ''}
       <div data-builder style="margin-top:12px"></div>`;
     case 'library': return `
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>
@@ -2696,8 +2910,8 @@ function hostSlide(sl){
     case 'gate': return `
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>
       <div class="gt">
-        <div class="gt-list">${sl.checks.map(([h, d]) => `<div class="arcade gt-row"><div class="gt-sw"></div><div><h3>${esc(h)}</h3><p>${esc(d)}</p></div></div>`).join('')}</div>
-        <div class="arcade gt-out"><div class="big">≥ ${sl.pass}</div><div class="unit">個打勾</div><div class="res">${esc(sl.verdict)}</div></div>
+        <div class="gt-list">${sl.checks.map(([h, d], i) => `<div class="arcade gt-row" style="--gd:${600 + i * 650}ms"><div class="gt-sw"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3>${esc(h)}</h3><p>${esc(d)}</p></div></div>`).join('')}</div>
+        <div class="arcade gt-out" style="--gd:${600 + sl.checks.length * 650}ms"><div class="big">≥ ${sl.pass}</div><div class="unit">個打勾</div><div class="res">${esc(sl.verdict)}</div></div>
       </div>`;
     case 'examples': return `
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>
@@ -2777,8 +2991,53 @@ function hostSlide(sl){
       <div class="s-grid" style="grid-template-columns:repeat(3,1fr)">
         ${sl.lights.map(l => `<div class="arcade s-card" style="border-top:10px solid ${l.c}"><div style="display:flex;align-items:center;gap:16px;margin-bottom:14px"><div style="flex:none;width:52px;height:52px;border-radius:50%;background:${l.c};border:4px solid var(--ink)"></div><div><div style="font-size:20px;color:var(--mist)">${esc(l.h)}</div><h3 style="margin:0;font-size:38px">${esc(l.t)}</h3></div></div><div style="display:flex;flex-direction:column;gap:7px">${l.items.map(t => `<span style="font-size:21px;color:var(--cream);background:var(--floor);border:2px solid var(--ink);border-radius:12px;padding:5px 14px">${esc(t)}</span>`).join('')}</div></div>`).join('')}
       </div>`;
+    case 'skflow': {
+      const d = ms => `style="--d:${ms}ms"`;
+      return `
+      ${kick(sl)}<h2 class="s-title" style="font-size:52px">${esc(sl.title)}</h2>
+      <div class="skf">
+        <div class="skf-col">
+          <div class="skf-h"><i>1</i>丟素材進去</div>
+          <div class="skf-box">
+            <div class="skf-files">
+              <span class="skf-file" style="--fd:.15s">📄 新論文筆記.md</span>
+              <span class="skf-file" style="--fd:.45s">🖼️ 研討會照片.jpg</span>
+              <span class="skf-file" style="--fd:.75s">🏆 得獎紀錄.txt</span>
+            </div>
+            <div class="skf-me">更新個人網站</div>
+          </div>
+        </div>
+        <div class="skf-ar" data-step="1">→</div>
+        <div class="skf-col" data-step="1">
+          <div class="skf-h"><i>2</i>Skill 先問你</div>
+          <div class="skf-box">
+            <div class="skf-ai" data-step="1" ${d(250)}>論文筆記要放「最近在讀」，還是「作品」？</div>
+            <div class="skf-chips" data-step="1" ${d(550)}><span class="on">最近在讀</span><span>作品</span></div>
+            <div class="skf-ai" data-step="1" ${d(900)}>照片要當首頁主圖，還是放進作品卡？</div>
+            <div class="skf-chips" data-step="1" ${d(1200)}><span>首頁主圖</span><span class="on">作品卡</span></div>
+            <div class="skf-ai" data-step="1" ${d(1550)}>舊的那篇要留著嗎？</div>
+            <div class="skf-chips" data-step="1" ${d(1850)}><span class="on">留著，排第二</span><span>拿掉</span></div>
+          </div>
+        </div>
+        <div class="skf-ar" data-step="2">→</div>
+        <div class="skf-col" data-step="2">
+          <div class="skf-h"><i>3</i>照 DESIGN.md 改好</div>
+          <div class="skf-box skf-site">
+            <div class="skf-bar"><i></i><i></i><i></i><span>my-site / index.html</span></div>
+            <div class="skf-hero"></div>
+            <div class="skf-sec">最近在讀</div>
+            <div class="skf-card skf-new" data-step="2" ${d(450)}><b>新</b>社群媒體與睡眠：一份文獻筆記</div>
+            <div class="skf-card skf-old">舊的那篇，往下排</div>
+            <div class="skf-sec">作品</div>
+            <div class="skf-row"><div class="skf-card skf-ph skf-new" data-step="2" ${d(800)}>📷</div><div class="skf-card skf-ph"></div></div>
+            <div class="skf-ok" data-step="2" ${d(1250)}>✓ 改了 index.html 兩處，版面沒動</div>
+          </div>
+        </div>
+      </div>
+      <div class="skf-foot" data-step="3">要放哪、怎麼放，寫進 Skill，它每次都會先問清楚</div>`; }
     case 'break': return `
-      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-10px">
+      <button class="bgm-btn${BGM.on ? ' on' : ''}" data-bgm type="button"><span class="bgm-eq"><i></i><i></i><i></i></span><b>BGM</b><em>${BGM.on ? '開' : '關'}</em></button>
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-10px;position:relative;z-index:5;text-shadow:0 4px 18px rgba(7,20,47,.7)">
         <h2 class="s-title" style="font-size:64px;margin-bottom:6px">${esc(sl.title)}</h2>
         <p class="s-sub" style="margin:0">${esc(sl.sub)}</p>
         ${sl.timer ? `<div id="brkT" data-sec="${sl.timer * 60}" style="font-family:var(--title);font-size:200px;line-height:1;font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums;margin:14px 0 18px">${sl.timer}:00</div>
@@ -2807,7 +3066,8 @@ function hostSlide(sl){
       <div class="s-grid" style="grid-template-columns:repeat(4,1fr)">
         ${sl.steps.map((s, i) => `<div class="arcade s-card"><div class="num">STEP ${i+1}</div><p style="font-size:26px;color:var(--cream);margin-top:8px">${esc(s)}</p></div>`).join('')}
       </div>
-      <p class="s-sub" style="margin-top:36px">完成後，在「發佈」頁送出你的網址，等一下一起逛網站牆。</p>`;
+      <p class="s-sub" style="margin-top:36px">完成後，在「發佈」頁送出你的網址，等一下一起逛網站牆。</p>
+      <div style="margin-top:22px;display:inline-flex;align-items:center;gap:16px;padding:14px 24px;border:2px dashed var(--sky-blue);border-radius:18px;font-size:22px;color:var(--cream)"><span style="background:var(--claw-yellow);color:var(--midnight);font-weight:800;font-size:18px;border-radius:999px;padding:3px 14px">進階</span>更快的做法：直接請 Codex 幫你部署到 Cloudflare。要先裝工具、登入帳號，是另一個技術題，有興趣回家自己試試看。</div>`;
     case 'skill': return `
       ${kick(sl)}<h2 class="s-title">${esc(sl.title)}</h2>
       <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:30px;margin-top:34px">
@@ -2983,7 +3243,7 @@ function initAudience(){
   function render(){
     const sl = SLIDES[cur];
     main.innerHTML = `<div class="a-slide">${sl.demo ? `<div class="a-demo">${ico('play', 16)}<b>示範</b></div>` : ''}${solvesChip(sl, true)}${audSlide(sl)}</div>`; if(GRID_TYPES.includes(sl.type)) autoGrid(main); autoLink(main);
-    document.getElementById('aud').classList.toggle('lab', ['practice','work','builder','skilluse','publish'].includes(sl.type));
+    document.getElementById('aud').classList.toggle('lab', ['work','publish'].includes(sl.type) || (IN_WORK.has(sl.id) && !!sl.demo));
     document.getElementById('aPg').textContent = `${cur + 1} / ${SLIDES.length}　目錄`;
     bind(sl);
     window.scrollTo({top:0});
@@ -2991,13 +3251,15 @@ function initAudience(){
   }
   function audSlide(sl, inWork){
     const head = (k, t, s) => `<div class="a-kicker">${esc(k || '')}</div><h2 class="a-title">${esc(t || '')}</h2>${s ? `<p class="a-sub">${esc(s)}</p>` : ''}`;
-    if(!inWork && IN_WORK.has(sl.id)) return head(sl.kicker, sl.title, sl.sub) + (sl.stack != null ? stackHTML(sl.stack, 'aud') : '') + (sl.steps ? `<div class="a-card arcade"><h3>步驟</h3><ol>${sl.steps.map(x => `<li>${typeof x === 'string' ? esc(x) : `<b>${esc(x.h)}</b>　${esc(x.p)}`}</li>`).join('')}</ol></div>` : '');
+    if(!inWork && IN_WORK.has(sl.id) && !sl.demo) return head(sl.kicker, sl.title, sl.sub) + (sl.stack != null ? stackHTML(sl.stack, 'aud') : '') + (sl.steps ? `<div class="a-card arcade"><h3>步驟</h3><ol>${sl.steps.map(x => `<li>${typeof x === 'string' ? esc(x) : `<b>${esc(x.h)}</b>　${esc(x.p)}`}</li>`).join('')}</ol></div>` : '');
     const my = myMarks();
     switch(sl.type){
       case 'cover': return `<div style="padding-top:6px"><img src="assets/keyvisual.jpg" alt="" style="width:100%;border-radius:20px;border:3px solid var(--ink);margin-bottom:14px;display:block">${head(sl.kicker, sl.title, sl.sub)}
         <div class="a-card arcade" style="text-align:left"><h3>歡迎</h3><p>上方可以切換「跟隨」或「自由」。每個練習都有咒語卡，按「複製」就能貼到 AI。</p></div></div>`;
-      case 'cards': return head(sl.kicker, sl.title, sl.sub) + sl.cards.map((c, i) => `<div class="a-card arcade"><div class="pixel-band" style="width:40%;margin-bottom:10px"></div><h3>${i+1}. ${esc(c.h)}</h3><p>${esc(c.p)}</p></div>`).join('') + (sl.uses ? `<div class="a-card arcade"><h3>${esc(sl.uses.label)}</h3><ul>${sl.uses.items.map(([h, e]) => `<li><b>${esc(h)}</b>：${esc(e)}</li>`).join('')}</ul></div>` : '') + (sl.foot ? `<div class="a-card arcade" style="border:2px solid var(--claw-yellow);text-align:center"><h3>${esc(sl.foot)}</h3></div>` : '') + (sl.ex ? [].concat(sl.ex).map(ex => `<div class="a-card arcade"><h3>舉個 🌰 ${esc(ex.name)}</h3><p>${esc(ex.note)}</p><a class="btn btn-ghost" style="margin-top:8px" href="${esc(ex.url)}" target="_blank" rel="noopener">打開來玩</a></div>`).join('') : '') + (sl.aExtra || '');
-      case 'poll': return head(sl.kicker, sl.title, '點一個最接近的') + sl.options.map(o => `<button class="poll-opt ${my[sl.id]===o?'on':''}" data-vote="${esc(o)}">${my[sl.id]===o?STAR(C.yellow,20):'<span style="width:20px"></span>'}${esc(o)}</button>`).join('');
+      case 'cards': return head(sl.kicker, sl.title, sl.sub) + sl.cards.map((c, i) => `<div class="a-card arcade"><div class="pixel-band" style="width:40%;margin-bottom:10px"></div><h3>${i+1}. ${esc(c.h)}</h3><p>${esc(c.p)}</p></div>`).join('') + (sl.uses ? `<div class="a-card arcade a-uses" style="grid-column:1/-1"><h3>${esc(sl.uses.label)}</h3><div class="a-uses-g">${sl.uses.items.map(([h, e]) => `<div><b>${esc(h)}</b><span>${esc(e)}</span></div>`).join('')}</div></div>` : '') + (sl.foot ? `<div class="a-card arcade" style="border:2px solid var(--claw-yellow);text-align:center"><h3>${esc(sl.foot)}</h3></div>` : '') + (sl.ex ? [].concat(sl.ex).map(ex => `<div class="a-card arcade"><h3>舉個 🌰 ${esc(ex.name)}</h3><p>${esc(ex.note)}</p><a class="btn btn-ghost" style="margin-top:8px" href="${esc(ex.url)}" target="_blank" rel="noopener">打開來玩</a></div>`).join('') : '') + (sl.aExtra || '');
+      case 'mood': { const [mi, mn] = String(my[sl.id] || '').split(':'); return head(sl.kicker, sl.title, '選一個最像你的，然後狂點它，大螢幕會飄出你的表情') + `<div class="md-a">${sl.options.map(([e, l], i) => `<button class="md-b${mi !== '' && +mi === i ? ' on' : ''}" data-moodtap="${i}"><span class="md-be">${e}</span><span>${esc(l)}</span></button>`).join('')}</div><p class="md-n">你已經送出 <b>${+mn || 0}</b> 個表情</p>`; }
+      case 'poll': { if(sl.multi){ const picks = pollPicks(sl.id, my[sl.id]); return head(sl.kicker, sl.title, '可以複選，做過的都點') + sl.options.map((o, oi) => { const on = picks.includes(o); return `<button class="poll-opt ${on?'on':''}" data-mvote="${oi}">${ckBox(on, on && JUST_DONE === sl.id + ':' + oi)}${esc(o)}</button>`; }).join(''); }
+        return head(sl.kicker, sl.title, '點一個最接近的') + sl.options.map(o => `<button class="poll-opt ${my[sl.id]===o?'on':''}" data-vote="${esc(o)}">${my[sl.id]===o?STAR(C.yellow,20):'<span style="width:20px"></span>'}${esc(o)}</button>`).join(''); }
       case 'pains': return head(sl.kicker, sl.title) + `<div class="a-card arcade">${PAINS.slice(1).map((p, i) => `<div style="margin-top:${i?10:0}px"><div style="display:flex;justify-content:space-between;font-size:14px;gap:8px"><span>${CIRCLED[i+1]} ${esc(p.t)}</span><b>${p.n}</b></div><div class="live-bar" style="height:12px;border-width:2px"><i style="width:${p.n/56*100}%;background:var(--sky-blue)"></i></div></div>`).join('')}</div><p class="a-sub" style="margin-top:12px">${esc(sl.wants)}</p>`;
       case 'quote': return head(sl.kicker, sl.title) + `<div class="a-card" style="background:var(--cream);color:var(--midnight);border:3px solid var(--ink);border-radius:var(--radius-m);box-shadow:0 6px 0 var(--ink)"><p style="font-family:var(--title);font-size:21px;font-weight:700;line-height:1.7;color:var(--midnight)">「${esc(sl.quote)}」</p>${sl.cite ? `<p style="margin-top:12px;font-size:14px;color:#5a5048">${esc(sl.cite)}${sl.of ? '・' + esc(sl.of) : ''}</p>` : ''}</div>${sl.ask ? `<p style="margin-top:16px;font-family:var(--title);font-weight:700;color:var(--claw-yellow);font-size:18px">${esc(sl.ask)}</p>` : ''}`;
       case 'intro': { const sec = ([k, v, t]) => `<section class="cv-sec"><h4>${esc(k)}</h4><ul class="cv-list${t === 'jobs' ? ' cv-tl' : ''}">${[].concat(v).map(x => { const [c, ro] = String(x).split('|'); return `<li><b>${esc(c)}</b>${ro ? `<i></i><span>${esc(ro)}</span>` : ''}</li>`; }).join('')}</ul></section>`;
@@ -3011,7 +3273,7 @@ function initAudience(){
       case 'section': return `<div style="text-align:center;padding-top:16px"><div style="width:140px;margin:0 auto 12px">${ART[sl.art] || ROBOT}</div><span class="tag">STAGE ${sl.n}</span><h2 class="a-title" style="font-size:38px">${esc(sl.name)}</h2><p class="a-sub" style="font-size:17px">${esc(sl.goal)}</p></div>`;
       case 'work': return `<div class="a-card arcade" style="background:var(--sunset);color:var(--ink);text-align:center;padding:30px 18px"><b style="font-size:15px">實作時間</b><h2 style="font-family:var(--title);font-size:28px;margin:6px 0;color:var(--midnight)">${esc(sl.lab)}</h2><p style="color:var(--midnight);font-size:16px;font-weight:700;line-height:1.6">${esc(sl.name)}<span style="display:inline-block;margin-left:8px;padding:2px 12px;border-radius:999px;background:var(--midnight);color:var(--claw-yellow);font-size:14px">約 ${sl.min} 分鐘</span></p></div>${(WORK_BODY[sl.id] || []).map(id => SLIDES.find(x => x.id === id)).filter(Boolean).map(t => `<div data-wbody="${t.id}">${audSlide(t, true)}</div>`).join('<div style="height:28px"></div>')}`;
       case 'practice': {
-        let h = head(sl.kicker, sl.title, sl.sub) + (sl.stack != null ? stackHTML(sl.stack, 'aud') : '');
+        let h = head(sl.kicker, sl.title, [sl.sub, sl.credit].filter(Boolean).join('・')) + (sl.stack != null ? stackHTML(sl.stack, 'aud') : '');
         h += `<div class="a-card arcade"><h3>步驟</h3><ol>${sl.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
         if(sl.genres) h += genreBoxHTML(true);
         if(sl.prompts.some(p => p.tab)){
@@ -3024,16 +3286,15 @@ function initAudience(){
         } else h += sl.prompts.map((p, i) => promptHTML(p, i)).join('');
         if(sl.save){ const m = MAT[sl.save]; h += `<div class="save-box arcade" style="margin-top:20px"><h3 style="font-family:var(--title);font-size:17px;margin-bottom:6px">存進素材包：${esc(m.label)}</h3><p style="font-size:13px;color:var(--mist);margin-bottom:8px">${esc(m.hint)}。只存在你自己的瀏覽器裡。</p><textarea data-save="${sl.save}" placeholder="把 AI 的回覆貼在這裡">${esc(kit()[sl.save] || '')}</textarea></div>`; }
         h += sl.aExtra || '';
-        h += `<div class="done-row">${my[sl.id] ? `<button class="btn btn-teal" disabled>${STAR(C.cream,18)} 已完成</button>` : `<button class="btn btn-teal" data-done>我完成了</button>`}</div>`;
+        h += `<div class="done-row">${my[sl.id] ? `<button class="btn btn-teal" disabled>${ckBox(1, JUST_DONE === sl.id)}已完成</button>` : `<button class="btn btn-teal" data-done>${ckBox(0)}我完成了</button>`}</div>`;
         return h;
       }
       case 'skilluse': {
         let s = head(sl.kicker, sl.title, sl.sub);
-        s += sl.steps.map((st, i) => `<div class="a-card arcade"><h3>${i+1}. ${esc(st.h)}</h3><p>${esc(st.p)}</p>${i===1?'<a class="btn btn-primary" style="margin-top:12px" href="de-ai-tone.zip" download>下載 de-ai-tone.zip</a>':''}</div>`).join('');
-        s += `<div class="a-card arcade"><h3>小提醒</h3><ul>${sl.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
-        s += `<div class="save-box arcade" style="margin-top:16px"><h3 style="font-family:var(--title);font-size:17px;margin-bottom:6px">存回素材包：網站文案</h3><p style="font-size:13px;color:var(--mist);margin-bottom:8px">把去過 AI 味的版本貼在這裡，P4 建站時會用這一版。</p><textarea data-save="copy">${esc(kit().copy || '')}</textarea></div>`;
+        s += sl.steps.map((st, i) => `<div class="a-card arcade"><h3>${i+1}. ${esc(st.h)}</h3><p>${esc(st.p)}</p></div>`).join('');
+        s += `<div class="a-card arcade"><h3>小提醒</h3><ul>${sl.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${sl.zip?`<a class="btn btn-ghost" style="margin-top:12px" href="${esc(sl.zip)}" download>下載 ${esc(sl.zip)}</a>`:''}</div>`;
         s += sl.aExtra || '';
-        s += `<div class="done-row">${my[sl.id] ? `<button class="btn btn-teal" disabled>${STAR(C.cream,18)} 已安裝</button>` : `<button class="btn btn-teal" data-done>我裝好了</button>`}</div>`;
+        s += `<div class="done-row">${my[sl.id] ? `<button class="btn btn-teal" disabled>${ckBox(1, JUST_DONE === sl.id)}已安裝</button>` : `<button class="btn btn-teal" data-done>${ckBox(0)}我裝好了</button>`}</div>`;
         return s;
       }
       case 'compare': return head(sl.kicker, sl.title) +
@@ -3046,14 +3307,14 @@ function initAudience(){
         return head(sl.kicker, sl.title) + sl.cats.map(c => { const xs = sl.rows.flat().filter(x => x[0] === c.k); return `<div class="a-card arcade"><h3 style="display:flex;align-items:center;gap:8px"><span style="color:${c.c}">${ico(c.i, 20)}</span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(c.h)} ↗</a>` : esc(c.h)}</h3><ul style="margin-top:6px;padding-left:18px">${xs.map(([, t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--claw-yellow)">${esc(t)} ↗</a>` : esc(t)}</li>`).join('')}</ul></div>`; }).join(''); }
       case 'filetext': return head(sl.kicker, (sl.badge ? sl.badge + '　' : '') + sl.title, (sl.credit || '作者 allenloves・CC BY-SA 4.0')) + `<a class="btn btn-ghost" style="margin-bottom:12px" href="${esc(sl.link)}" target="_blank" rel="noopener">在 GitHub 打開</a><div class="md-win" style="margin-top:0"><div class="an-tab"><i></i>${esc(sl.tab || 'SKILL.md')}</div><div class="md-body">${mdView(sl.md === 'DESIGN_SAMPLE' ? DESIGN_SAMPLE : DEAI_MD)}</div></div>`;
       case 'flows': return head(sl.kicker, sl.title, '挑一個最像你的，複製回家改成自己的版本') + sl.rows.map(([n, i, o], k) => `<div class="a-card arcade"><h3>${esc(n)}</h3><p>${esc(i)} → <b style="color:var(--cream)">${esc(o)}</b></p>${SKILL_EX[k] ? `<details class="skx-d"><summary>看 SKILL.md</summary><pre>${esc(skillMd(SKILL_EX[k]))}</pre><button class="btn btn-primary" style="min-height:38px;font-size:14px;margin-top:8px" data-skcopy="${k}">複製這份 SKILL.md</button></details>` : ''}</div>`).join('');
-      case 'builder': return head(sl.kicker, sl.title, sl.sub) + (sl.stack != null ? stackHTML(sl.stack, 'aud') : '') + '<div data-builder></div>';
+      case 'builder': return head(sl.kicker, sl.title, [sl.sub, sl.credit].filter(Boolean).join('・')) + (sl.stack != null ? stackHTML(sl.stack, 'aud') : '') + '<div data-builder></div>';
       case 'library': return head(sl.kicker, sl.title) + `<div class="a-card arcade"><h3>看到喜歡的</h3><p>${sl.srcs.map(([e, t]) => e + ' ' + esc(t)).join('、')}</p></div><div class="a-card arcade" style="border:2px solid var(--claw-yellow)"><h3>存進「風格庫」Skill</h3><p>截圖放 assets/，文字風格卡放 references/，SKILL.md 寫什麼時候用、怎麼套用。</p></div><div class="a-card arcade"><h3>下次直接拿來用</h3><p>${sl.outs.map(([e, t]) => e + ' ' + esc(t)).join('、')}</p></div>`;
       case 'iceberg': return head(sl.kicker, sl.title) + `<div class="a-card arcade"><span class="tag">AI 看得到</span><p style="margin-top:8px;color:var(--cream)">「${esc(sl.tip)}」</p></div><div class="a-card arcade"><span class="tag">AI 看不到，只能猜</span><p style="margin-top:8px">${sl.under.map(esc).join('、')}</p></div><div class="a-card arcade" style="border:2px solid var(--claw-yellow)"><h3>AI 說明書＝把水面下交給它</h3></div>`;
       case 'sop': return head(sl.kicker, (sl.badge ? sl.badge + '　' : '') + sl.title) + [sl.top, sl.bottom].map(r => `<div class="a-card arcade"><h3>${esc(r.label)}</h3><p style="font-size:15px;line-height:1.9">${r.steps.map(([e, t]) => `${e} ${esc(t)}`).join('　→　')}</p></div>`).join('<p style="text-align:center;color:var(--claw-yellow);font-size:22px;margin:-4px 0">⇣</p>');
       case 'curate': return head(sl.kicker, sl.title) + sl.groups.map(g => `<div class="a-card arcade"><h3>${esc(g.h)}</h3>${g.note ? `<p style="font-size:13px">${esc(g.note)}</p>` : ''}<ul class="cur-alist">${g.items.map(it => `<li>${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(it.h)} ↗</b></a>` : `<b>${esc(it.h)}</b>`}${it.star ? ` <span class="cur-star">★ ${esc(it.star)}</span>` : ''}${it.by ? ` <span style="font-size:13px">${esc(it.by)}</span>` : ''}<br>${esc(it.p)}</li>`).join('')}</ul></div>`).join('') + (sl.more ? `<a class="btn btn-ghost" style="margin-top:14px" href="${esc(sl.more.url)}" target="_blank" rel="noopener">${esc(sl.more.t)}</a>` : '');
       case 'anatomy': return head(sl.kicker, (sl.badge ? sl.badge + '　' : '') + sl.title) + (sl.link ? `<a class="btn btn-ghost" style="margin-bottom:12px" href="${esc(sl.link)}" target="_blank" rel="noopener">在 GitHub 看完整內容</a>` : '') + (sl.aExtra || '') + `<div class="a-card arcade" style="border:2px solid var(--claw-yellow)"><span class="tag" style="background:var(--claw-yellow);color:var(--midnight)">第一層・每次都讀</span><h3 style="margin-top:8px">description</h3><p style="font-family:ui-monospace,Menlo,monospace;font-size:13px">name: ${esc(sl.head.name)}<br>description: ${esc(sl.head.desc)}</p></div><div class="a-card arcade"><span class="tag">第二層・要用才讀</span><h3 style="margin-top:8px">內容</h3>${sl.body.map(([k, v]) => `<p><b style="color:var(--sky-blue)">## ${esc(k)}</b>　${esc(v)}</p>`).join('')}</div>`;
       case 'gate': return head(sl.kicker, sl.title, `${sl.pass} 題以上是「是」→ ${sl.verdict}`) + sl.checks.map(([h, d]) => `<div class="a-card arcade"><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('');
-      case 'examples': return head(sl.kicker, sl.title, '點開來玩玩看，再說說你喜歡它的哪裡') + EXAMPLES.map(e => `<a class="a-card arcade" href="${esc(e.url)}" target="_blank" rel="noopener" style="display:block;padding:0;overflow:hidden;text-decoration:none">${e.img ? `<img src="${e.img}" alt="" style="display:block;width:100%">` : ''}<div style="background:${e.color};color:${e.ink};padding:18px 16px"><span style="font-size:12px;opacity:.8">${esc(e.kind)}</span><h3 style="color:${e.ink};margin:4px 0 0">${esc(e.name)}</h3><small>${esc(e.sub)}</small></div><div style="padding:10px 14px"><span class="tag">${esc(e.pick)}</span><p style="margin-top:6px">${esc(e.look)}</p></div></a>`).join('');
+      case 'examples': return head(sl.kicker, sl.title, '點開來玩玩看，再說說你喜歡它的哪裡') + '<div class="a-exg">' + EXAMPLES.map(e => `<a class="a-card arcade" href="${esc(e.url)}" target="_blank" rel="noopener" style="display:block;padding:0;overflow:hidden;text-decoration:none">${e.img ? `<img src="${e.img}" alt="" style="display:block;width:100%">` : ''}<div style="background:${e.color};color:${e.ink};padding:18px 16px"><span style="font-size:12px;opacity:.8">${esc(e.kind)}</span><h3 style="color:${e.ink};margin:4px 0 0">${esc(e.name)}</h3><small>${esc(e.sub)}</small></div><div style="padding:10px 14px"><span class="tag">${esc(e.pick)}</span><p style="margin-top:6px">${esc(e.look)}</p></div></a>`).join('') + '</div>';
       case 'resource': return head(sl.kicker, sl.title, sl.sub) + (CTLD_URL ? `<a class="btn btn-primary" href="${esc(CTLD_URL)}" target="_blank" rel="noopener">打開教發中心網站</a>` : '<div class="a-card arcade"><p>網址待補</p></div>');
       case 'frame': return head(sl.kicker, sl.title, sl.foot) + FRAME.map((f, i) => `<div class="a-card arcade"><h3>${i+1}. ${f.h}・${f.en}</h3><p>${esc(f.d)}</p><p style="color:var(--claw-yellow);margin-top:4px">「${esc(f.q)}」</p></div>`).join('');
       case 'focus': return head(sl.kicker, sl.title, sl.steps ? sl.steps.map((t, i) => `步驟${'一二三四'[i]}・${t}`).join(' → ') : '') + FRAME.map(f => `<div class="a-card arcade" style="${f.k === sl.key ? 'box-shadow:0 0 0 3px var(--claw-yellow)' : 'opacity:.75'}"><h3>${f.h}・${f.en}${f.k === sl.key ? '　<span class="tag" style="font-size:12px;background:var(--claw-yellow);color:var(--midnight)">這站的重點</span>' : ''}</h3><p>${esc(sl.items[f.k])}</p></div>`).join('');
@@ -3074,14 +3335,15 @@ function initAudience(){
       case 'breath': return `<div style="padding:60px 6px;text-align:center"><p style="font-family:var(--title);font-size:26px;color:var(--claw-yellow);font-weight:700;line-height:1.5">${esc(sl.text).replace(/\n/g, '<br>')}</p></div>`;
       case 'punch': return `<div style="padding-top:40px"><div style="display:flex;gap:10px;margin-bottom:14px">${STAR(C.yellow,30)}${STAR(C.violet,22)}</div><p style="font-family:var(--title);font-size:28px;line-height:1.5;font-weight:700">${esc(sl.text)}</p></div>`;
       case 'privacy': return head(sl.kicker, sl.title) + sl.lights.map(l => `<div class="a-card arcade" style="border-left:8px solid ${l.c}"><h3>${esc(l.h)}・${esc(l.t)}</h3><p>${l.items.map(esc).join('、')}</p></div>`).join('');
-      case 'break': return `<div style="text-align:center;padding-top:30px"><div style="width:100px;margin:0 auto 10px">${JAR}</div>${head('', sl.title, sl.sub)}<button class="btn btn-ghost" style="margin-top:20px" data-jump="builder">先去點選風格</button></div>`;
+      case 'skflow': return head(sl.kicker, sl.title) + `<div class="a-card arcade"><h3>1. 丟素材進去</h3><p>新論文筆記、研討會照片、得獎紀錄，再說一句「更新個人網站」。</p></div><div class="a-card arcade"><h3>2. Skill 先問你</h3><p>論文筆記放「最近在讀」還是「作品」？照片當主圖還是放作品卡？舊的要留嗎？</p></div><div class="a-card arcade"><h3>3. 照 DESIGN.md 改好</h3><p>只改需要改的地方，版面不動。</p></div><div class="a-card arcade" style="border:2px solid var(--claw-yellow);text-align:center"><h3>要放哪、怎麼放，寫進 Skill，它每次都會先問清楚</h3></div>`;
+      case 'break': return `<div style="text-align:center;padding-top:40px"><div style="font-size:56px;margin-bottom:8px" aria-hidden="true">☕</div>${head('', sl.title, sl.sub)}${sl.jump ? `<button class="btn btn-ghost" style="margin-top:20px" data-jump="${esc(sl.jump)}">${esc(sl.jumpLabel || '')}</button>` : ''}</div>`;
       case 'five': return head(sl.kicker, sl.title) + sl.rows.map((r, i) => `<div class="a-card arcade"><h3>${i+1}. ${esc(r[0])}</h3><p>${esc(r[1])}</p><p style="color:var(--cream);margin-top:4px">${esc(r[2])}</p></div>`).join('') + promptHTML({label:'咒語公式', text:sl.formula}, 0);
       case 'layouts': return head(sl.kicker, sl.title, '先想你的內容像故事、作品集還是經歷，再挑版型') + LAYOUTS.map((l, i) => `<div class="a-card arcade" style="display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start"><div>${wireframe(l.k)}</div><div><h3>${esc(l.name)}・${esc(l.en)}</h3><p>${esc(l.fit)}</p><button class="btn btn-ghost" style="margin-top:8px;min-height:38px" data-layout-copy="${i}">複製這句</button></div></div>`).join('') + `<div class="a-card arcade"><h3>顏色之外，還可以指定</h3><p>${TEXTURES.map(esc).join('、')}</p></div>`;
       case 'gallery': return head(sl.kicker, sl.title, '點「複製咒語」後，把【】換成你的內容，或直接貼到 P4') + STYLES.map((s, i) => `<div class="style-card arcade"><div class="swatches">${s.pal.map(c => `<span style="background:${c}"></span>`).join('')}</div><div class="style-body"><h3>${esc(s.name)}</h3><div class="en">${esc(s.en)}・${s.pal.join(' ')}</div><p>${esc(s.mood)}｜${esc(s.layout)}｜${esc(s.detail)}</p><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-ghost" data-style-copy="${i}" style="min-height:38px;font-size:13px">複製咒語</button><button class="btn btn-ghost" data-style-save="${i}" style="min-height:38px;font-size:13px">存成我的風格卡</button></div></div></div>`).join('');
-      case 'publish': return head(sl.kicker, sl.title) + `<a class="btn btn-primary" style="margin:6px 0 4px" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages" target="_blank" rel="noopener">打開 Cloudflare</a>` + sl.steps.map((st, i) => {
+      case 'publish': return head(sl.kicker, sl.title) + `<a class="btn btn-primary" style="margin:6px 0 4px" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages" target="_blank" rel="noopener">打開 Cloudflare</a>` + `<div class="pub-car"><div class="pub-track">` + sl.steps.map((st, i) => {
           const img = (sl.shots || [])[i], dup = img && i && (sl.shots || [])[i - 1] === img;
-          return `<div class="a-card arcade pub-step"><div class="pub-n">STEP ${i + 1}</div><h3>${esc(st)}</h3>${img && !dup ? `<img class="pub-shot" src="${esc(img)}" alt="Cloudflare 操作截圖：第 ${i + 1} 步" loading="lazy">` : ''}${dup ? '<p class="pub-same">畫面同上一張，紅框 2、3 號就是這一步</p>' : ''}</div>`;
-        }).join('') + `
+          return `<div class="pub-item"><div class="a-card arcade pub-step"><div class="pub-n">STEP ${i + 1} / ${sl.steps.length}</div><h3>${esc(st)}</h3>${dup ? '<p class="pub-same">跟上一步同一個畫面，看紅框 2、3 號</p>' : ''}${img ? `<a href="${esc(img)}" target="_blank" rel="noopener"><img class="pub-big" src="${esc(img)}" alt="Cloudflare 操作截圖：第 ${i + 1} 步"></a>` : ''}</div></div>`;
+        }).join('') + `</div><div class="pub-nav"><button class="btn btn-ghost" type="button" data-pc="-1" aria-label="上一步">←</button>${sl.steps.map((_, i) => `<button class="pub-dot" type="button" data-pd="${i}" aria-label="第 ${i + 1} 步"></button>`).join('')}<button class="btn btn-ghost" type="button" data-pc="1" aria-label="下一步">→</button></div><p class="pub-tip">點截圖可以開大圖</p></div><div class="a-card arcade" style="border-style:dashed"><h3>進階：請 Codex 幫你部署</h3><p>更快的做法是直接跟 Codex 說「幫我把這個網站部署到 Cloudflare」。它會請你安裝 Wrangler、登入 Cloudflare 帳號，是另一個技術題，有興趣回家自己試試看。</p></div>` + `
         <div class="save-box arcade"><h3 style="font-family:var(--title);font-size:17px;margin-bottom:8px">送出到網站牆</h3>
         <input class="field" id="siteName" placeholder="你的暱稱" value="${esc(store.get('ws_site_name',''))}"><input class="field" id="siteUrl" style="margin-top:8px" placeholder="https://你的網站.workers.dev" value="${esc(store.get('ws_site_url',''))}">
         <div style="margin-top:12px"><button class="btn btn-primary" data-site>送出網址</button></div></div>`;
@@ -3139,8 +3401,28 @@ function initAudience(){
     main.querySelectorAll('[data-save]').forEach(t => t.oninput = () => { setKit(t.dataset.save, t.value); });
     main.querySelectorAll('[data-save]').forEach(t => t.onchange = () => toast('已存進素材包'));
     const done = main.querySelector('[data-done]');
-    main.querySelectorAll('[data-done]').forEach(d => d.onclick = () => { SYNC.mark(sl.id, 1); setMy(sl.id, 1); (WORK_BODY[sl.id] || []).forEach(id => setMy(id, 1)); toast('做得好，台上看到了'); render(); exBadge(); });
+    main.querySelectorAll('[data-done]').forEach(d => d.onclick = () => { SYNC.mark(sl.id, 1); setMy(sl.id, 1); (WORK_BODY[sl.id] || []).forEach(id => setMy(id, 1)); toast('做得好，台上看到了'); JUST_DONE = sl.id; const y = window.scrollY; render(); window.scrollTo({top:y}); JUST_DONE = null; exBadge(); });
     main.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => { SYNC.mark(sl.id, b.dataset.vote); setMy(sl.id, b.dataset.vote); render(); });
+    main.querySelectorAll('[data-moodtap]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.moodtap, n = (+String(myMarks()[sl.id] || '').split(':')[1] || 0) + 1; setMy(sl.id, i + ':' + n);
+      main.querySelectorAll('[data-moodtap]').forEach(x => x.classList.toggle('on', x === b)); const nb = main.querySelector('.md-n b'); if(nb) nb.textContent = n;
+      const f = document.createElement('span'); f.className = 'md-pa'; f.textContent = sl.options[i][0]; f.style.setProperty('--dx', Math.round((Math.random() - .5) * 90) + 'px'); b.appendChild(f); setTimeout(() => f.remove(), 1200);
+      b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+      if(!MOOD_T) MOOD_T = setTimeout(() => { MOOD_T = null; SYNC.mark(sl.id, String(myMarks()[sl.id] || '')); }, 300);
+    });
+    const ptr = main.querySelector('.pub-track');
+    if(ptr){ const dots = [...main.querySelectorAll('.pub-dot')], idx = () => Math.round(ptr.scrollLeft / ptr.clientWidth), to = i => ptr.scrollTo({left:Math.max(0, Math.min(dots.length - 1, i)) * ptr.clientWidth, behavior:'smooth'});
+      const upd = () => { const k = idx(); dots.forEach((d, i) => d.classList.toggle('on', i === k)); };
+      ptr.addEventListener('scroll', () => requestAnimationFrame(upd)); upd();
+      main.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => to(idx() + +b.dataset.pc));
+      dots.forEach((d, i) => d.onclick = () => to(i)); }
+    main.querySelectorAll('[data-mvote]').forEach(b => b.onclick = () => {
+      const oi = +b.dataset.mvote, noneI = sl.options.indexOf(sl.none);
+      let set = new Set(pollPicks(sl.id, myMarks()[sl.id]).map(o => sl.options.indexOf(o)));
+      if(set.has(oi)) set.delete(oi); else { set.add(oi); if(oi === noneI) set = new Set([oi]); else set.delete(noneI); }
+      const v = set.size ? 'm:' + [...set].sort((a, b) => a - b).join(',') : '';
+      SYNC.mark(sl.id, v); setMy(sl.id, v); JUST_DONE = set.has(oi) ? sl.id + ':' + oi : null; const y = window.scrollY; render(); window.scrollTo({top:y}); JUST_DONE = null;
+    });
     main.querySelectorAll('[data-layout-copy]').forEach(b => b.onclick = () => copyText(layoutSpell(LAYOUTS[+b.dataset.layoutCopy])));
     main.querySelectorAll('[data-style-copy]').forEach(b => b.onclick = () => copyText(styleSpell(STYLES[+b.dataset.styleCopy])));
     main.querySelectorAll('[data-style-save]').forEach(b => b.onclick = () => { const s = STYLES[+b.dataset.styleSave]; setKit('style', `【風格名稱】${s.name}（${s.en}）\n【氛圍】${s.mood}\n【色彩】${s.pal.join('、')}\n【字體】${s.font}\n【版面】${s.layout}\n【細節】${s.detail}\n【一句話咒語】${styleSpell(s)}`); toast('已存成你的風格卡'); });
@@ -3183,7 +3465,7 @@ function initAudience(){
 
   function openKit(){
     const k = kit(); const box = document.getElementById('aKitIn');
-    box.innerHTML = `<h2>我的素材包</h2><p style="font-size:13px;color:var(--mist);margin-bottom:10px">素材會自動帶入後面的咒語：說明書 → 「更新個人網站」Skill；網站文案 → 建站咒語；DESIGN.md 存在你的網站資料夾，這裡留一份備份；文獻筆記 → 第四站的「更新個人網站」Skill。說明書是私人的，只給 AI 看。資料只存在這個瀏覽器。</p>` +
+    box.innerHTML = `<h2>我的素材包</h2><p style="font-size:13px;color:var(--mist);margin-bottom:10px">素材會自動帶入後面的咒語：網站文案 → 建站咒語；說明書已經存進 AI 的設定，這裡留一份備份；DESIGN.md 存在你的網站資料夾，這裡留一份備份；文獻筆記 → 第四站的「更新個人網站」Skill。說明書是私人的，只給 AI 看。資料只存在這個瀏覽器。</p>` +
       Object.entries(MAT).map(([key, m]) => `<div class="save-box arcade"><h3 style="font-family:var(--title);font-size:16px;margin-bottom:6px">${esc(m.label)}</h3><textarea data-kitkey="${key}" placeholder="${esc(m.hint)}">${esc(k[key] || '')}</textarea><button class="btn btn-ghost" data-kitcopy="${key}" style="margin-top:8px;min-height:36px;font-size:13px">複製這份</button></div>`).join('') +
       `<div style="margin-top:16px;display:flex;gap:8px"><button class="btn btn-primary" data-close>完成</button></div>`;
     box.querySelectorAll('[data-kitkey]').forEach(t => t.oninput = () => setKit(t.dataset.kitkey, t.value));
@@ -3206,7 +3488,11 @@ function initAudience(){
   document.getElementById('aToc').onclick = e => { if(e.target.id === 'aToc') e.currentTarget.classList.add('hidden'); };
   const exList = () => SLIDES.map((s, i) => [s, i]).filter(([s]) => s.type === 'work');
   const exDone = w => { const m = myMarks(); return !!(m[w.id] || (WORK_BODY[w.id] || []).some(id => m[id])); };
-  function exBadge(){ const L = exList(), n = L.filter(([w]) => exDone(w)).length; const b = document.getElementById('aExBtn'); if(b) b.textContent = `練習 ${n}/${L.length}`; }
+  let exLast = null;
+  function exBadge(){ const L = exList(), n = L.filter(([w]) => exDone(w)).length; const b = document.getElementById('aExBtn'); if(!b) return;
+    b.style.setProperty('--p', (L.length ? n / L.length * 360 : 0) + 'deg'); b.classList.toggle('all', n === L.length);
+    b.innerHTML = `<span class="ex-ring"><span>${n === L.length ? '✓' : n}</span></span><span class="ex-lbl">練習清單</span><span class="ex-n">${n}/${L.length}</span>`;
+    if(exLast !== null && n > exLast){ b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } exLast = n; }
   document.getElementById('aExBtn').onclick = () => {
     const L = exList(), n = L.filter(([w]) => exDone(w)).length;
     document.getElementById('aExSum').textContent = n === L.length ? `全部 ${L.length} 個練習都完成了！` : `已完成 ${n} / ${L.length}。做完一個練習，在那一頁按「我完成了」就會打勾。`;
@@ -3214,7 +3500,7 @@ function initAudience(){
     document.querySelectorAll('#aExList [data-i]').forEach(b => b.onclick = () => { document.getElementById('aEx').classList.add('hidden'); if(follow) setFollow(false); go(+b.dataset.i); });
     document.getElementById('aEx').classList.remove('hidden');
   };
-  document.getElementById('aEx').onclick = e => { if(e.target.id === 'aEx') e.currentTarget.classList.add('hidden'); };
+  document.getElementById('aEx').onclick = e => { if(e.target.id === 'aEx' || e.target.closest('[data-exclose]')) document.getElementById('aEx').classList.add('hidden'); };
   exBadge();
 
   render();
