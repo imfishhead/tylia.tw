@@ -101,7 +101,7 @@ mark.filled{background:rgba(52,172,181,.16);color:#9fe3e8}
 .cv-row i.gap{background:transparent!important;margin-right:0}
 @keyframes cvScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .cv-computer{left:837px;top:1396px}
-.cv-bottle{left:1710px;top:1343px;transform-origin:50% 96%;animation:cvWobble 3.4s ease-in-out infinite alternate}
+.cv-bottle{left:1997px;top:1483px;transform-origin:50% 96%;animation:cvWobble 3.4s ease-in-out infinite alternate}
 @keyframes cvWobble{0%{transform:rotate(-3.5deg)}100%{transform:rotate(3.5deg)}}
 .kv-top{position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(var(--midnight),rgba(7,20,47,0))}
 .pixel-band{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--sprout-teal) 0 20%,var(--claw-yellow) 20% 40%,var(--dream-purple) 40% 60%,var(--coral) 60% 80%,var(--sky-blue) 80%)}
@@ -387,8 +387,8 @@ mark.filled{background:rgba(52,172,181,.16);color:#9fe3e8}
 #hud b{color:var(--cream)}
 #hud .btn{min-height:36px;padding:6px 14px;font-size:14px}
 .hud-dot{width:10px;height:10px;border-radius:50%;background:var(--sprout-teal);display:inline-block;margin-right:6px}
-#stage .demo-cue{position:absolute;right:40px;top:28px;display:flex;align-items:center;gap:10px;background:#A8D8FF;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:8px 22px 8px 14px;font-size:21px;font-weight:700;box-shadow:0 5px 0 var(--ink);z-index:5}
-#stage .demo-cue b{background:var(--ink);color:#A8D8FF;border-radius:999px;padding:2px 12px;font-size:18px}
+#stage .demo-cue{position:absolute;right:40px;top:28px;display:flex;z-index:5}
+#stage .demo-cue b{background:var(--ink);color:#A8D8FF;border:3px solid #A8D8FF;border-radius:999px;padding:4px 18px;font-size:20px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .cf-from{display:inline-block;margin-left:10px;font-size:14px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid var(--mist);color:var(--mist);vertical-align:2px}
 .cf-from.todo{border-color:var(--sunset);background:var(--sunset);color:var(--ink)}
 .stk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
@@ -1053,6 +1053,7 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
     <div class="seg" role="group" aria-label="瀏覽模式">
       <button id="aFollow">跟隨</button><button id="aFree">自由</button>
     </div>
+    <button class="icon-btn" id="aExBtn" aria-label="練習清單">練習</button>
     <button class="icon-btn" id="aKitBtn" aria-label="素材包">素材包</button>
   </div>
   <main id="aMain"></main>
@@ -1063,6 +1064,7 @@ a.auto-link{color:inherit;text-decoration:underline;text-decoration-thickness:1p
     <button class="btn btn-ghost" id="aNext" aria-label="下一頁">→</button>
   </nav>
   <div id="aToc" class="drawer hidden"><div class="drawer-in"><h2>目錄</h2><div id="aTocList"></div></div></div>
+  <div id="aEx" class="drawer hidden"><div class="drawer-in"><h2>練習清單</h2><p id="aExSum" style="color:var(--mist);font-size:14px;margin-bottom:12px"></p><div id="aExList"></div></div></div>
   <div id="aKit" class="drawer hidden"><div class="drawer-in" id="aKitIn"></div></div>
 </div>
 <div id="toast"></div>
@@ -1767,19 +1769,23 @@ const SLIDES = [
     {i:'check', h:'按下完成', p:'做完練習按一下，讓台上知道大家的進度。'}],
    aExtra:'<div class="a-card arcade"><h3>請先打開</h3><p>ChatGPT、Gemini 或 Claude 任一個免費帳號；再註冊一個 Cloudflare 免費帳號，等一下發佈網站會用到。另外準備一篇你最近要讀的文獻 PDF，和一個你想研究的問題。</p></div>',
    notes:'確認大家都登入至少一個 AI 平台。提醒課前要註冊 Cloudflare、準備一篇文獻 PDF，並想好一個自己的研究問題。'},
+  {id:'codexsetup', type:'practice', kicker:'BEFORE WE START・先打開 Codex', title:'開始之前：先打開 Codex，開好 my-site 資料夾', sub:'所有 ChatGPT 方案都能用 Codex，免費帳號也可以',
+   steps:['下載 ChatGPT 桌面 App（Mac 或 Windows），用 ChatGPT 帳號登入，切到 Codex','在電腦上新增一個空資料夾，取名 my-site','在 Codex 選這個資料夾當專案，確認輸入框下方是在本機工作','貼上咒語送出，它答得出資料夾裡有什麼，就準備好了'],
+   prompts:[{label:'Codex 第一句話', text:'你好，請告訴我這個資料夾目前有哪些檔案。接下來我要在這裡做一個個人網站，先說說你可以怎麼幫我。'}], minutes:3,
+   notes:'一開場就請大家裝好、登入，下載和登入比較花時間，趁暖身投票和前面的講解慢慢完成，卡住的舉手。Codex 原本是獨立的 App，現在更新後併進新的 ChatGPT 桌面 App，裡面分成 Chat、Work 和 Codex，記得切到 Codex。已經裝過舊版 Codex App 的人，更新後就會變成新的 ChatGPT App。資料夾建議取英文名字，之後放上 Cloudflare 比較順。P1、P2 在一般聊天視窗做就好，從 P3 開始都在這個 my-site 資料夾裡做。'},
   {id:'stats', type:'pains', kicker:'報名問卷・56 人', title:'你們卡住的地方',
    wants:'你們最想學：個人學習管理與自動化 41 人、文獻閱讀 35 人、認識 Codex 32 人、用自然語言讓 AI 做事 32 人',
    notes:'這頁的七個編號會跟著整場走。之後每一頁右上角都會標出「這頁在解決哪一個」，講到時可以指回來。'},
-  {id:'poll', type:'poll', kicker:'暖身投票', title:'你最近一次叫 AI 做的事是？', options:['改報告、寫論文','寫信、回訊息','問人生或感情的煩惱','決定晚餐吃什麼、去哪玩','翻譯、查資料','好一陣子沒用了'],
-   notes:'揭曉前先請大家猜：哪一個最多人選？猜完再翻開。挑選「問人生或感情」和「決定晚餐」的人各一位，請他念出那次跟 AI 說了什麼。'},
+  {id:'poll', type:'poll', kicker:'暖身投票', title:'你曾經用 AI 做過⋯⋯', options:['將 AI 個人化','用 AI 做過網站','做過小遊戲','請 AI 陪我讀文獻','寫過 Skill','都沒試過'],
+   notes:'選項就是今天四站會做的事。揭曉前先請大家猜：哪一個最多人選？猜完再翻開。如果「都沒試過」很多，就說今天結束時每一項都會做過一次；有人選「寫過 Skill」或「做過小遊戲」，請他用一句話說做了什麼。'},
   {id:'quote', type:'quote', kicker:'報名問卷', title:'有位報名者這樣寫', quote:'好奇為什麼別人用的 AI 都很神奇很有效率，\n自己用 AI 都笨笨的', cite:'一位報名者', of:'56 份回覆之一', ask:'你也有過這種感覺嗎？', notes:'念出這段，請有同感的人舉手。大部分人都會舉，順勢帶到下一頁：AI 其實不笨。'},
   {id:'smart', type:'smart', build:1, l1:'AI 被餵了上億筆資料', cite:'GPT-3 訓練用了約 3,000 億個 token（Brown et al., 2020）；Llama 3 超過 15 兆個 token（Meta, 2024）', l2:'已經足夠聰明了', strike:'AI 笨笨的', fix:'AI 不懂你要什麼', q:'你如何跟 AI 清楚表達你要的東西？',
    notes:'token 是 AI 讀文字的單位，一個中文字大約一到兩個 token。GPT-3 的數字出自 Brown et al. (2020) Language Models are Few-Shot Learners；Llama 3 出自 Meta 2024 年 4 月發布 Llama 3 的官方說明。'},
   {id:'quest', type:'quest', kicker:'今天的旅程', title:'今天想回答四個問題',
    qs:['AI 如何較有效率地知道你要的東西','你如何跟 AI 清楚表達你要的東西','如何讓 AI 帶著你讀懂你想吸收的東西','如何讓 AI 自動化重複的流程'],
    notes:'接上一頁「AI 不懂你要什麼」。四個問題對應今天四站，每站回答一個：讓 AI 熟悉你、做網站和遊戲練習描述、帶著研究問題讀文獻、把重複的事寫成 Skill。按下一頁，右邊四個站牌會滑進地圖變成四列，往回翻也會滑回來。'},
-  {id:'map', type:'map', kicker:'今天的旅程', title:'地圖', notes:'今天的大綱。四站各自做出一樣東西，最後會串在一起：說明書、網站、文獻筆記、Skill。每站開頭的章節頁下方有進度列，對照這一頁。'},
-  {id:'map1', type:'map', at:1, kicker:'STAGE 1', title:'地圖', notes:'第 1 站「讓 AI 熟悉你」。走過的半亮，接下來這站全亮。'},
+  {id:'map', type:'map', kicker:'今天的旅程', title:'學習地圖', notes:'今天的大綱。四站各自做出一樣東西，最後會串在一起：說明書、網站、文獻筆記、Skill。每站開頭的章節頁下方有進度列，對照這一頁。'},
+  {id:'map1', type:'map', at:1, kicker:'STAGE 1', title:'學習地圖', notes:'第 1 站「讓 AI 熟悉你」。走過的半亮，接下來這站全亮。'},
   {id:'s1', type:'section', part:'第一部・聊天', n:1, name:'讓 AI 熟悉你', time:'30 分鐘', goal:'讓它知道你在意的事，和你做事的方式', art:'robot'},
   {id:'notmine', type:'shot', title:'常常覺得 AI 給出的不是你要的', img:'assets/not-what-i-want.png', cap:'成果：通用的簡報、一看就是 AI 做的', notes:''},
   {id:'intent', type:'iceberg', build:2, kicker:'STAGE 1・為什麼', title:'因為 AI 只看得到你打出來的那一句',
@@ -1800,8 +1806,8 @@ const SLIDES = [
     {h:'Claude', p:'設定 → 個人資料 → 個人偏好，把說明書貼進去；或放進專案指示。'}],
    foot:'存好之後開一個新對話，問它「你知道我怎麼工作嗎？」測試看看。',
    notes:'各平台的選單名稱可能更新，課前一週實測一次。'},
-  {id:'k1', type:'punch', text:'不是 AI 不夠聰明，\n是你沒有讓 AI 懂你。', notes:''},
-  {id:'map2', type:'map', at:2, kicker:'STAGE 2', title:'地圖', notes:'第 2 站「生成網站」。走過的半亮，接下來這站全亮。'},
+  {id:'k1', type:'punch', nodemo:1, text:'不是 AI 不夠聰明，\n是你沒有讓 AI 懂你。', notes:''},
+  {id:'map2', type:'map', at:2, kicker:'STAGE 2', title:'學習地圖', notes:'第 2 站「生成網站」。走過的半亮，接下來這站全亮。'},
   {id:'s4', type:'section', part:'第二部・做事', n:2, name:'生成網站', time:'80 分鐘', goal:'準備履歷、定風格，生成網站並放上 Cloudflare', art:'arch', notes:'開場說：我們來做一個網站吧。先看兩個網站的差別，再照五個步驟走：準備履歷、定風格、生成網站、放上 Cloudflare、看看別人做了什麼。'},
   {id:'show2', type:'contrast', kicker:'STAGE 2・先看成品', title:'同一個人，多給文案和風格，網站就不一樣',
    L:{tag:'只說「幫我做一個個人網站」', img:'assets/demo-a.jpg', prompt:'幫我做一個個人網站，我叫林小安，社會系大三'},
@@ -1816,7 +1822,7 @@ const SLIDES = [
     {i:'target', h:'用途與功能', p:'網站給誰看、要做到什麼、需要哪些功能，連同文案和風格交給 Codex 蓋出來。', tag:'練習 P4'}],
    build:1, pick:{i:0, at:1},
    notes:'按下一步會把「文案」框起來，從這張開始做。先給全貌：一個網站就是文案、風格、用途與功能三樣。用途是網站給誰看、希望對方看完做什麼；功能是為了這個目的需要的東西，像作品集分頁、聯絡按鈕、中英切換。接下來依序做：P2 寫文案、P3 定風格、P4 說清楚用途與功能，再交給 Codex。'},
-  {id:'privacy', type:'privacy', demo:'示範', kicker:'STAGE 2・步驟一・準備履歷', title:'先挑內容：只有綠燈的經歷放上網站', lights:[
+  {id:'privacy', type:'privacy', nodemo:1, kicker:'STAGE 2・步驟一・準備履歷', title:'先挑內容：只有綠燈的經歷放上網站', lights:[
     {c:C.teal, h:'綠燈', t:'放上網站', items:['名字或暱稱','科系年級','做過的事和學到什麼','作品','興趣','工作用 Email']},
     {c:C.yellow, h:'黃燈', t:'想清楚再放', items:['學校、實驗室全名','自己的照片','實習公司名稱','還沒發表的研究想法']},
     {c:C.coral, h:'紅燈', t:'不放', items:['電話','住址','學號、身分證號碼','別人的照片和名字','健康狀況、私人低潮']}],
@@ -1830,10 +1836,6 @@ const SLIDES = [
    notes:'回到全貌，文案已經存進素材包了。這次框起「風格」：網站長什麼樣，我們用一份 DESIGN.md 寫下來。下一頁介紹 DESIGN.md 是什麼。'},
   {id:'designmd', type:'designmd', kicker:'STAGE 2', title:'DESIGN.md：寫給 AI 看的設計說明書', sub:'把網站的顏色、字體、版型寫成一份文字檔，放在網站資料夾裡。AI 每次做網站、改網站，都先讀它、照著做。', md:'DESIGN_SAMPLE', tab:'my-site / DESIGN.md', link:'https://github.com/google-labs-code/design.md', credit:'Google Labs 開源格式',
    notes:'DESIGN.md 是 Google 為 Stitch 設計的開放格式，後來開源。最上面是給 AI 讀的設計 token（顏色、字體、圓角、間距的確切數值），下面用文字寫為什麼這樣設計、怎麼用、什麼不要做。放在專案資料夾，跟 AI 說「照 DESIGN.md 做」就好。等一下點選風格，就是在決定這份檔案的內容。這份範例是虛構的林小安。'},
-  {id:'codexsetup', type:'practice', kicker:'STAGE 2・步驟二・先打開 Codex', title:'接下來在 Codex 裡做：先開好 my-site 資料夾', sub:'所有 ChatGPT 方案都能用 Codex，免費帳號也可以',
-   steps:['下載 ChatGPT 桌面 App（Mac 或 Windows），用 ChatGPT 帳號登入，切到 Codex','在電腦上新增一個空資料夾，取名 my-site','在 Codex 選這個資料夾當專案，確認輸入框下方是在本機工作','貼上咒語送出，它答得出資料夾裡有什麼，就準備好了'],
-   prompts:[{label:'Codex 第一句話', text:'你好，請告訴我這個資料夾目前有哪些檔案。接下來我要在這裡做一個個人網站，先說說你可以怎麼幫我。'}], minutes:3,
-   notes:'Codex 原本是獨立的 App，現在更新後併進新的 ChatGPT 桌面 App，裡面分成 Chat、Work 和 Codex，記得切到 Codex。已經裝過舊版 Codex App 的人，更新後就會變成新的 ChatGPT App。資料夾建議取英文名字，之後放上 Cloudflare 比較順。P1、P2 在一般聊天視窗做就好，從 P3 開始都在這個 my-site 資料夾裡做。'},
   {id:'builder', type:'builder', kicker:'STAGE 2・步驟二・練習 P3 方法一', title:'方法一：點選風格，寫成 DESIGN.md', sub:'兩個方法選一個。每一組點一個，右邊的咒語跟著變，頁面也會換成你選的風格。複製給 Codex，它會寫出你的 DESIGN.md', stack:2, demo:'用講師畫面點一次',
    notes:'讓大家在自己的電腦上點選。風格參考會順便帶入那個風格的配色，想換顏色就在第 3 組另外點。完成後複製，在 Codex 開一個新資料夾（例如 my-site）貼上，它會在資料夾裡寫出 DESIGN.md。P4 蓋網站時會照這個檔案做。現場可以用講師畫面示範點一次。'},
   {id:'p3b', type:'practice', kicker:'STAGE 2・步驟二・練習 P3 方法二', title:'方法二：用喜歡的網站截圖，反推 DESIGN.md', sub:'已經有喜歡的網站，就用這個方法', stack:2, demo:'拿這份簡報的截圖反推一次', steps:['截一張喜歡的網站或 IG 版面','在 Codex 的 my-site 資料夾，上傳截圖並貼上咒語','打開 DESIGN.md 看一遍，不對的地方直接跟它說'],
@@ -1866,7 +1868,7 @@ const SLIDES = [
     {i:'web', h:'上線', p:'拖進 Cloudflare，拿到能分享的網址。', tag:'Cloudflare'}],
    notes:'收一下第二站：AI 會寫程式，但寫什麼、長什麼樣、給誰看，要你來決定。文案、風格、用途與功能這三樣是你的判斷，上線只是最後一步。這四樣換個題目一樣適用。下一句接金句：細節可以交給 AI，想要什麼，只有你說得出來。'},
   {id:'k3', type:'punch', text:'細節可以交給 AI，\n想要什麼，只有你說得出來。', notes:'接回顧頁：文案、風格、用途與功能，都是在說清楚你想要什麼；版面怎麼排、程式怎麼寫，交給 AI。現在提倡的 intent driven 也是這個意思。'},
-  {id:'map3', type:'map', at:3, kicker:'STAGE 3', title:'地圖', notes:'第 3 站「看文獻」。走過的半亮，接下來這站全亮。'},
+  {id:'map3', type:'map', at:3, kicker:'STAGE 3', title:'學習地圖', notes:'第 3 站「看文獻」。走過的半亮，接下來這站全亮。'},
   {id:'sr', type:'section', part:'第二部・做事', n:3, name:'看文獻', time:'20 分鐘', goal:'先想好要問文獻什麼，讀完再問作者憑什麼這樣說', art:'radio'},
   {id:'show3', type:'contrast', kicker:'STAGE 3・先看成品', title:'先說你的研究問題，AI 才讀得出你要的東西',
    L:{tag:'只說幫我摘要', ask:'幫我摘要這篇', text:'本文探討社群媒體對青少年心理健康的影響。\n研究發現社群媒體使用與焦慮、睡眠問題有關，並提出相關建議。\n本研究具有重要的理論與實務意義。'},
@@ -1889,7 +1891,7 @@ const SLIDES = [
   {id:'pjudge', type:'practice', kicker:'STAGE 3・步驟二・練習 P7', title:'核心文獻，請 AI 檢查並找相似研究', steps:['挑一篇你一定會引用的，在同一個對話貼上咒語','看表格裡的 ⚠，挑一點翻回頁碼核對','點開 AI 找到的相似研究，確認真的有這篇','把核對過的文獻筆記存進素材包，第四站會用到'], save:'read',
    prompts:[{label:'P7 檢查結論＋找相似研究咒語', text:PJ}], minutes:10, notes:'強調這張表只給核心文獻用，一般文獻做到筆記就夠。找相似研究要開網路搜尋，AI 才會真的去查；每篇都請大家點開連結確認存在，AI 很容易編出不存在的論文。找到的相似研究，可以回頭丟進 P6 的咒語先篩一遍。每篇都要跑的篩選和筆記，剛好就是第四站可以寫成 Skill 的事。'},
   {id:'kr', type:'punch', text:'讀文獻時，記得問作者：\n你憑什麼這樣說？', notes:''},
-  {id:'map4', type:'map', at:4, kicker:'STAGE 4', title:'地圖', notes:'第 4 站「寫 Skill」。走過的半亮，接下來這站全亮。'},
+  {id:'map4', type:'map', at:4, kicker:'STAGE 4', title:'學習地圖', notes:'第 4 站「寫 Skill」。走過的半亮，接下來這站全亮。'},
   {id:'s5', type:'section', part:'第二部・做事', n:4, name:'寫 Skill', extra:'＋ 加碼小遊戲', time:'30 分鐘', goal:'把做法教給 AI，讓它變成你的神隊友', art:'sprout'},
         {id:'skillwhat', type:'cards', compact:1, kicker:'STAGE 4・Skill 是什麼', title:'Skill 是什麼？', sub:'把做一件事的指示、參考資料和範本，打包成一個資料夾。AI 需要時打開，照著做。', cols:3, cards:[
     {h:'簡化流程', p:'做過很多次的流程存成 Skill，下次說一句話就能叫出來，不用再貼一大段。'},
@@ -2150,7 +2152,7 @@ const SOLVE_MAP = {
   s5:[1,3], show4:[1], caps:[1], sop:[1], deaiba:[1,2], skillwrite:[1], skillex:[1,3], skill:[1,3], realskill:[1], p6:[1,3]
 };
 SLIDES.forEach(s => { if(SOLVE_MAP[s.id]) s.solves = SOLVE_MAP[s.id]; });
-SLIDES.forEach((s, i) => { if(s.type === 'work' && i > 0 && !SLIDES[i - 1].demo) SLIDES[i - 1].demo = '示範'; });
+SLIDES.forEach((s, i) => { if(s.type === 'work' && i > 0 && !SLIDES[i - 1].demo && !SLIDES[i - 1].nodemo) SLIDES[i - 1].demo = '示範'; });
 const WORK_BODY = {};
 SLIDES.forEach((s, i) => { if(s.type !== 'work') return; const t = SLIDES.findIndex(x => x.id === s.of); const ids = [s.of]; for(let k = t + 1; k < i; k++) if(SLIDES[k].type === 'practice' && !SLIDES.some(x => x.type === 'work' && x.of === SLIDES[k].id)) ids.push(SLIDES[k].id); WORK_BODY[s.id] = ids; });
 const IN_WORK = new Set(Object.values(WORK_BODY).flat());
@@ -2290,7 +2292,7 @@ function initHost(){
     const sl = SLIDES[cur];
     const full = ['cover','end','break'].includes(sl.type) && !(sl.type === 'end' && sl.points);
     const solid = sl.type === 'breath' ? (sl.bg || 'var(--dusk)') : sl.type === 'punch' ? 'var(--claw-yellow)' : sl.type === 'work' ? 'var(--sunset)' : '';
-    stage.innerHTML = (solid ? `<div class="solid" style="background:${solid}"></div>` : full ? (sl.type === 'cover' ? coverScene() : '<div class="kv"></div>') : skySVG(1600, 900, cur + 3, 4)) + `<div class="slide">${hostSlide(sl)}</div>` + (sl.demo ? `<div class="demo-cue">${ico('play', 26)}<b>示範</b></div>` : '') + (solid ? '' : solvesChip(sl)) + (full || solid ? '' : `<div class="pgno">${cur + 1}</div>`); autoLink(stage);
+    stage.innerHTML = (solid ? `<div class="solid" style="background:${solid}"></div>` : full ? (sl.type === 'cover' ? coverScene() : '<div class="kv"></div>') : skySVG(1600, 900, cur + 3, 4)) + `<div class="slide">${hostSlide(sl)}</div>` + (sl.demo ? `<div class="demo-cue"><b>示範</b></div>` : '') + (solid ? '' : solvesChip(sl)) + (full || solid ? '' : `<div class="pgno">${cur + 1}</div>`); autoLink(stage);
     if(!['cover', 'work'].includes(sl.type) && BGM.on) bgmSet(false);
     BGM.want = sl.type === 'work' && sl.bgmN ? `assets/bgm-${sl.bgmN}.mp3` : 'assets/bgm.mp3';
     if(sl.type === 'work'){ if(BGM.autoFor !== cur){ BGM.autoFor = cur; if(!BGM.on) bgmSet(true); } } else BGM.autoFor = null;
@@ -3149,7 +3151,7 @@ function initAudience(){
     main.querySelectorAll('[data-save]').forEach(t => t.oninput = () => { setKit(t.dataset.save, t.value); });
     main.querySelectorAll('[data-save]').forEach(t => t.onchange = () => toast('已存進素材包'));
     const done = main.querySelector('[data-done]');
-    if(done) done.onclick = () => { SYNC.mark(sl.id, 1); setMy(sl.id, 1); toast('做得好，台上看到了'); render(); };
+    main.querySelectorAll('[data-done]').forEach(d => d.onclick = () => { SYNC.mark(sl.id, 1); setMy(sl.id, 1); (WORK_BODY[sl.id] || []).forEach(id => setMy(id, 1)); toast('做得好，台上看到了'); render(); exBadge(); });
     main.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => { SYNC.mark(sl.id, b.dataset.vote); setMy(sl.id, b.dataset.vote); render(); });
     main.querySelectorAll('[data-layout-copy]').forEach(b => b.onclick = () => copyText(layoutSpell(LAYOUTS[+b.dataset.layoutCopy])));
     main.querySelectorAll('[data-style-copy]').forEach(b => b.onclick = () => copyText(styleSpell(STYLES[+b.dataset.styleCopy])));
@@ -3209,11 +3211,23 @@ function initAudience(){
   document.getElementById('aPrev').onclick = () => manual(-1);
   document.getElementById('aNext').onclick = () => manual(1);
   document.getElementById('aPg').onclick = () => {
-    document.getElementById('aTocList').innerHTML = SLIDES.map((s, i) => `<button class="toc-item ${i===cur?'cur':''}" data-i="${i}"><span class="n">${i+1}</span><span>${esc(s.title || (s.name ? 'STAGE ' + s.n + '・' + s.name : s.text) || '')}${i===hostSlide?'　'+STAR(C.yellow,14):''}</span></button>`).join('');
+    document.getElementById('aTocList').innerHTML = SLIDES.map((s, i) => `<button class="toc-item ${i===cur?'cur':''}" data-i="${i}"><span class="n">${i+1}</span><span>${esc(s.title || (s.type === 'section' && s.name ? 'STAGE ' + s.n + '・' + s.name : s.name || s.text) || '')}${i===hostSlide?'　'+STAR(C.yellow,14):''}</span></button>`).join('');
     document.querySelectorAll('#aTocList [data-i]').forEach(b => b.onclick = () => { document.getElementById('aToc').classList.add('hidden'); if(follow) setFollow(false); go(+b.dataset.i); });
     document.getElementById('aToc').classList.remove('hidden');
   };
   document.getElementById('aToc').onclick = e => { if(e.target.id === 'aToc') e.currentTarget.classList.add('hidden'); };
+  const exList = () => SLIDES.map((s, i) => [s, i]).filter(([s]) => s.type === 'work');
+  const exDone = w => { const m = myMarks(); return !!(m[w.id] || (WORK_BODY[w.id] || []).some(id => m[id])); };
+  function exBadge(){ const L = exList(), n = L.filter(([w]) => exDone(w)).length; const b = document.getElementById('aExBtn'); if(b) b.textContent = `練習 ${n}/${L.length}`; }
+  document.getElementById('aExBtn').onclick = () => {
+    const L = exList(), n = L.filter(([w]) => exDone(w)).length;
+    document.getElementById('aExSum').textContent = n === L.length ? `全部 ${L.length} 個練習都完成了！` : `已完成 ${n} / ${L.length}。做完一個練習，在那一頁按「我完成了」就會打勾。`;
+    document.getElementById('aExList').innerHTML = L.map(([w, i]) => { const ok = exDone(w); return `<button class="toc-item ${i===cur?'cur':''}" data-i="${i}" style="${ok ? 'opacity:.75' : ''}"><span class="n" style="flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;${ok ? 'background:var(--sprout-teal);color:var(--midnight)' : 'border:2px solid var(--sky-blue)'}">${ok ? '✓' : ''}</span><span><b>${esc(w.lab)}</b>　${esc(w.name)}<small style="display:block;color:var(--mist);font-size:12px;margin-top:2px">約 ${w.min} 分鐘${ok ? '・已完成' : ''}</small></span></button>`; }).join('');
+    document.querySelectorAll('#aExList [data-i]').forEach(b => b.onclick = () => { document.getElementById('aEx').classList.add('hidden'); if(follow) setFollow(false); go(+b.dataset.i); });
+    document.getElementById('aEx').classList.remove('hidden');
+  };
+  document.getElementById('aEx').onclick = e => { if(e.target.id === 'aEx') e.currentTarget.classList.add('hidden'); };
+  exBadge();
 
   render();
   const aDot = s => { const d = document.getElementById('aDot'); d.style.background = s === 'ok' ? 'var(--sprout-teal)' : s === 'local' ? 'var(--claw-yellow)' : 'var(--coral)'; d.title = s === 'ok' ? '已連線，會跟著講師翻頁' : s === 'local' ? '本機模式' : '連線中斷，重新連線中'; };
