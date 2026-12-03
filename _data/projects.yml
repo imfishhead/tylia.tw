@@ -18,3 +18,13 @@
   cover_style: slides
   thumbnail: /assets/images/projects/grad-school-101.jpg
   thumbnail_alt: 研究生 101 簡報封面
+
+- name: 誰說文組不能玩 AI？
+  type: 工作坊簡報
+  description: 從聊天到做事，帶文組學生寫 AI 說明書、生成個人網站、做小遊戲和 Skill 的互動式工作坊。
+  url: /workshop/20261203/?demo=1
+  action: 看簡報
+  status: 2026-12-03 · 互動簡報
+  cover_style: slides
+  thumbnail: /assets/images/projects/ai-workshop-20261203.jpg
+  thumbnail_alt: 誰說文組不能玩 AI？工作坊簡報封面
